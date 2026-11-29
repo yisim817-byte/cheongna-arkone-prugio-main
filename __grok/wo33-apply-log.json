@@ -1,0 +1,31 @@
+{
+ "site": "A1",
+ "at": "2026-11-29T01:32:02.827Z",
+ "steps": [
+  "공식 메인 om-plans~om-contact → __grok/wo33-parked/om-sections.html.parked",
+  "#site-info 기존 본문 → __grok/wo33-parked/site-info.html.parked, 랜딩 조각(hq) 삽입",
+  "title",
+  "meta description",
+  "meta og:title",
+  "meta og:description",
+  "meta twitter:title",
+  "meta twitter:description",
+  "FAQPage JSON-LD 원본 → __grok/wo33-parked/faq-jsonld.html.parked, FAQ 뺀 JSON-LD 로 교체",
+  "히어로 SCROLL → #lv1-now",
+  "official-main.js 버전",
+  "head 에 CSS·JS 연결",
+  "engine SECTIONS",
+  "engine SCENES",
+  "engine NAV_ITEMS",
+  "engine goTo(\"overview\") → goTo(\"site-info\")",
+  "landing-v1/ → ./landing-v1/"
+ ],
+ "before": {
+  "title": "청라 아크원 푸르지오 분양정보 | 사업개요·평면·청약 안내",
+  "description": "청라 아크원 푸르지오 분양정보 허브. 아파트 868세대·오피스텔 987실, 총 1,855세대·실의 사업개요와 평면·청약 정보를 정리했습니다.",
+  "og:title": "청라 아크원 푸르지오 분양정보 | 사업개요·평면·청약 안내",
+  "og:description": "청라 아크원 푸르지오 분양정보 허브. 아파트 868세대·오피스텔 987실, 총 1,855세대·실의 사업개요와 평면·청약 정보를 정리했습니다.",
+  "twitter:title": "청라 아크원 푸르지오 분양정보 | 사업개요·평면·청약 안내",
+  "twitter:description": "청라 아크원 푸르지오 분양정보 허브. 아파트 868세대·오피스텔 987실, 총 1,855세대·실의 사업개요와 평면·청약 정보를 정리했습니다."
+ }
+}

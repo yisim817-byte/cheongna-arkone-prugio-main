@@ -15,9 +15,12 @@
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
   var PC = window.matchMedia("(min-width: 1025px)");
   var SCENE_MS = 1000;
-  var SECTIONS = ["hero", "plans", "overview", // 작업지시서(PM 2026-10-22): 히어로 바로 아래 「평면도 · 공급금액」 배너도 장면 1개
+  // 작업지시서 33: 기존 장면은 SECTIONS_FULL 로 보관(쓰지 않음)
+  var SECTIONS_FULL = ["hero", "plans", "overview", // 작업지시서(PM 2026-10-22): 히어로 바로 아래 「평면도 · 공급금액」 배너도 장면 1개
       "location", "history", "premium", "brand", "contact", "site-info"];
-  var SCENES = [
+  var SECTIONS = ["hero", "site-info"];
+  // 작업지시서 33: 기존 장면은 SCENES_FULL 로 보관(쓰지 않음)
+  var SCENES_FULL = [
     { sec: "hero", step: "hero-final" },
     { sec: "hero", step: "hero-definition" },
     { sec: "plans", step: "plans-01" },
@@ -36,7 +39,13 @@
     { sec: "contact", step: "contact-01" },
     { sec: "site-info", step: "info-01" }
   ];
-  var NAV_ITEMS = [
+  var SCENES = [
+    { sec: "hero", step: "hero-final" },
+    { sec: "hero", step: "hero-definition" },
+    { sec: "site-info", step: "info-01" }
+  ];
+  // 작업지시서 33: 기존 장면은 NAV_ITEMS_FULL 로 보관(쓰지 않음)
+  var NAV_ITEMS_FULL = [
     { sec: "hero", label: "HERO" },
     { sec: "plans", label: "PLANS" },
     { sec: "overview", label: "OVERVIEW" },
@@ -46,6 +55,7 @@
     { sec: "brand", label: "BRAND" },
     { sec: "contact", label: "CONTACT" }
   ];
+  var NAV_ITEMS = [];
 
   function sectionEl(id) {
     return id === "site-info" ? document.getElementById("site-info") : document.getElementById("om-" + id);
@@ -380,7 +390,7 @@
 
   var scrollLink = root.querySelector(".om-hero__scroll");
   if (scrollLink) scrollLink.addEventListener("click", function (e) {
-    if (state.stage) { e.preventDefault(); goTo("overview"); }
+    if (state.stage) { e.preventDefault(); goTo("site-info"); }
   });
 
   /* ── 헤더: 히어로 영상 위에서는 투명(흰 글자), 아크원이란? 에서는 투명(어두운 글자), 그 밖은 지금 헤더 ── */
