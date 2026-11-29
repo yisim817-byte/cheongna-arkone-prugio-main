@@ -1,0 +1,18 @@
+{
+ "at": "2026-11-29T05:23:41.689Z",
+ "site": "A1",
+ "edits": [
+  "103b.html: /103b 지금 안내 넣기",
+  "103b.html: /103b 제목",
+  "103b.html: /103b meta description",
+  "103b.html: /103b meta og:title",
+  "103b.html: /103b meta og:description",
+  "103b.html: /103b meta twitter:title",
+  "103b.html: /103b meta twitter:description",
+  "information.html: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "visit.html: 견본주택 주소 글자 4곳 → 「오시는길 약도 참고」",
+  "assets/visit-pop.js: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "event.html: 견본주택 주소 글자 5곳 → 「오시는길 약도 참고」",
+  "index.html: 카드 lv1-cA → /103b"
+ ]
+}
