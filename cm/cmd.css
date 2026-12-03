@@ -1,0 +1,159 @@
+/* 청라 푸르지오 애비뉴 상업시설 상세 위젯 (cmd) — 모든 규칙은 .cmd 아래로 한정. 색·서체 기준은 오피스텔 위젯(otd)과 같다. */
+.cmd {
+  --cmd-ink: #1a1916;
+  --cmd-muted: #6d675f;
+  --cmd-line: #e4ddd3;
+  --cmd-soft: #f6f3ee;
+  --cmd-bg: #fff;
+  --cmd-accent: #1c3a32;
+  --cmd-sand: #c4a574;
+  --cmd-sticky-top: 0px;
+  color: var(--cmd-ink);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.cmd *,
+.cmd *::before,
+.cmd *::after { box-sizing: border-box; }
+.cmd button { font: inherit; color: inherit; cursor: pointer; }
+.cmd em,
+.cmd i,
+.cmd b,
+.cmd strong { font-family: inherit; font-style: normal; }
+.cmd :focus-visible { outline: 2px solid var(--cmd-sand); outline-offset: 2px; }
+.cmd .cmd-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cmd .cmd-loading,
+.cmd .cmd-error { padding: 40px 0; text-align: center; color: var(--cmd-muted); }
+
+.cmd .cmd-h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.3; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+.cmd .cmd-h3 { font-size: 21px; line-height: 1.35; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.01em; }
+.cmd .cmd-h3 small { display: block; font-size: 13.5px; font-weight: 500; color: var(--cmd-muted); margin-top: 2px; }
+.cmd .cmd-h4 { font-size: 17px; margin: 0; font-weight: 700; }
+.cmd .cmd-h4 small { font-size: 12.5px; font-weight: 500; color: var(--cmd-muted); }
+.cmd .cmd-eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.2em; color: var(--cmd-sand); font-weight: 700; }
+.cmd .cmd-note { margin: 8px 0 0; color: var(--cmd-muted); font-size: 12.5px; line-height: 1.55; }
+.cmd .cmd-src { margin: 12px 0 0; color: var(--cmd-muted); font-size: 12px; }
+
+/* 히어로 */
+.cmd .cmd-hero { padding: 26px 20px; background: var(--cmd-soft); border: 1px solid var(--cmd-line); border-radius: 14px; }
+.cmd .cmd-lead { margin: 0 0 14px; font-size: 15.5px; }
+.cmd .cmd-common { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
+.cmd .cmd-common li { position: relative; padding: 10px 12px 10px 30px; background: var(--cmd-bg); border: 1px solid var(--cmd-line); border-radius: 10px; font-size: 14px; }
+.cmd .cmd-common li::before { content: ""; position: absolute; left: 13px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--cmd-sand); }
+@media (min-width: 768px) { .cmd .cmd-common { grid-template-columns: 1fr 1fr; } }
+
+/* 블록 탭(스크롤 시 헤더 아래 고정) */
+.cmd .cmd-tabs {
+  position: relative; z-index: 5;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin: 22px -16px 0; padding: 10px 16px; background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--cmd-line);
+}
+/* 모바일은 상단 띠·헤더가 이미 높아서 탭을 고정하지 않는다 */
+@media (min-width: 1024px) { .cmd .cmd-tabs { position: sticky; top: var(--cmd-sticky-top); } }
+.cmd .cmd-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 14px; border: 1px solid var(--cmd-line); border-radius: 10px; background: var(--cmd-bg); text-align: left; min-height: 56px; }
+.cmd .cmd-tab b { font-size: 17px; }
+.cmd .cmd-tab small { font-size: 12.5px; color: var(--cmd-muted); }
+.cmd .cmd-tab[aria-selected="true"] { background: var(--cmd-accent); border-color: var(--cmd-accent); color: #fff; }
+.cmd .cmd-tab[aria-selected="true"] small { color: rgba(255, 255, 255, 0.78); }
+
+.cmd .cmd-body { padding-top: 22px; }
+.cmd .cmd-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cmd .cmd-facts li { padding: 6px 10px; border-radius: 999px; background: var(--cmd-soft); border: 1px solid var(--cmd-line); font-size: 13px; }
+
+/* 층 선택 */
+.cmd .cmd-floors { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 14px; }
+.cmd .cmd-floor { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; padding: 12px 14px; border: 1px solid var(--cmd-line); border-radius: 10px; background: var(--cmd-bg); text-align: left; }
+.cmd .cmd-floor b { font-size: 20px; grid-row: span 2; }
+.cmd .cmd-floor span { font-size: 14px; font-weight: 600; }
+.cmd .cmd-floor small { font-size: 12.5px; color: var(--cmd-muted); }
+.cmd .cmd-floor[aria-pressed="true"] { border-color: var(--cmd-accent); box-shadow: inset 0 0 0 1px var(--cmd-accent); background: #f3f7f5; }
+
+/* 배치도 + 선택 패널 */
+.cmd .cmd-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .cmd .cmd-grid { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+.cmd .cmd-mapwrap { border: 1px solid var(--cmd-line); border-radius: 14px; padding: 16px; background: var(--cmd-bg); scroll-margin-top: calc(var(--cmd-sticky-top) + 90px); }
+.cmd .cmd-maphead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.cmd .cmd-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--cmd-muted); }
+.cmd .cmd-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.cmd .cmd-legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.08); }
+.cmd .cmd-map { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.cmd .cmd-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 10px; background: var(--cmd-soft); }
+.cmd .cmd-sep { align-self: center; font-size: 11.5px; color: var(--cmd-muted); padding: 0 2px; writing-mode: horizontal-tb; }
+.cmd .cmd-u {
+  width: 66px; min-height: 66px; padding: 6px 4px; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.25;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cmd .cmd-u b { font-size: 15px; }
+.cmd .cmd-u span { font-size: 11px; opacity: 0.85; }
+.cmd .cmd-u em { font-size: 11.5px; font-weight: 700; }
+.cmd .cmd-u:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
+.cmd .cmd-u[aria-pressed="true"] { outline: 3px solid var(--cmd-ink); outline-offset: 1px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
+/* 분양가(부가세 별도) 구간 색: 1억원 미만 → 6억원대 */
+.cmd .cmd-b0 { background: #f1f5f3; color: #1a1916; }
+.cmd .cmd-b1 { background: #dde9e4; color: #1a1916; }
+.cmd .cmd-b2 { background: #c3d9d0; color: #1a1916; }
+.cmd .cmd-b3 { background: #f0e2c4; color: #1a1916; }
+.cmd .cmd-b4 { background: #dcbf86; color: #1a1916; }
+.cmd .cmd-b5 { background: #b98f4f; color: #fff; }
+.cmd .cmd-b6 { background: #7a5a2c; color: #fff; }
+
+.cmd .cmd-panel { border: 1px solid var(--cmd-line); border-radius: 14px; padding: 18px; background: var(--cmd-soft); }
+.cmd .cmd-empty { margin: 0; color: var(--cmd-muted); }
+.cmd .cmd-unit { font-size: 30px; margin: 0 0 8px; line-height: 1.2; }
+.cmd .cmd-price { margin: 0 0 10px; display: flex; flex-direction: column; }
+.cmd .cmd-price span { font-size: 13px; color: var(--cmd-muted); }
+.cmd .cmd-price strong { font-size: 24px; letter-spacing: -0.01em; color: var(--cmd-accent); }
+.cmd .cmd-sum { margin: 0 0 12px; display: grid; gap: 4px; }
+.cmd .cmd-sum div { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+.cmd .cmd-sum dt { color: var(--cmd-muted); }
+.cmd .cmd-sum dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.cmd .cmd-sum dd small { color: var(--cmd-muted); }
+.cmd .cmd-sum__t { padding: 6px 0; border-top: 1px solid var(--cmd-line); border-bottom: 1px solid var(--cmd-line); font-weight: 700; }
+.cmd .cmd-area { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 14px; }
+.cmd .cmd-area th { text-align: left; font-weight: 500; color: var(--cmd-muted); padding: 5px 0; width: 38%; }
+.cmd .cmd-area td { text-align: right; padding: 5px 0; font-variant-numeric: tabular-nums; }
+.cmd .cmd-area td small { color: var(--cmd-muted); }
+.cmd .cmd-area tr + tr th,
+.cmd .cmd-area tr + tr td { border-top: 1px dashed var(--cmd-line); }
+.cmd .cmd-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 999px; background: var(--cmd-accent); color: #fff; font-weight: 700; text-decoration: none; }
+.cmd .cmd-cta:hover { filter: brightness(1.12); }
+
+/* 호실 표 */
+.cmd .cmd-tablesec { margin-top: 26px; }
+.cmd .cmd-tablewrap { margin-top: 10px; overflow-x: auto; border: 1px solid var(--cmd-line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.cmd .cmd-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; }
+.cmd .cmd-table th,
+.cmd .cmd-table td { padding: 9px 10px; border-bottom: 1px solid var(--cmd-line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cmd .cmd-table thead th { background: var(--cmd-soft); font-weight: 700; font-size: 12.5px; vertical-align: bottom; }
+.cmd .cmd-table thead th small { display: block; font-weight: 500; color: var(--cmd-muted); }
+.cmd .cmd-table th:first-child,
+.cmd .cmd-table td:first-child { text-align: left; }
+.cmd .cmd-table td small { display: block; font-size: 11.5px; color: var(--cmd-muted); }
+.cmd .cmd-table tbody tr:last-child th,
+.cmd .cmd-table tbody tr:last-child td { border-bottom: 0; }
+.cmd .cmd-table tr.is-on { background: #f3f7f5; }
+.cmd .cmd-rowbtn { border: 0; background: none; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.cmd .cmd-notes { margin-top: 28px; padding: 16px 18px; border-radius: 12px; background: var(--cmd-soft); border: 1px solid var(--cmd-line); }
+.cmd .cmd-notes ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--cmd-muted); }
+.cmd .cmd-notes li + li { margin-top: 3px; }
+
+@media (max-width: 480px) {
+  .cmd { padding: 18px 14px 32px; }
+  .cmd .cmd-tabs { margin-inline: -14px; padding-inline: 14px; }
+  .cmd .cmd-u { width: calc((100% - 16px) / 5); min-width: 56px; min-height: 60px; }
+  .cmd .cmd-seg { width: 100%; }
+  .cmd .cmd-sep { width: 100%; text-align: center; }
+  .cmd .cmd-price strong { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd .cmd-u { transition: none; }
+}
