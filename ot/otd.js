@@ -36,6 +36,10 @@
   function krwShort(n) {
     return krw(n).replace(/원$/, "");
   }
+  // 전용면적 소수 둘째 자리 절사(105.9997 → 105.99). 전단·분양광고 표기와 맞춘다.
+  function m2t(v) {
+    return (Math.floor(Number(v) * 100 + 1e-9) / 100).toFixed(2);
+  }
   function m2(v) {
     return Number(v).toFixed(4) + "㎡";
   }
@@ -143,7 +147,7 @@
           return (
             '<button type="button" class="otd-card" data-act="pick" data-i="' + i + '">' +
             '<span class="otd-card__id">' + esc(t.id) + "</span>" +
-            '<span class="otd-card__area">전용 ' + t.area[0].toFixed(2) + "㎡ · " + t.units + "실</span>" +
+            '<span class="otd-card__area">전용 ' + m2t(t.area[0]) + "㎡ · " + t.units + "실</span>" +
             '<span class="otd-card__price">' + esc(krwShort(t.min)) + " ~ " + esc(krw(t.max)) + "</span>" +
             "</button>"
           );
@@ -212,7 +216,7 @@
         esc(krwShort(t.min)) + " ~ " + esc(krw(t.max)) + "</p>" +
         "</header>" +
         '<div class="otd-grid">' +
-        '<div class="otd-col">' + planHTML(t) + areaHTML(t) + "</div>" +
+        '<div class="otd-col">' + planHTML(t) + photosHTML(t) + areaHTML(t) + "</div>" +
         '<div class="otd-col">' + priceHTML(t) + payHTML() + "</div>" +
         "</div>";
       if (O) renderOptions();
@@ -260,6 +264,33 @@
           ? '<p class="otd-note">평면 속 번호는 유상옵션 위치입니다.</p><ol class="otd-legend">' + legend + "</ol>"
           : '<p class="otd-note">옵션형은 유상옵션을 선택했을 때의 예시입니다. 옵션 내용과 금액은 아래 유상옵션 가격표를 확인해 주세요.</p>') +
         '<p class="otd-note">' + esc(D.planNote) + "</p>" +
+        "</div>"
+      );
+    }
+
+    // 견본주택 유닛 연출 사진(유닛이 설치된 타입만). 사진이 없는 타입은 블록을 그리지 않는다.
+    function photosHTML(t) {
+      var ps = t.photos || [];
+      if (!ps.length) return "";
+      var tiles = ps
+        .map(function (p) {
+          var src = base + "photos/" + p.f;
+          var label = "견본주택 " + t.id + " 유닛 " + p.cap + " 연출 사진";
+          return (
+            '<button type="button" class="otd-photo" data-act="zoom" data-kind="photo" data-src="' + esc(src) +
+            '" aria-label="' + esc(label) + ' 크게 보기">' +
+            '<img src="' + esc(src) + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(label) +
+            '" loading="lazy" decoding="async">' +
+            '<span class="otd-photo__cap">' + esc(p.cap) + "</span>" +
+            "</button>"
+          );
+        })
+        .join("");
+      return (
+        '<div class="otd-block">' +
+        '<h4 class="otd-h4">견본주택 ' + esc(t.id) + " 유닛</h4>" +
+        '<div class="otd-photos">' + tiles + "</div>" +
+        '<p class="otd-note">' + esc(D.photoNote || "") + "</p>" +
         "</div>"
       );
     }
@@ -436,11 +467,11 @@
 
     // ── 확대 보기 ───────────────────────────────────────────────
     var lastFocus = null;
-    function openZoom(src, label) {
+    function openZoom(src, label, kind) {
       closeZoom();
       lastFocus = document.activeElement;
       var ov = document.createElement("div");
-      ov.className = "otd-zoom";
+      ov.className = "otd-zoom" + (kind === "photo" ? " otd-zoom--photo" : "");
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", label || "평면 크게 보기");
@@ -517,7 +548,7 @@
         renderOptions();
       } else if (act === "zoom") {
         var img = a.querySelector("img");
-        openZoom(a.getAttribute("data-src"), img ? img.alt : "");
+        openZoom(a.getAttribute("data-src"), img ? img.alt : "", a.getAttribute("data-kind"));
       } else if (act === "unzoom") {
         closeZoom();
       }
