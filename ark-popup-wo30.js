@@ -18,15 +18,20 @@
     var until = Number(localStorage.getItem("akp_wo30_hide_until") || 0);
     if (until && Date.now() < until) return;
   } catch (e) {}
+  // 상단 오피스텔 배너를 누른 탭에서는 다시 띄우지 않는다(plan-open-bar.js 가 akp_wo30_skip 을 남긴다).
+  function skipped() {
+    try { return !!sessionStorage.getItem("akp_wo30_skip"); } catch (e) { return false; }
+  }
+  if (skipped()) return;
 
   var LOGO = '<img class="logo" src="/official/soon/logo.svg" alt="PRUGIO">';
   var cards = [];
-  if (!past(2026, 12, 5, 23, 59, 59)) {
+  if (!past(2026, 12, 6, 23, 59, 59)) {
     cards.push(
       '<a class="card c1" href="/visit">' + LOGO +
       '<p class="k">청라 아크원 푸르지오</p><p class="h">방문 고객 이벤트</p>' +
       '<svg class="cup" viewBox="0 0 64 64" fill="none" stroke="#e8c98f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22h30l-3 30a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c0 4 4 4 4 8M30 8c0 4 4 4 4 8"/></svg>' +
-      '<p class="sub">스타벅스 커피 쿠폰 증정</p><span class="chip">~ 12월 5일(토)까지</span>' +
+      '<p class="sub">스타벅스 커피 쿠폰 증정</p><span class="chip">~ 12월 6일(일)까지</span>' +
       '<div class="tbl"><div class="tr"><b class="c-sand">STEP 1</b><span>사전고객등록 또는 방문예약</span></div>' +
       '<div class="tr"><b class="c-mint">STEP 2</b><span>모델하우스 방문</span></div></div>' +
       '<p class="note">※ 쿠폰 지급 기준·기간은 1833-3872로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.</p>' +
@@ -104,7 +109,7 @@
     return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 15, 0, 0);
   }
   function open() {
-    if (opened || document.getElementById("akp-wo30")) return;
+    if (opened || skipped() || document.getElementById("akp-wo30")) return;
     opened = true;
     lastFocus = document.activeElement;
     bg = document.createElement("div");
