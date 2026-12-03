@@ -173,6 +173,15 @@
         '<li><b>당첨자 발표</b><span>12.11(금) 16:00 이후</span><em>한국부동산원 무작위 전산추첨</em></li>' +
         '<li><b>계약 체결</b><span>12.12(토)~13(일)</span><em>10:00~16:00 · 분양사업장</em></li>' +
         "</ol>" +
+            (D.facts && D.facts.length
+              ? '<ul class="otd-facts">' +
+                D.facts
+                  .map(function (f) {
+                    return "<li><b>" + esc(f.k) + "</b><span>" + esc(f.v) + "</span>" + (f.s ? "<em>" + esc(f.s) + "</em>" : "") + "</li>";
+                  })
+                  .join("") +
+                "</ul>"
+              : "") +
             '<p class="otd-src">' + esc(D.source) + "</p>" +
             "</section>";
       var ev = eventHTML();
