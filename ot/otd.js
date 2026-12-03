@@ -175,9 +175,11 @@
         "</ol>" +
             '<p class="otd-src">' + esc(D.source) + "</p>" +
             "</section>";
+      var ev = eventHTML();
       el.innerHTML =
         hero +
-        '<section class="otd-sec' + (opts.hero === false ? " otd-sec--first" : "") + '" aria-labelledby="otd-cards-h">' +
+        ev +
+        '<section class="otd-sec' + (opts.hero === false && !ev ? " otd-sec--first" : "") + '" aria-labelledby="otd-cards-h">' +
         '<h3 id="otd-cards-h" class="otd-h3">타입 한눈에 보기</h3>' +
         '<p class="otd-sub">공급금액은 부가세 포함 · 옵션 별도, 층·동별 최저~최고입니다. 카드를 누르면 해당 타입 상세로 이동합니다.</p>' +
         '<div class="otd-cards">' + cards + "</div>" +
@@ -194,6 +196,40 @@
         '<p class="otd-src">' + esc(D.source) + "</p>" +
         "</section>";
       renderPanel();
+    }
+
+    // ── 오픈 이벤트(ot-data.json event): 항목별 end(한국시간)가 지나면 숨기고, 남은 항목이 없으면 섹션을 그리지 않는다 ──
+    function eventHTML() {
+      var E = D.event;
+      if (!E || !E.items) return "";
+      var now = Date.now();
+      if (E.until && now >= Date.parse(E.until)) return "";
+      var items = E.items.filter(function (x) { return !x.end || now < Date.parse(x.end); });
+      if (!items.length) return "";
+      return (
+        '<section class="otd-sec otd-ev' + (opts.hero === false ? " otd-sec--first" : "") + '" aria-labelledby="otd-ev-h">' +
+        '<p class="otd-eyebrow">' + esc(E.eyebrow || "EVENT") + "</p>" +
+        '<h3 id="otd-ev-h" class="otd-h3">' + esc(E.title) + "</h3>" +
+        '<p class="otd-sub">' + esc(E.lead) + "</p>" +
+        (items.length > 1 ? '<p class="otd-ev__swipe">옆으로 넘겨 ' + items.length + "개 이벤트를 모두 볼 수 있습니다 →</p>" : "") +
+        '<ul class="otd-ev__list">' +
+        items
+          .map(function (x) {
+            return (
+              '<li class="otd-ev__item' + (x.hot ? " is-hot" : "") + '">' +
+              '<span class="otd-ev__when">' + esc(x.when) + "</span>" +
+              '<b class="otd-ev__t">' + esc(x.t) + "</b>" +
+              '<p class="otd-ev__d">' + esc(x.d) + "</p>" +
+              (x.sub ? '<span class="otd-ev__sub">' + esc(x.sub) + "</span>" : "") +
+              (x.how ? '<p class="otd-ev__how">' + esc(x.how) + "</p>" : "") +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul>" +
+        (E.note ? '<p class="otd-ev__note">' + esc(E.note) + "</p>" : "") +
+        "</section>"
+      );
     }
 
     // ── 타입 상세(면적·평면·층별 가격·납부일정) ─────────────────

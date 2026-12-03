@@ -48,6 +48,65 @@
 .cmd .cmd-common li::before { content: ""; position: absolute; left: 13px; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--cmd-sand); }
 @media (min-width: 768px) { .cmd .cmd-common { grid-template-columns: 1fr 1fr; } }
 
+/* 히어로(리플렛 CG형) */
+.cmd .cmd-hero--img { padding: 0; overflow: hidden; background: var(--cmd-accent); border: 0; color: #fff; position: relative; }
+.cmd .cmd-hero__fig { margin: 0; }
+.cmd .cmd-hero__fig img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 667; object-fit: cover; }
+.cmd .cmd-hero__txt { padding: 18px 18px 6px; }
+.cmd .cmd-hero--img .cmd-eyebrow { color: #e2c897; }
+.cmd .cmd-hero__kicker { margin: 0 0 4px; font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+.cmd .cmd-hero--img .cmd-h2 { color: #fff; margin-bottom: 6px; }
+.cmd .cmd-hero__sub { margin: 0 0 14px; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+.cmd .cmd-hero__note { margin: 0; padding: 8px 18px 12px; font-size: 11px; color: rgba(255, 255, 255, 0.6); }
+.cmd .cmd-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmd .cmd-jump { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); background: transparent; color: #fff; font-weight: 700; font-size: 14px; }
+.cmd .cmd-jump--solid { background: #e2c897; border-color: #e2c897; color: #1a1916; }
+.cmd .cmd-jump:hover { filter: brightness(1.08); }
+.cmd .cmd-lead--under { margin: 14px 2px 0; color: var(--cmd-muted); font-size: 14.5px; }
+@media (min-width: 900px) {
+  .cmd .cmd-hero__fig img { aspect-ratio: auto; height: 440px; }
+  .cmd .cmd-hero__txt {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 36px 40px;
+    background: linear-gradient(180deg, rgba(14, 32, 27, 0) 0%, rgba(14, 32, 27, 0.72) 45%, rgba(14, 32, 27, 0.92) 100%);
+  }
+  .cmd .cmd-hero__txt .cmd-h2 { max-width: 760px; }
+  .cmd .cmd-hero__note { position: absolute; top: 10px; right: 14px; padding: 4px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.35); }
+}
+
+/* 핵심 포인트(리플렛) */
+.cmd .cmd-points { margin-top: 26px; }
+.cmd .cmd-pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .cmd .cmd-pts { grid-template-columns: 1fr 1fr; } }
+.cmd .cmd-pt { padding: 16px 16px 14px; border: 1px solid var(--cmd-line); border-radius: 12px; background: var(--cmd-bg); }
+.cmd .cmd-pt__n { display: block; font-size: 12px; letter-spacing: 0.12em; color: var(--cmd-sand); font-weight: 800; }
+.cmd .cmd-pt__t { display: block; font-size: 16.5px; line-height: 1.4; margin: 2px 0 6px; color: var(--cmd-accent); }
+.cmd .cmd-pt ul { margin: 0; padding-left: 17px; list-style: disc; font-size: 13.5px; color: #3c3832; }
+.cmd .cmd-pt li + li { margin-top: 2px; }
+.cmd .cmd-pt li::marker { color: var(--cmd-accent, #1c3a32); }
+.cmd .cmd-rule li::marker { font-weight: 700; color: #8a6d3b; }
+
+/* 층별 배치도(CG) */
+.cmd .cmd-plan { margin: 0 0 16px; }
+.cmd .cmd-plan a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--cmd-line); background: var(--cmd-soft); }
+.cmd .cmd-plan img { display: block; width: 100%; height: auto; }
+.cmd .cmd-plan figcaption { margin-top: 6px; font-size: 12px; color: var(--cmd-muted); }
+
+/* 공급 방식 */
+.cmd .cmd-supply { margin-top: 30px; padding: 22px 18px; border-radius: 14px; background: #f3f7f5; border: 1px solid #d6e3dd; }
+.cmd .cmd-supply .cmd-eyebrow { color: var(--cmd-accent); }
+.cmd .cmd-supply__lead { margin: 0 0 14px; font-size: 15px; }
+.cmd .cmd-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .cmd .cmd-steps { grid-template-columns: repeat(3, 1fr); } }
+.cmd .cmd-steps li { padding: 14px; border-radius: 12px; background: var(--cmd-bg); border: 1px solid var(--cmd-line); }
+.cmd .cmd-steps__n { display: block; font-size: 11.5px; letter-spacing: 0.14em; color: var(--cmd-sand); font-weight: 800; }
+.cmd .cmd-steps b { display: block; font-size: 16px; color: var(--cmd-accent); }
+.cmd .cmd-steps p { margin: 4px 0 0; font-size: 13.5px; color: #3c3832; }
+.cmd .cmd-rules { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .cmd .cmd-rules { grid-template-columns: 1fr 1fr; } }
+.cmd .cmd-rule { padding: 14px 16px; border-radius: 12px; background: var(--cmd-bg); border: 1px solid var(--cmd-line); }
+.cmd .cmd-rule ol { margin: 8px 0 0; padding-left: 20px; list-style: decimal; font-size: 13.5px; }
+.cmd .cmd-rule p { margin: 8px 0 0; font-size: 13.5px; color: #3c3832; }
+
 /* 블록 탭(스크롤 시 헤더 아래 고정) */
 .cmd .cmd-tabs {
   position: relative; z-index: 5;

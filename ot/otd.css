@@ -53,6 +53,34 @@
 .otd .otd-sched span { font-size: 18px; font-weight: 700; }
 .otd .otd-sched em { font-style: normal; font-size: 12.5px; color: var(--otd-muted); }
 
+/* 오픈 이벤트 */
+.otd .otd-ev { padding: 22px 18px; border-radius: 14px; background: #f3f7f5; border: 1px solid #d6e3dd; }
+.otd .otd-ev__list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+.otd .otd-ev__item { background: var(--otd-bg); border: 1px solid var(--otd-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.otd .otd-ev__item.is-hot { border-color: var(--otd-accent); box-shadow: inset 4px 0 0 var(--otd-sand); }
+.otd .otd-ev__when { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--otd-accent); background: #e6efeb; border-radius: 999px; padding: 3px 10px; }
+.otd .otd-ev__item.is-hot .otd-ev__when { background: var(--otd-accent); color: var(--otd-accent-ink); }
+.otd .otd-ev__t { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin-top: 2px; }
+.otd .otd-ev__d { margin: 0; font-size: 14px; line-height: 1.55; color: var(--otd-ink); }
+.otd .otd-ev__sub { font-size: 12.5px; font-weight: 600; color: #8a6d3b; }
+.otd .otd-ev__how { margin: 4px 0 0; padding-top: 8px; border-top: 1px dashed var(--otd-line); font-size: 12.5px; line-height: 1.55; color: var(--otd-muted); }
+.otd .otd-ev__note { margin: 12px 0 0; font-size: 12px; line-height: 1.55; color: var(--otd-muted); }
+.otd .otd-ev__swipe { display: none; }
+@media (max-width: 719px) {
+  .otd .otd-ev { padding: 20px 0 18px; }
+  .otd .otd-ev > .otd-eyebrow, .otd .otd-ev > .otd-h3, .otd .otd-ev > .otd-sub, .otd .otd-ev__note { padding: 0 16px; }
+  .otd .otd-ev__list { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 6px; scroll-padding: 0 16px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .otd .otd-ev__item { scroll-snap-align: start; }
+  .otd .otd-ev__swipe { display: block; margin: 0 0 8px; padding: 0 16px; font-size: 12px; color: var(--otd-muted); }
+}
+@media (min-width: 720px) {
+  .otd .otd-ev { padding: 28px 26px; }
+  .otd .otd-ev__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .otd .otd-ev__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* 타입 카드 */
 .otd .otd-cards { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .otd .otd-card { text-align: left; background: var(--otd-bg); border: 1px solid var(--otd-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 2px; min-height: 108px; transition: border-color .15s, box-shadow .15s; }

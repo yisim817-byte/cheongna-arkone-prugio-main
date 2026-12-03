@@ -5,6 +5,7 @@
  *       정적 페이지는 <div data-cmd data-cmd-base="/cm/" data-cmd-header=".header"></div> 만 두면 자동으로 붙는다.
  * 상담 대표번호·tel 링크는 각 사이트가 기존 상수로 넘긴다(위젯 안에 전화번호를 적지 않는다).
  * 데이터 priceMode 가 "range" 면 호실별 금액 대신 억원대(부가세 별도)만 보인다.
+ * v3: brand(리플렛 CG 히어로)·points(핵심 포인트)·blocks[].plans(층별 배치도 CG)·supply(공급 방식)가 있으면 함께 그린다.
  */
 (function () {
   "use strict";
@@ -95,7 +96,7 @@
     var D = null;
     var S = { b: 0, f: "1", no: null };
 
-    getJSON(base + "cm-data.json?v=" + (opts.v || "1"))
+    getJSON(base + "cm-data.json?v=" + (opts.v || "3"))
       .then(function (d) {
         if (!alive) return;
         D = d;
@@ -147,17 +148,94 @@
         })
         .join("");
       el.innerHTML =
-        '<section class="cmd-hero">' +
-        '<p class="cmd-eyebrow">COMMERCIAL · ' + D.blocks.reduce(function (s, x) { return s + x.list.length; }, 0) + " STORES</p>" +
-        '<h2 class="cmd-h2">' + esc(D.title) + "</h2>" +
-        '<p class="cmd-lead">' + esc(D.lead) + "</p>" +
-        '<ul class="cmd-common">' + D.common.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
-        "</section>" +
+        heroHTML() +
+        pointsHTML() +
         '<div class="cmd-tabs" role="tablist" aria-label="블록 선택">' + tabs + "</div>" +
         '<div class="cmd-body" role="tabpanel">' + blockHTML(b) + "</div>" +
+        supplyHTML() +
         '<section class="cmd-notes"><h3 class="cmd-h4">확인해 주세요</h3><ul>' +
         D.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") +
         '</ul><p class="cmd-src">' + esc(D.source) + "</p></section>";
+    }
+
+    // 히어로: 리플렛 CG(brand) 가 있으면 이미지형, 없으면 예전 요약형(common 목록)
+    function heroHTML() {
+      var total = D.blocks.reduce(function (s, x) { return s + x.list.length; }, 0);
+      var B = D.brand;
+      if (!B) {
+        return (
+          '<section class="cmd-hero">' +
+          '<p class="cmd-eyebrow">COMMERCIAL · ' + total + " STORES</p>" +
+          '<h2 class="cmd-h2">' + esc(D.title) + "</h2>" +
+          '<p class="cmd-lead">' + esc(D.lead) + "</p>" +
+          '<ul class="cmd-common">' + (D.common || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" +
+          "</section>"
+        );
+      }
+      var jumps =
+        '<div class="cmd-jumps">' +
+        '<button type="button" class="cmd-jump cmd-jump--solid" data-jump=".cmd-tabs">점포별 면적·분양가 보기</button>' +
+        (D.supply ? '<button type="button" class="cmd-jump" data-jump=".cmd-supply">공급 방식 보기</button>' : "") +
+        "</div>";
+      return (
+        '<section class="cmd-hero cmd-hero--img">' +
+        '<figure class="cmd-hero__fig"><img src="' + esc(base + B.img) + '" width="' + B.w + '" height="' + B.h + '" alt="' + esc(B.alt) + '" decoding="async" fetchpriority="high"></figure>' +
+        '<div class="cmd-hero__txt">' +
+        '<p class="cmd-eyebrow">' + esc(B.eyebrow || "COMMERCIAL · " + total + " STORES") + "</p>" +
+        (B.kicker ? '<p class="cmd-hero__kicker">' + esc(B.kicker) + "</p>" : "") +
+        '<h2 class="cmd-h2">' + esc(B.title) + "</h2>" +
+        '<p class="cmd-hero__sub">' + esc(B.sub) + "</p>" +
+        jumps +
+        "</div>" +
+        '<p class="cmd-hero__note">' + esc(B.imgNote) + "</p>" +
+        "</section>" +
+        '<p class="cmd-lead cmd-lead--under">' + esc(D.lead) + "</p>"
+      );
+    }
+
+    function pointsHTML() {
+      if (!D.points || !D.points.length) return "";
+      return (
+        '<section class="cmd-points" aria-labelledby="cmd-points-h">' +
+        '<h3 id="cmd-points-h" class="cmd-h3">' + esc(D.pointsTitle || "핵심 포인트") + "</h3>" +
+        '<ol class="cmd-pts">' +
+        D.points
+          .map(function (p, i) {
+            return (
+              '<li class="cmd-pt"><span class="cmd-pt__n" aria-hidden="true">0' + (i + 1) + "</span>" +
+              '<b class="cmd-pt__t">' + esc(p.t) + "</b>" +
+              "<ul>" + p.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></li>"
+            );
+          })
+          .join("") +
+        "</ol></section>"
+      );
+    }
+
+    function supplyHTML() {
+      var P = D.supply;
+      if (!P) return "";
+      return (
+        '<section class="cmd-supply" aria-labelledby="cmd-supply-h">' +
+        '<p class="cmd-eyebrow">SUPPLY</p>' +
+        '<h3 id="cmd-supply-h" class="cmd-h3">' + esc(P.title) + "</h3>" +
+        '<p class="cmd-supply__lead">' + esc(P.lead) + "</p>" +
+        '<ol class="cmd-steps">' +
+        P.steps
+          .map(function (s, i) {
+            return '<li><span class="cmd-steps__n">STEP ' + (i + 1) + "</span><b>" + esc(s.t) + "</b><p>" + esc(s.d) + "</p></li>";
+          })
+          .join("") +
+        "</ol>" +
+        '<div class="cmd-rules">' +
+        '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.ruleTitle) + "</h4><ol>" +
+        P.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
+        "</ol></div>" +
+        '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.realTitle) + "</h4><p>" + esc(P.real) + "</p></div>" +
+        "</div>" +
+        '<p class="cmd-note">' + esc(P.note) + "</p>" +
+        "</section>"
+      );
     }
 
     function blockHTML(b) {
@@ -215,8 +293,15 @@
           );
         })
         .join("");
+      var plan = b.plans && b.plans[S.f];
+      var fig = plan
+        ? '<figure class="cmd-plan"><a href="' + esc(base + plan) + '" target="_blank" rel="noopener" aria-label="' + esc(b.short + " " + S.f + "층 배치도 크게 보기(새 창)") + '">' +
+          '<img src="' + esc(base + plan) + '" width="' + b.planSize[0] + '" height="' + b.planSize[1] + '" alt="' + esc(b.short + " " + S.f + "층 근린생활시설 배치도(CG)") + '" loading="lazy" decoding="async"></a>' +
+          "<figcaption>" + esc(b.short + " " + S.f + "층 배치도(CG)") + " · 누르면 크게 볼 수 있습니다.</figcaption></figure>"
+        : "";
       return (
-        '<div class="cmd-maphead"><h4 class="cmd-h4">' + S.f + "층 점포 배치 <small>(개략도 · 끝에서 끝까지 순서)</small></h4>" +
+        fig +
+        '<div class="cmd-maphead"><h4 class="cmd-h4">' + S.f + "층 점포 선택 <small>(" + (plan ? "배치 순서 개략도" : "개략도 · 끝에서 끝까지 순서") + ")</small></h4>" +
         '<ul class="cmd-legend" aria-label="분양가 구간(부가세 별도)">' + legend + "</ul></div>" +
         '<div class="cmd-map">' + segs + "</div>" +
         '<p class="cmd-note">점포를 누르면 면적·분양가가 보입니다. 금액은 부가세 별도 기준입니다.</p>'
@@ -290,6 +375,17 @@
       if (!D) return;
       var t = e.target.closest ? e.target.closest("button") : null;
       if (!t || !el.contains(t)) return;
+      if (t.hasAttribute("data-jump")) {
+        var to = el.querySelector(t.getAttribute("data-jump"));
+        if (to) {
+          // 데스크톱에서는 블록 탭이 고정되므로, 탭 아래 섹션으로 갈 때 탭 높이만큼 더 띄운다
+          var tabs = el.querySelector(".cmd-tabs");
+          var tabH = tabs && to !== tabs && window.getComputedStyle(tabs).position === "sticky" ? tabs.offsetHeight : 0;
+          var y = to.getBoundingClientRect().top + window.pageYOffset - headerOffset() - tabH - 12;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+        return;
+      }
       if (t.hasAttribute("data-b")) {
         var i = +t.getAttribute("data-b");
         if (i === S.b) return;
