@@ -57,14 +57,14 @@
     } else {
       var coupon = !pastKst(2026, 12, 6, 23, 59, 59);
       var fcfs = !pastKst(2026, 12, 26, 23, 59, 59);
-      var aptHref = fcfs ? '/register?product=apt&src=fcfs1226' : '/register?product=apt';
-      var aptSmall = fcfs ? '<small>12.26(토) 선착순 고객등록 포함</small>' : '';
+      // PM 지시(2026-12-04): 아파트 사전고객등록을 없애고 선착순 참여 고객등록(/fcfs, 이름·휴대전화)으로 받는다.
+      var aptSmall = fcfs ? '<small>12.26(토) 선착순 계약 예정 · 이름·휴대전화만</small>' : '';
       var txt = coupon
         ? '<span class="pc">사전고객등록·방문예약 후 모델하우스 방문 시 </span><b>스타벅스 커피 쿠폰 증정</b> (~12.6 일)'
         : '<span class="pc">청라 아크원 푸르지오 사전고객등록 · 방문예약</span><span class="mo">청라 아크원 푸르지오</span>';
       menuHtml = '<div id="pob-menu" class="pob-menu" role="menu" hidden>' +
         '<p>등록하실 상품을 선택해 주세요</p>' +
-        '<a role="menuitem" href="' + aptHref + '"><span>아파트 사전고객등록' + aptSmall + '</span><em>›</em></a>' +
+        '<a role="menuitem" href="/fcfs"><span>아파트 선착순 참여 고객등록' + aptSmall + '</span><em>›</em></a>' +
         '<a role="menuitem" href="/register?product=officetel"><span>오피스텔 사전고객등록</span><em>›</em></a>' +
         '<a role="menuitem" href="/register?product=commercial"><span>상가 사전고객등록</span><em>›</em></a></div>';
       rows.push({
@@ -79,7 +79,7 @@
     if (!pastKst(2026, 11, 28, 23, 59, 59) && p !== '/103b') {
       rows.push({ cls: 'pob-sm', href: '/103b', text: '11.28(토) 103㎡B 선착순 · 예비당첨자 추첨 예정 · 안내 보기 ›' });
     } else if (MODE !== 'staff' && !pastKst(2026, 12, 26, 23, 59, 59)) {
-      rows.push({ cls: 'pob-sm', href: '/register?product=apt&src=fcfs1226', text: '12.26(토) 아파트 선착순 계약 예정 · 선착순 고객등록 ›' });
+      if (p !== '/fcfs') rows.push({ cls: 'pob-sm pob-fcfs', href: '/fcfs', text: '12.26(토) 아파트 선착순 계약 예정 · 선착순 참여 고객등록 ›' });
     }
     if (!rows.length) return;
     var css = document.createElement('style');
@@ -88,6 +88,7 @@
       + '#plan-open-bar a{color:#fff;text-decoration:none}'
       + '#plan-open-bar a.pob-lg{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 44px;box-sizing:border-box;width:100%;font-size:15px;font-weight:700}'
       + '#plan-open-bar a.pob-sm{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:0 44px;box-sizing:border-box;width:100%;font-size:13px;font-weight:600;background:#173a34;border-top:1px solid rgba(255,255,255,.08)}'
+      + '#plan-open-bar a.pob-sm.pob-fcfs{background:#c3395a;color:#fff;font-weight:800;border-top:0}#plan-open-bar a.pob-sm.pob-fcfs:hover{background:#a92b4b}'
       + '#plan-open-bar .pob-lg--split{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;box-sizing:border-box;width:100%;min-height:46px;padding:6px 48px;font-size:14px;font-weight:700;line-height:1.3;text-align:center}'
       + '#plan-open-bar .pob-lg__txt{min-width:0;max-width:100%}#plan-open-bar .pob-lg__txt b{color:#e8c98f}'
       + '#plan-open-bar .pob-lg__btns{display:flex;flex:none;gap:8px;align-items:center;max-width:100%}'

@@ -48,10 +48,21 @@
 .tel{font-size:9.6cqw;font-weight:800;letter-spacing:-.02em;margin-top:4cqw;position:relative;z-index:2;color:#f3dcb9}
 .c4{background:linear-gradient(180deg,rgba(40,36,92,.15),rgba(34,30,80,.86) 60%,#221f52),url(/official/soon/commercial_bg_m.png) center top/cover}
 .c4 .cta{--ctabg:#d9d6ff;background:#d9d6ff;color:#221f52}
-.c5{background:radial-gradient(120% 90% at 50% 0%,#d8506f 0%,#c3395a 55%,#a92b4b 100%)}
-.c5 .cta{--ctabg:#f6bfcd;background:#f6bfcd;color:#a92b4b}
-.c5 .line{width:60cqw;height:1px;background:rgba(255,255,255,.45);margin-top:5cqw;position:relative;z-index:2}
-.c5 .chip{background:rgba(255,255,255,.18)}
+/* 2026-12-04 선착순 참여 고객등록 카드(맨 앞·강조) */
+.c5{background:radial-gradient(120% 85% at 50% 0%,#e0587a 0%,#c3395a 50%,#8f2340 100%);box-shadow:inset 0 0 0 2px #e8c98f}
+.c5 .h{font-size:10.4cqw}
+.c5 .big{font-size:15cqw;margin-top:3cqw;color:#fff4d6}
+.c5 .chip{background:#fff;color:#a92b4b;margin-top:2.4cqw}
+.c5 .tbl{margin-top:4.4cqw}
+.c5 .tr span{font-size:4cqw}
+.c5 .note{text-align:center;margin-top:3cqw}
+.c5 .cta{--ctabg:#e8c98f;background:#e8c98f;color:#1d2a25;font-size:4.8cqw;overflow:hidden}
+.c5 .cta::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:akp-shine 2.6s ease-in-out infinite}
+.flag{position:absolute;top:5.3cqw;left:5.3cqw;z-index:2;display:inline-flex;align-items:center;gap:1.6cqw;padding:1.2cqw 2.8cqw;border-radius:99px;background:#e8c98f;color:#3a1020;font-size:3.4cqw;font-weight:800;line-height:1.2}
+.flag i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#c3395a;animation:akp-blink 1.2s ease-in-out infinite}
+@keyframes akp-shine{0%{left:-40%}60%,100%{left:120%}}
+@keyframes akp-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.c5 .cta::before,.flag i{animation:none}}
 .c3 .chip{background:rgba(255,255,255,.14)}
 @media (max-width:1399px){
   .akp-nav{display:block}

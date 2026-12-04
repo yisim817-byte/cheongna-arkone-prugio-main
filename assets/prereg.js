@@ -248,7 +248,28 @@
   var done = document.getElementById("prereg-done");
   var alertBox = document.getElementById("prereg-alert");
   var requestedProduct = new URLSearchParams(location.search).get("product");
-  var product = requestedProduct === "apt" || requestedProduct === "officetel" || requestedProduct === "commercial" ? requestedProduct : "";
+  // PM 지시(2026-12-04): 아파트 사전고객등록은 없애고 선착순 참여 고객등록(/fcfs, 이름·휴대전화)으로 받는다.
+  // 옛 아파트·선착순 주소(product=apt, src=fcfs1226)는 /fcfs 로 보낸다(utm 유지). 폼의 아파트 선택지는 숨긴다.
+  if (requestedProduct === "apt" || new URLSearchParams(location.search).get("src") === "fcfs1226") {
+    var fcfsKeep = new URLSearchParams();
+    new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf("utm_") === 0) fcfsKeep.set(k, v); });
+    location.replace("/fcfs" + (fcfsKeep.toString() ? "?" + fcfsKeep.toString() : ""));
+    return;
+  }
+  var product = requestedProduct === "officetel" || requestedProduct === "commercial" ? requestedProduct : "";
+  form.querySelectorAll('[name="product"][value="apt"]').forEach(function (input) {
+    var opt = input.closest("label") || input.parentNode;
+    if (opt) { opt.hidden = true; opt.style.display = "none"; }
+    input.disabled = true;
+    var holder = opt && opt.parentNode;
+    if (holder && !holder.querySelector(".fcfs-go")) {
+      var go = document.createElement("p");
+      go.className = "fcfs-go";
+      go.style.cssText = "grid-column:1/-1;flex-basis:100%;width:100%;margin:8px 0 0;font-size:13px;line-height:1.5;text-align:left";
+      go.innerHTML = '아파트는 <a href="/fcfs" style="color:#c3395a;font-weight:700;text-decoration:underline">선착순 참여 고객등록 ›</a>(이름·휴대전화)으로 접수합니다.';
+      holder.appendChild(go);
+    }
+  });
   function applyProduct(value) {
     product = value;
     form.querySelectorAll("[data-product-option]").forEach(function (option) { option.hidden = option.getAttribute("data-product-option") !== product; });
@@ -264,19 +285,8 @@
     input.addEventListener("change", function () { if (input.checked) applyProduct(input.value); });
   });
   if (product) applyProduct(product);
-  var wo30Titles = { apt: "아파트 사전고객등록", officetel: "오피스텔 사전고객등록", commercial: "상가 사전고객등록" };
+  var wo30Titles = { officetel: "오피스텔 사전고객등록", commercial: "상가 사전고객등록" };
   if (wo30Titles[product]) document.title = wo30Titles[product] + " | 청라 아크원 푸르지오";
-  if (new URLSearchParams(location.search).get("src") === "fcfs1226") {
-    try { if (!sessionStorage.getItem("utm_content")) sessionStorage.setItem("utm_content", "fcfs1226"); } catch (e) {}
-    if (!document.querySelector(".wo30-fcfs")) {
-      var wo30Note = document.createElement("p");
-      wo30Note.className = "wo30-fcfs";
-      wo30Note.setAttribute("role", "note");
-      wo30Note.textContent = "12.26(토) 아파트 선착순 계약 예정 · 선착순 고객등록은 아파트 사전고객등록으로 접수됩니다.";
-      wo30Note.style.cssText = "margin:0 0 16px;padding:12px 14px;border-left:4px solid #C3395A;background:#fdecef;color:#1c2b28;font-weight:700;line-height:1.5";
-      form.parentNode.insertBefore(wo30Note, form);
-    }
-  }
 
   function hyphen(value) {
     var digits = value.replace(/\D/g, "").slice(0, 11);

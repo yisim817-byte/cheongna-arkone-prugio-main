@@ -1,4 +1,4 @@
-/* 작업지시서 30 · 본사 팝업 5장. 기존 팝업 파일은 두고 이 모듈만 연다. */
+/* 작업지시서 30 · 본사 팝업 5장. 기존 팝업 파일은 두고 이 모듈만 연다. (2026-12-04 선착순 참여 고객등록 카드 맨 앞) */
 (function () {
   "use strict";
   if (window.__akpWO30) return;
@@ -9,7 +9,7 @@
     if (p.length > 1 && p.charAt(p.length - 1) === "/") p = p.slice(0, -1);
     return p || "/";
   }
-  if (/^\/(register|visit|privacy|admin)(\/|$)/.test(path())) return;
+  if (/^\/(register|visit|privacy|admin|fcfs)(\/|$)/.test(path())) return;
 
   function past(y, m, d, hh, mm, ss) {
     return Date.now() > Date.UTC(y, m - 1, d, hh - 9, mm, ss);
@@ -26,6 +26,19 @@
 
   var LOGO = '<img class="logo" src="/official/soon/logo.svg" alt="PRUGIO">';
   var cards = [];
+  // PM 지시(2026-12-04): 선착순 카드를 「선착순 참여 고객등록」으로 바꿔 맨 앞에 크게 둔다. 아파트는 이름·휴대전화만 받는 /fcfs 로 접수.
+  if (!past(2026, 12, 26, 23, 59, 59)) {
+    cards.push(
+      '<a class="card c5" href="/fcfs">' + LOGO +
+      '<span class="flag"><i></i>고객등록 접수 중</span>' +
+      '<p class="k">청라 아크원 푸르지오 아파트</p><p class="h">선착순 참여<br>고객등록</p>' +
+      '<p class="big">12.26<small>(토)</small></p><span class="chip">선착순 계약 예정</span>' +
+      '<div class="tbl"><div class="tr"><b class="c-rose">등록 항목</b><span>이름 · 휴대전화</span></div>' +
+      '<div class="tr"><b class="c-sand">등록 후</b><span>담당자 배정 · 확인 문자</span></div></div>' +
+      '<p class="note">※ 고객등록은 계약이 아니며 계약 순서를 정하지 않습니다. 대상 세대·조건은 사업주체 공지에 따릅니다.</p>' +
+      '<span class="cta">선착순 참여 고객등록 <i></i></span></a>'
+    );
+  }
   if (!past(2026, 12, 6, 23, 59, 59)) {
     cards.push(
       '<a class="card c1" href="/visit">' + LOGO +
@@ -69,22 +82,12 @@
     '<p class="disc">※ 본 홈페이지에 사용된 CG 및 이미지는 실제와 다를 수 있습니다.</p>' +
     '<span class="cta">상가 사전고객등록 <i></i></span></a>'
   );
-  if (!past(2026, 12, 26, 23, 59, 59)) {
-    cards.push(
-      '<a class="card c5" href="/register?product=apt&src=fcfs1226">' + LOGO +
-      '<p class="k">청라 아크원 푸르지오 아파트</p><p class="h">선착순 계약</p>' +
-      '<p class="big">12.26<small>(토)</small></p><span class="chip">예정</span><div class="line"></div>' +
-      '<p class="sub" style="margin-top:4cqw">선착순 고객등록</p>' +
-      '<p class="note" style="text-align:center">아파트 사전고객등록으로 접수됩니다.<br>※ 대상 세대·조건은 사업주체 공지에 따릅니다. 고객등록은 계약이 아닙니다.</p>' +
-      '<span class="cta">선착순 고객등록 <i></i></span></a>'
-    );
-  }
   if (!cards.length) return;
 
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css";
+    link.href = "/ark-popup-wo30.css?v=20261204";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
