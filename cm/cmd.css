@@ -216,3 +216,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cmd .cmd-u { transition: none; }
 }
+/* ARK-1222-WEBFIX D6: 부가세·평 표기 등 보조 글자 11px 이상 */
+.cmd small { font-size: max(11px, 0.85em); }
+.cmd .cmd-sum dd small, .cmd .cmd-area td small, .cmd .cmd-table thead th small { font-size: max(11px, 0.85em); }

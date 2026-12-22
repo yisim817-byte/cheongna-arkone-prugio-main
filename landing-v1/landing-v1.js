@@ -1,4 +1,4 @@
-/* landing-v1.js — 청라 아크원 푸르지오 메인 랜딩 v1 (작업지시서 33, 20261129)
+/* landing-v1.js — 청라 아크원 푸르지오 메인 랜딩 v1 (작업지시서 33, 20261129 · ARK-1222-WEBFIX 20261222)
    · 이 파일은 고치지 말고 그대로 복사합니다. 문구·날짜를 바꿀 때는 새 작업지시서로만 바꿉니다.
    · 하는 일: 기준일·D-day, 날짜별 문구 전환(data-lv1-on / data-lv1-hi), 타입 탭, 등장 모션,
      우측 챕터 내비, 고정 요소(챕터 내비·모바일 하단바)를 body 로 옮기기, 버튼 클릭 측정.
@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   if (window.LV1) return;
-  var VER = "20261129";
+  var VER = "20261222";
   var FCFS = "2026-12-26";
   var ASSET = "/landing-v1/img/";
   var T = {
@@ -75,6 +75,7 @@
     html.classList.add("lv1-js", "lv1-on");
     var d = today();
     root.setAttribute("data-lv1-today", d);
+    var APT = html.getAttribute("data-apt-all") === "1" ? "all" : d <= FCFS ? "fcfs" : "consult";
 
     /* 고정 요소를 body 로 옮긴다(사이트의 transform·overflow 영향을 받지 않게) */
     var portal = document.createElement("div");
@@ -93,6 +94,11 @@
     scopes.forEach(function (sc) {
       all(sc, "[data-lv1-on]").forEach(function (e) { e.classList.toggle("lv1-off", !inRange(e.getAttribute("data-lv1-on"), d)); });
       all(sc, "[data-lv1-hi]").forEach(function (e) { e.classList.toggle("lv1-hi", inRange(e.getAttribute("data-lv1-hi"), d)); });
+      // ARK-1222-WEBFIX 3절 스위치: <html data-apt-all="1"> 이면 선착순(fcfs) 요소를 내리고 그 뒤(post) 요소를 올린다.
+      all(sc, "[data-lv1-apt]").forEach(function (e) {
+        var off = (e.getAttribute("data-lv1-apt") === "fcfs") !== (APT === "fcfs") || (e.hasAttribute("data-lv1-on") && !inRange(e.getAttribute("data-lv1-on"), d));
+        e.classList.toggle("lv1-off", off);
+      });
     });
     var stamp = root.querySelector("#lv1-stamp");
     if (stamp) { var p = d.split("-"); stamp.textContent = p[0] + "." + (+p[1]) + "." + (+p[2]); }

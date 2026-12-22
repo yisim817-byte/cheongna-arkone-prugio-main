@@ -175,7 +175,7 @@
       var jumps =
         '<div class="cmd-jumps">' +
         '<button type="button" class="cmd-jump cmd-jump--solid" data-jump=".cmd-tabs">점포별 면적·분양가 보기</button>' +
-        (D.supply ? '<button type="button" class="cmd-jump" data-jump=".cmd-supply">공급 방식 보기</button>' : "") +
+        (D.supply ? '<button type="button" class="cmd-jump" data-jump=".cmd-supply">' + esc(D.supply.title) + ' 보기</button>' : "") +
         "</div>";
       return (
         '<section class="cmd-hero cmd-hero--img">' +
@@ -217,22 +217,25 @@
       if (!P) return "";
       return (
         '<section class="cmd-supply" aria-labelledby="cmd-supply-h">' +
-        '<p class="cmd-eyebrow">SUPPLY</p>' +
+        '<p class="cmd-eyebrow">CONTRACT</p>' +
         '<h3 id="cmd-supply-h" class="cmd-h3">' + esc(P.title) + "</h3>" +
         '<p class="cmd-supply__lead">' + esc(P.lead) + "</p>" +
         '<ol class="cmd-steps">' +
         P.steps
           .map(function (s, i) {
-            return '<li><span class="cmd-steps__n">STEP ' + (i + 1) + "</span><b>" + esc(s.t) + "</b><p>" + esc(s.d) + "</p></li>";
+            return '<li><span class="cmd-steps__n">STEP ' + (i + 1) + "</span><b>" + esc(s.t) + "</b>" + (s.d ? "<p>" + esc(s.d) + "</p>" : "") + "</li>";
           })
           .join("") +
         "</ol>" +
-        '<div class="cmd-rules">' +
-        '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.ruleTitle) + "</h4><ol>" +
-        P.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
-        "</ol></div>" +
-        '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.realTitle) + "</h4><p>" + esc(P.real) + "</p></div>" +
-        "</div>" +
+        // ARK-1222-WEBFIX C5: 우선순위 규칙 문단은 데이터에서 뺐다. 있으면 그린다.
+        (P.rules && P.rules.length
+          ? '<div class="cmd-rules">' +
+            '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.ruleTitle) + "</h4><ol>" +
+            P.rules.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
+            "</ol></div>" +
+            (P.real ? '<div class="cmd-rule"><h4 class="cmd-h4">' + esc(P.realTitle) + "</h4><p>" + esc(P.real) + "</p></div>" : "") +
+            "</div>"
+          : "") +
         '<p class="cmd-note">' + esc(P.note) + "</p>" +
         "</section>"
       );

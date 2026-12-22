@@ -355,3 +355,12 @@ html.lv1-js .lv1.lv1.lv1.lv1 .lv1-kb img{transform:none;transition:none}
 html.lv1-on .quick-mo,html.lv1-on nav.mbar,html.lv1-on .mobile-cta,html.lv1-on .ak-mbar,html.lv1-on .rd-mobile-bar,html.lv1-on .om-nav{display:none!important}
 html:has(#lv1) .quick-mo,html:has(#lv1) nav.mbar,html:has(#lv1) .mobile-cta,html:has(#lv1) .ak-mbar,html:has(#lv1) .rd-mobile-bar,html:has(#lv1) .om-nav{display:none!important}
 @media (max-width:768px){html:has(#lv1) body{padding-bottom:64px!important}}
+/* ARK-1222-WEBFIX B2 · B6: 판매 현황 칩 — 「지금 계약 가능」 민트, 선착순 로즈(흰 바탕 로즈 글자), 4장 같은 모양·크기 · 오피스텔 3단계 */
+.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip.lv1-ok{background:#CFE7DA;color:#173238}
+.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip.lv1-fc,.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip.lv1-dd{background:#fff;color:var(--rose-d)}
+.lv1.lv1.lv1.lv1 .lv1-tl.lv1-tl3{grid-template-columns:repeat(3,1fr)}
+.lv1.lv1.lv1.lv1 .lv1-tl3 b{font-size:30px}
+@media (max-width:768px){.lv1.lv1.lv1.lv1 .lv1-tl.lv1-tl3{grid-template-columns:repeat(3,1fr);column-gap:8px}.lv1.lv1.lv1.lv1 .lv1-tl3 div{padding-right:4px}.lv1.lv1.lv1.lv1 .lv1-tl3 b{font-size:26px}.lv1.lv1.lv1.lv1 .lv1-tl3 span{font-size:13px}}
+/* ARK-1222-WEBFIX D2: 판매 현황 카드 글자 11px 아래로 내려가지 않게 */
+.lv1.lv1.lv1.lv1 .lv1-card .lv1-tr b{font-size:max(11px,3.6cqw)}
+.lv1.lv1.lv1.lv1 .lv1-card .lv1-tr span,.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip{font-size:max(11px,3.9cqw)}
