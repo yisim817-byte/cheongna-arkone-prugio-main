@@ -77,20 +77,19 @@
 
   var launch = el("button", "akc-launch");
   launch.type = "button";
-  launch.setAttribute("aria-label", "AI 상담 열기");
+  launch.setAttribute("aria-label", "무엇이든 물어보세요 상담 열기");
   launch.appendChild(el("i"));
-  launch.appendChild(el("b", null, "AI 상담"));
-  launch.appendChild(el("span", null, "24시간"));
+  launch.appendChild(el("b", null, "무엇이든 물어보세요"));
 
   var box = el("section", "akc");
   box.hidden = true;
   box.setAttribute("role", "dialog");
-  box.setAttribute("aria-label", "청라 아크원 푸르지오 AI 상담");
+  box.setAttribute("aria-label", "무엇이든 물어보세요");
 
   var hd = el("div", "akc-hd");
   var ttl = el("div");
-  ttl.appendChild(el("strong", null, "청라 아크원 푸르지오 AI 상담"));
-  ttl.appendChild(el("small", null, "공고·분양광고 기준으로 답해 드립니다"));
+  ttl.appendChild(el("strong", null, "무엇이든 물어보세요"));
+  ttl.appendChild(el("small", null, "청라 아크원 푸르지오 · 공고·분양광고 기준 AI 답변"));
   var x = el("button", "akc-x", "×");
   x.type = "button";
   x.setAttribute("aria-label", "닫기");
@@ -143,7 +142,7 @@
   var busy = false;
 
   function save() {
-    try { sessionStorage.setItem(STORE, JSON.stringify(history.slice(-12))); } catch (e) { /* 저장 실패 무시 */ }
+    try { sessionStorage.setItem(STORE, JSON.stringify(history.slice(-8))); } catch (e) { /* 저장 실패 무시 */ }
   }
   function add(role, text, extra) {
     var m = el("div", "akc-m " + (role === "user" ? "u" : "a") + (extra ? " " + extra : ""), text);
@@ -153,7 +152,7 @@
   }
   function render() {
     log.textContent = "";
-    add("assistant", "안녕하세요. 청라 아크원 푸르지오 AI 상담입니다.\n분양가·타입·계약 일정·입지를 공고 기준으로 안내해 드려요. 정확한 동·호와 조건은 상담으로 확인해 주세요.");
+    add("assistant", "안녕하세요. 청라 아크원 푸르지오에 대해 무엇이든 물어보세요.\n분양가·타입·계약 일정·입지를 공고 기준으로 안내해 드려요. 정확한 동·호와 조건은 상담으로 확인해 주세요.");
     history.forEach(function (m) { add(m.role, m.content); });
     chips.hidden = history.length > 0;
   }
@@ -182,7 +181,7 @@
     fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: history.slice(-12) }),
+      body: JSON.stringify({ messages: history.slice(-8) }),
       signal: ctl ? ctl.signal : undefined,
     }).then(function (r) { return r.json().catch(function () { return null; }); })
       .then(function (d) {

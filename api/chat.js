@@ -1,14 +1,14 @@
 // 청라 아크원 푸르지오 AI 상담 챗봇 API (Vercel Function, Node)
-// - 환경변수: ANTHROPIC_API_KEY(필수), CHAT_MODEL(선택, 기본 claude-opus-5-6), CHAT_EFFORT(선택, 기본 low)
+// - 환경변수: ANTHROPIC_API_KEY(필수), CHAT_MODEL(선택, 기본 claude-sonnet-5-6), CHAT_EFFORT(선택, 기본 low)
 // - 대화는 저장하지 않는다. 전화번호·주민번호 형태는 모델에 보내기 전에 지운다.
 // - 답변에 금지 문구가 나오면 그 답변을 버리고 안내 문구로 바꾼다.
 import Anthropic from "@anthropic-ai/sdk";
 import { KB, KB_VERSION } from "./_kb.js";
 
 const PHONE = "1833-3872";
-const MODEL = process.env.CHAT_MODEL || "claude-opus-5-6";
+const MODEL = process.env.CHAT_MODEL || "claude-sonnet-5-6";
 const EFFORT = process.env.CHAT_EFFORT || "low";
-const MAX_TURNS = 12;          // 주고받은 메시지 최대 개수
+const MAX_TURNS = 8;           // 주고받은 메시지 최대 개수
 const MAX_USER_CHARS = 500;
 const MAX_ASSISTANT_CHARS = 1500;
 const RATE_LIMIT = 20;         // IP당 10분 20회 (인스턴스 단위, 최선 노력)
@@ -137,7 +137,7 @@ export function buildRequest(msgs) {
   last.content = `[오늘 날짜: ${todayKST()} (한국시간)]\n${last.content}`;
   const params = {
     model: MODEL,
-    max_tokens: 2000,
+    max_tokens: 1200,
     system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
     messages,
     output_config: { effort: EFFORT },
