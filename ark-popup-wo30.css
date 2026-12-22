@@ -92,18 +92,18 @@ html.akp-open{overflow:hidden}
 .g-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .g-in{width:100%;display:flex;flex-direction:column;align-items:center;border-radius:3.75cqw;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);box-shadow:0 2px 14px rgba(0,0,0,.16);padding-top:8.125cqw}
 .g-logo{display:block;height:8.125cqw;width:auto}
-.g-name{margin:1.875cqw 0 0;font-size:4.0625cqw;font-weight:500;color:#2e3a37;letter-spacing:-.02em}
+.g-name{margin:1.875cqw 0 0;line-height:1.35;font-size:4.0625cqw;font-weight:500;color:#2e3a37;letter-spacing:-.02em}
 .g-title{margin:5cqw 0 0;font-size:8.125cqw;font-weight:800;letter-spacing:-.156cqw;line-height:1.25;color:rgb(13,44,37);white-space:nowrap}
 .g-art{display:block;width:63cqw;height:auto;margin:4.4cqw 0 0 3cqw;overflow:visible}
 .g-art text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif}
-.g-item{margin:2.8cqw 0 0;font-size:5.9375cqw;font-weight:800;letter-spacing:-.03em;color:rgb(21,66,55)}
-.g-cut{margin:.6cqw 0 0;font-size:3.125cqw;color:#8b9196}
+.g-item{margin:2.8cqw 0 0;line-height:1.25;font-size:5.9375cqw;font-weight:800;letter-spacing:-.03em;color:rgb(21,66,55)}
+.g-cut{margin:.6cqw 0 0;line-height:1.35;font-size:3.125cqw;color:#8b9196}
 .g-line{align-self:stretch;margin:3.75cqw 6.875cqw 0;border:0;border-top:1px solid #d3dce3}
-.g-sub{margin:4.4cqw 0 0;font-size:6.25cqw;font-weight:800;letter-spacing:-.04em;color:rgb(13,44,37);white-space:nowrap}
+.g-sub{margin:4.4cqw 0 0;line-height:1.25;font-size:6.25cqw;font-weight:800;letter-spacing:-.04em;color:rgb(13,44,37);white-space:nowrap}
 .g-txt{margin:2.2cqw 0 0;padding:0 4cqw 6.875cqw;font-size:3.90625cqw;line-height:1.65;color:#4a5055;letter-spacing:-.02em}
 .g-btns{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;height:16.875cqw;border-radius:0 0 3.75cqw 3.75cqw;overflow:hidden}
-.g-today{border:0;margin:0;background:#33373c;color:#c8cbcf;font:inherit;font-size:4.375cqw;font-weight:500;cursor:pointer}
-.g-go{display:flex;align-items:center;justify-content:center;gap:2.2cqw;background:rgb(206,171,99);color:#fff;font-size:4.6875cqw;font-weight:700;text-decoration:none}
+.g-today{border:0;margin:0;line-height:1.2;background:#33373c;color:#c8cbcf;font:inherit;font-size:4.375cqw;font-weight:500;cursor:pointer}
+.g-go{line-height:1.2;display:flex;align-items:center;justify-content:center;gap:2.2cqw;background:rgb(206,171,99);color:#fff;font-size:4.6875cqw;font-weight:700;text-decoration:none}
 .g-ico{width:5.6cqw;height:5.6cqw;flex:none}
 .g-today:focus-visible,.g-go:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (min-width:769px){.card.gift{width:min(420px,calc((100dvh - var(--pob-h,72px) - 110px) / 1.69))}}
