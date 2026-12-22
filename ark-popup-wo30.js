@@ -1,4 +1,4 @@
-/* 작업지시서 30·31 · 첫 화면 팝업(본사·직원 공용). ARK-1222-WEBFIX: 사은품 → 아파트 → 오피스텔 → 상업시설 → 행사, 5장 같은 틀.
+/* 작업지시서 30·31 · 첫 화면 팝업(본사·직원 공용). ARK-1222-WEBFIX-P2: 사은품 → 아파트 → 오피스텔 → 상업시설 → 행사, 작게 한 화면에 나열.
    직원 사이트는 <script data-phone data-visit data-register> 로 번호와 열려 있는 등록 방식만 바꾼다. */
 (function () {
   "use strict";
@@ -44,84 +44,45 @@
   var REG_ON = !STAFF || S.getAttribute("data-register") === "on";
   var V_GO = VISIT_ON ? "/visit" : TELURL, V_LB = VISIT_ON ? "방문고객등록" : "전화 방문예약";
   function regGo(product) { return REG_ON ? "/register?product=" + product : TELURL; }
-  var cards = [];
-  var CURVES = '<g fill="none" stroke="#fff" stroke-width="5" opacity=".1"><path d="M-10 118C40 84 96 76 210 92"/><path d="M-10 132C46 98 100 90 210 106"/></g>';
-  // 그림 칸: 카드 가로 63% · 높이는 쿠폰 그림과 같음(같은 viewBox) · 상품 색 바탕 + 흰 글자 2줄
-  function art(color, big, small, size) {
-    return '<svg class="g-art g-art--p" viewBox="0 0 200 128" aria-hidden="true"><defs><clipPath id="g-c' + cards.length + '"><rect x="0" y="4" width="200" height="108" rx="10"/></clipPath></defs>' +
-      '<rect x="0" y="4" width="200" height="108" rx="10" fill="' + color + '"/><g clip-path="url(#g-c' + cards.length + ')">' + CURVES + '</g>' +
-      '<text x="100" y="60" text-anchor="middle" fill="#fff" font-size="' + (size || 30) + '" font-weight="800" letter-spacing="-.6">' + big + '</text>' +
-      '<text x="100" y="86" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" opacity=".92">' + small + '</text></svg>';
-  }
-  var GIFT_ART =
-    '<svg class="g-art" viewBox="0 0 200 128" aria-hidden="true">' +
-    '<defs><clipPath id="g-cp"><rect x="0" y="4" width="168" height="108" rx="10"/></clipPath>' +
-    '<linearGradient id="g-cupg" x1="0" x2="1"><stop offset="0" stop-color="#e9ecec"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9dddd"/></linearGradient></defs>' +
-    '<ellipse cx="96" cy="120" rx="92" ry="5" fill="rgba(13,44,37,.13)"/>' +
-    '<rect x="0" y="4" width="168" height="108" rx="10" fill="rgb(21,66,55)"/>' +
-    '<g clip-path="url(#g-cp)" fill="none" stroke="rgb(126,206,182)" stroke-width="5" opacity=".2">' +
-    '<path d="M-10 118C40 84 96 76 180 92"/><path d="M-10 132C46 98 100 90 180 106"/><path d="M-10 146C52 112 104 104 180 120"/></g>' +
-    '<text x="14" y="52" fill="rgb(241,234,216)" font-size="12" font-weight="800" letter-spacing=".5">COFFEE COUPON</text>' +
-    '<text x="13" y="74" fill="#fff" font-size="19" font-weight="800" letter-spacing="-.4">커피 쿠폰</text>' +
-    '<path d="M122 42h62l-6.5 80a5 5 0 0 1-5 4.5h-39a5 5 0 0 1-5-4.5z" fill="url(#g-cupg)"/>' +
+  // ARK-1222-WEBFIX-P2: 5개를 작게 한 화면에 나열. PC(1100px 이상) 작은 세로 카드 한 줄, 그 아래는 화면 아래 목록 판. 문구는 P2 3절 원장만 쓴다.
+  var items = [];
+  // 그림 칸(PC)과 색 칩(모바일)은 한쪽이 숨겨지므로 그라데이션 id 를 따로 둔다.
+  function cup(id) { return '<svg class="akp-cup" viewBox="115 20 76 110" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#e9ecec"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9dddd"/></linearGradient></defs>' +
+    '<path d="M122 42h62l-6.5 80a5 5 0 0 1-5 4.5h-39a5 5 0 0 1-5-4.5z" fill="url(#' + id + ')"/>' +
     '<rect x="117" y="30" width="72" height="13" rx="4" fill="#f4f5f5" stroke="#d3d8d8"/>' +
     '<ellipse cx="153" cy="30" rx="36" ry="8" fill="#fbfbfb" stroke="#d3d8d8"/>' +
-    '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/>' +
-    '<ellipse cx="146" cy="29" rx="10" ry="1.6" fill="#6b4630" opacity=".8"/></svg>';
-  var CAL_ICON =
-    '<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg>';
-  // o: [key, ②큰제목, ③그림, ④핵심, ⑤작은표기, ⑥소제목, [⑦-1, ⑦-2, ⑦-3], ⑧버튼, 연결]
-  function card(o) {
-    var id = "akp-" + o[0] + "-t";
-    cards.push(
-      '<div class="card gift g-' + o[0] + '" role="group" aria-labelledby="' + id + '"><div class="g-in">' +
-      '<img class="g-logo" src="/resources/img/common/logotype.svg" alt="PRUGIO">' +
-      '<p class="g-name">청라 아크원 푸르지오</p>' +
-      '<p class="g-title" id="' + id + '">' + o[1] + '</p>' + o[2] +
-      '<p class="g-item">' + o[3] + '</p><p class="g-cut">' + (o[4] || "&nbsp;") + '</p><hr class="g-line">' +
-      '<p class="g-sub">' + o[5] + '</p>' +
-      '<p class="g-txt"><span>' + o[6].join("</span><span>") + '</span></p>' +
-      '<div class="g-btns"><button type="button" class="g-today" data-akp-act="today">오늘 하루 보지 않기</button>' +
-      '<a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
-    );
-  }
-  if (STAFF) {
-    card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문예약 후 모델하우스 방문",
-      ["방문 전 " + TEL + "로 방문예약해 주세요.", "방문하시면 담당자가 쿠폰을 안내해 드립니다.", "쿠폰 지급 조건은 " + TEL + "로 확인해 주세요."], V_LB, V_GO]);
-  } else {
-    card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 모델하우스 방문",
-      ["방문고객등록 후 받으신 문자로 입장하세요.", "담당자에게 문자를 보여주시면 쿠폰을 보내드립니다.", "쿠폰 지급 조건은 " + TEL + "로 확인해 주세요."], "방문고객등록", "/visit"]);
-  }
+    '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/></svg>'; }
+  // o: [key, 색, 그림 칸 큰 글자, 작은 글자, 제목, 한 줄, PC 버튼, 모바일 알약, 연결]
+  function item(o) { items.push(o); }
+  var G = "rgb(21,66,55)";
+  item(["gift", G, "", "", "방문예약 고객 사은품", "스타벅스 커피 쿠폰 증정", V_LB, V_LB, V_GO]);
   if (APT === "fcfs") {
-    card(["apt", "아파트 선착순 계약", art("#C3395A", '12.26<tspan font-size="20">(토)</tspan>', "선착순 계약 예정"), "84㎡A · B · C · D · 103㎡A", "일정 · 대상은 사업주체 공지에 따릅니다", "103㎡B는 지금 계약 가능",
-      ["12.26(토) 선착순은 참여 고객등록 후 안내합니다.", "103㎡B 계약 가능한 동 · 호는 방문 상담 때 안내합니다.", "고객등록은 계약이 아니며 계약 순서를 정하지 않습니다."], STAFF ? (REG_ON ? "선착순 참여 고객등록" : "전화 상담") : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
+    var aptPc = STAFF && !REG_ON ? "전화 상담" : "선착순 참여 고객등록";
+    item(["apt", "#C3395A", "12.26(토)", "선착순 예정", "아파트 선착순 계약", "84㎡ · 103㎡A 예정 · 103㎡B 지금 계약", aptPc, STAFF && !REG_ON ? "전화 상담" : "참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
   } else {
-    // 12.27~ 원장 문구. 스위치(전 타입)일 때는 ②·③ 작은 글자만 「지금 계약 가능」으로 바꾼다.
-    card(["apt", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", art("#C3395A", "84㎡ · 103㎡", APT === "all" ? "지금 계약 가능" : "계약 상담", 27), "103㎡B 지금 계약 가능", "", "방문 상담 후 계약",
-      ["계약 가능한 타입 · 동 · 호는 방문 상담 때 안내합니다.", "방문고객등록 후 받으신 문자로 입장하세요.", "공급금액은 입주자모집공고 기준입니다."], V_LB, V_GO]);
+    // 스위치(전 타입)는 WEBFIX 3절 값. 꺼져 있으면 P2 교체표 12.27 값.
+    item(["apt", "#C3395A", "84 · 103㎡", "아파트", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", "103㎡B 지금 계약 · 방문 상담 후 안내", V_LB, V_LB, V_GO]);
   }
-  card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
-    ["계약 가능한 타입 · 호실은 방문 상담 때 안내합니다.", "3개 동 · 최고 49층 · 전용 105㎡부터.", "공급금액은 분양광고 기준이며 호실별로 다릅니다."], V_LB, V_GO]);
-  card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
-    ["전면 28m · 측면 20m 도로변, 1층 층고 6m.", "계약 가능한 점포는 등록 후 담당자가 안내합니다.", "점포별 조건은 상담 때 확인해 주세요."], REG_ON ? "상업시설 관심고객등록" : "전화 상담", regGo("commercial")]);
-  var EV3 = "행사 내용은 현장 사정에 따라 바뀔 수 있습니다.";
-  if (D <= "2026-12-25") {
-    card(["ev", "12월 모델하우스 방문 행사", art("rgb(21,66,55)", '12.27<tspan font-size="20">(일)</tspan>', "경품 추첨 14시 · 16시"), "연말 감사 경품 추첨", "행사 일정은 예정입니다", "12.24 · 12.25 산타 방문",
-      ["산타 방문은 사전예약제, 하루 100명입니다.", "12.25(금)까지 방문 고객 케이크 증정, 선착순입니다.", EV3], V_LB, V_GO]);
-  } else if (D <= "2026-12-27") {
-    card(["ev", "12월 모델하우스 방문 행사", art("rgb(21,66,55)", '12.27<tspan font-size="20">(일)</tspan>', "경품 추첨 14시 · 16시"), "연말 감사 경품 추첨", "행사 일정은 예정입니다", "12.27(일) 연말 경품 추첨",
-      ["경품 추첨은 14시와 16시, 하루 두 번입니다.", "추첨 참여 방법은 현장에서 안내합니다.", EV3], V_LB, V_GO]);
-  } else if (D <= "2027-01-03") {
-    card(["ev", "1월 모델하우스 방문 행사", art("rgb(21,66,55)", '1.2<tspan font-size="17">(토)</tspan> · 1.3<tspan font-size="17">(일)</tspan>', "신년 타로점", 25), "1.3(일) 경품 추첨", "행사 일정은 예정입니다", "어린이 미술학교",
-      ["미술학교는 1.6 · 1.9 · 1.13 · 1.16, 6~10세 대상입니다.", "회당 40명입니다. 참여 방법은 현장에서 안내합니다.", EV3], V_LB, V_GO]);
-  }
+  item(["ot", "#32555B", "987실", "오피스텔", "오피스텔 지금 계약 가능", "청약통장 없이 · 전용 105~136㎡", V_LB, V_LB, V_GO]);
+  item(["cm", "#2A2760", "96개 점포", "상업시설", "상업시설 지금 계약 가능", "아크원 43 · 피크원 53", REG_ON ? "상업시설 관심고객등록" : "전화 상담", REG_ON ? "관심고객등록" : "전화 상담", regGo("commercial")]);
+  if (D <= "2026-12-27") item(["ev", G, "12.27(일)", "경품 추첨", "12월 모델하우스 방문 행사", "경품 추첨 14시 · 16시 예정", V_LB, V_LB, V_GO]);
+  else if (D <= "2027-01-03") item(["ev", G, "1.2 · 1.3", "신년 타로점", "1월 모델하우스 방문 행사", "1.3(일) 경품 추첨 · 어린이 미술학교 예정", V_LB, V_LB, V_GO]);
+  var NOTE = "일정 · 대상 · 행사 내용은 사업주체 공지에 따르며 변경될 수 있습니다. 고객등록은 계약이 아닙니다.";
+  var cards = items.map(function (o) {
+    var art = o[0] === "gift"
+      ? '<span class="akp-art akp-art--gift" style="background:' + o[1] + '"><b>커피 쿠폰</b>' + cup("akp-cupg-a") + '<i>이미지컷</i></span>'
+      : '<span class="akp-art" style="background:' + o[1] + '"><b>' + o[2] + '</b><small>' + o[3] + '</small></span>';
+    var chip = '<span class="akp-chip" style="background:' + o[1] + '">' + (o[0] === "gift" ? cup("akp-cupg-c") : "<b>" + o[2].replace("(", "<wbr>(") + "</b>") + '</span>';
+    return '<a class="akp-it akp-' + o[0] + '" href="' + o[8] + '" aria-label="' + o[4] + ' · ' + o[6] + '">' + art + chip +
+      '<span class="akp-tx"><span class="akp-t">' + o[4] + '</span><span class="akp-d">' + o[5] + '</span></span>' +
+      '<span class="akp-go"><span class="akp-pc">' + o[6] + '</span><span class="akp-mo">' + o[7] + '</span></span></a>';
+  });
   if (!cards.length) return;
 
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261222p1";
+    link.href = "/ark-popup-wo30.css?v=20261222p2";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -158,46 +119,19 @@
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-label", "청라 아크원 푸르지오 안내");
-    var dots = cards.map(function (_, i) { return '<button type="button" data-dot="' + i + '" aria-label="' + (i + 1) + '번 카드"></button>'; }).join("");
     root.innerHTML =
-      '<div class="akp-stage"><button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button>' +
-      '<button type="button" class="akp-nav akp-prev" aria-label="이전 카드">‹</button>' +
-      '<ul class="akp-list">' + cards.map(function (html) { return "<li>" + html + "</li>"; }).join("") + "</ul>" +
-      '<button type="button" class="akp-nav akp-next" aria-label="다음 카드">›</button></div>' +
-      '<div class="akp-dots">' + dots + "</div>";
+      '<div class="akp-box">' +
+      '<div class="akp-hd"><img class="akp-logo" src="/resources/img/common/logotype.svg" alt="PRUGIO"><span class="akp-name">청라 아크원 푸르지오</span><span class="akp-name-mo">청라 아크원 푸르지오 안내</span>' +
+      '<button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button></div>' +
+      '<div class="akp-list">' + cards.join("") + '</div>' +
+      '<div class="akp-ft"><button type="button" class="akp-today" data-akp-act="today">오늘 하루 보지 않기</button><p class="akp-note">' + NOTE + '</p></div>' +
+      '</div>';
     document.body.appendChild(bg);
     document.body.appendChild(root);
     document.documentElement.classList.add("akp-open");
-    var list = root.querySelector(".akp-list");
     var closeBtn = root.querySelector(".akp-x");
-    function step() {
-      var card = list.querySelector(".card");
-      if (!card) return 304;
-      var gap = parseFloat(getComputedStyle(list).columnGap || getComputedStyle(list).gap) || 4;
-      return card.getBoundingClientRect().width + gap;
-    }
-    function sync() {
-      var all = list.querySelectorAll(".card");
-      if (!all.length) return;
-      var mid = list.scrollLeft + list.clientWidth / 2;
-      var best = 0, bestD = 1e9;
-      all.forEach(function (card, i) {
-        var c = card.offsetLeft + card.offsetWidth / 2 - list.offsetLeft;
-        var d = Math.abs(c - mid);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      root.querySelectorAll("[data-dot]").forEach(function (dot, i) { dot.classList.toggle("is-on", i === best); });
-    }
-    root.querySelector(".akp-prev").addEventListener("click", function () { list.scrollBy({ left: -step(), behavior: "smooth" }); });
-    root.querySelector(".akp-next").addEventListener("click", function () { list.scrollBy({ left: step(), behavior: "smooth" }); });
-    root.querySelectorAll("[data-dot]").forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var card = list.querySelectorAll(".card")[Number(dot.getAttribute("data-dot"))];
-        if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      });
-    });
-    list.addEventListener("scroll", sync, { passive: true });
-    setTimeout(sync, 50);
+    // 묶음 바깥(배경)을 누르면 닫힌다. root 는 화면 전체를 덮으므로 root 자체를 누른 경우도 바깥이다.
+    root.addEventListener("click", function (e) { if (e.target === root) finish(false); });
     function finish(today) {
       if (today) {
         try { localStorage.setItem("akp_wo30_hide_until", String(kstEndOfDay())); } catch (e) {}
