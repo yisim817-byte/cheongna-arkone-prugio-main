@@ -1,8 +1,9 @@
 /* 첫 화면 팝업 · ARK-1222-WEBFIX: 5장 같은 틀(사은품 카드 기준). 카드 320px = 100cqw(1px = .3125cqw). 색은 그림 칸에만. */
 html.akp-open{overflow:hidden}
 .akp-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.akp{--cw:min(82vw,360px,calc((100dvh - var(--pob-h,64px) - 120px) / 1.69));position:fixed;left:0;right:0;top:calc(var(--pob-h,64px) + 4px);bottom:8px;z-index:2147483001;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#fff}
-.akp-stage{position:relative;width:100%;min-width:0}
+.akp{--cw0:min(82vw,360px,calc((100dvh - var(--pob-h,64px) - 120px) / 1.69));position:fixed;left:0;right:0;top:calc(var(--pob-h,64px) + 4px);bottom:8px;z-index:2147483001;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#fff}
+/* P1: 모바일은 옆 카드가 한쪽 20px만 보이게 무대 폭을 카드+60px로 제한(간격 10 + 노출 20) */
+.akp-stage{position:relative;width:min(100%,calc(var(--cw) + 60px));min-width:0}
 .akp-list{display:flex;align-items:stretch;gap:10px;list-style:none;margin:0;padding:0 calc(50% - var(--cw) / 2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .akp-list::-webkit-scrollbar{display:none}
 .akp-list>li{display:flex}
@@ -37,7 +38,12 @@ html.akp-open{overflow:hidden}
 .g-go{line-height:1.2;display:flex;align-items:center;justify-content:center;gap:2.2cqw;background:rgb(206,171,99);color:#fff;font-size:4.6875cqw;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:-.03em}
 .g-ico{width:5.6cqw;height:5.6cqw;flex:none}
 .g-today:focus-visible,.g-go:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-@media (min-width:769px){
-  .akp{--cw:min(420px,calc((100dvh - var(--pob-h,72px) - 110px) / 1.69))}
+/* P1: 768px 이상은 카드 폭만 보이는 창. 화살표는 창 바깥 좌우, 세로는 카드(머리 여백 제외) 가운데 */
+@media (min-width:768px){
+  .akp-stage{width:var(--cw)}.akp-list{padding:0}.akp-nav{top:calc(50% + var(--cw) * .053125)}
+  .akp{--cw0:min(420px,calc((100dvh - var(--pob-h,72px) - 110px) / 1.69))}
   .akp-nav{display:block}
 }
+/* P1: 카드 폭을 정수 px로 내려 넘김 뒤 끝 카드가 소수점만큼 밀리지 않게 한다(미지원 브라우저는 원래 값) */
+.akp{--cw:var(--cw0)}
+@supports (width:round(down,1.5px,1px)){.akp{--cw:round(down,var(--cw0),1px)}}
