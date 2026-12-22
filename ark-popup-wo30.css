@@ -1,75 +1,68 @@
-/* 첫 화면 팝업 · ARK-1222-WEBFIX-P2: 5개를 작게 한 화면에 나열. 1100px 이상 = 작은 세로 카드 한 줄, 미만 = 화면 아래 목록 판. 색은 그림 칸 · 색 칩에만. */
+/* 첫 화면 팝업 · ARK-1222-WEBFIX-P3: 사은품 카드 디자인 그대로 크기만 줄여 나열. 카드 폭 = 100cqw 라 안쪽 치수는 모두 폭에 비례한다. 글자 하한 11px.
+   1180px 이상 = 5장 한 줄, 미만 = 가운데 카드 + 좌우 옆 카드 밀어 넘기기. */
 html.akp-open{overflow:hidden}
-.akp-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.4)}
-.akp{position:fixed;inset:0;z-index:2147483001;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
-.akp *{box-sizing:border-box}
-.akp-box p{margin:0}
-.akp-it{display:flex;text-decoration:none;color:#3c4246;-webkit-tap-highlight-color:transparent}
-.akp-t{font-weight:800;color:rgb(13,44,37);letter-spacing:-.03em}
-.akp-d{color:#4a5157;letter-spacing:-.02em}
-.akp-go{display:flex;align-items:center;justify-content:center;background:rgb(206,171,99);color:#fff;font-weight:700;white-space:nowrap;letter-spacing:-.03em}
-.akp-x{position:relative;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;flex:none}
-.akp-x span{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}
-.akp-x span::before,.akp-x span::after{content:"";position:absolute;left:50%;top:50%;width:100%;height:2px;border-radius:1px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.akp-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+/* 위아래 여백을 같게 두어 카드가 화면 가운데에 온다. 화면이 낮으면 세로로 밀어 본다. */
+.akp{--gap:10px;--cw:min(62vw,260px);--sm:15.8px;position:fixed;inset:0;z-index:2147483001;box-sizing:border-box;display:flex;padding:calc(var(--pob-h,64px) + 44px) 0;overflow:hidden auto;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#fff}
+@supports (width:round(down,1.5px,2px)){.akp{--cw:round(down,min(62vw,260px),2px)}}
+.akp-stage{position:relative;width:100%;min-width:0;margin:auto}
+.akp-list{display:flex;align-items:stretch;gap:var(--gap);list-style:none;margin:-16px 0;padding:16px calc(50% - var(--cw) / 2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.akp-list::-webkit-scrollbar{display:none}
+.akp-list>li{display:flex}
+.akp-dots{position:absolute;top:100%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;height:36px}
+.akp-dots [data-dot]{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.akp-dots [data-dot].is-on{background:#fff}
+.akp-nav{display:none;width:28px;height:28px;margin:0 6px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1c2b28;font-size:20px;line-height:1;cursor:pointer}
+@media (hover:hover) and (pointer:fine){.akp-nav{display:block}}
+/* 닫기 한 벌: 모바일은 가운데 카드, PC는 묶음의 오른쪽 위 바깥 */
+.akp-x{position:absolute;top:-44px;left:calc(50% + var(--cw) / 2 - 44px);width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:5}
+.akp-x span{position:absolute;bottom:8px;right:0;width:26px;height:26px;border-radius:3px;background:rgba(28,31,34,.92)}
+.akp-x span::before,.akp-x span::after{content:"";position:absolute;left:50%;top:50%;width:55%;height:1.6px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
 .akp-x span::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.akp-today{border:0;padding:0;background:none;font:inherit;font-size:13px;cursor:pointer;flex:none;white-space:nowrap}
-.akp-note{font-size:11px;line-height:1.35;letter-spacing:-.02em}
-.akp-x:focus-visible,.akp-it:focus-visible,.akp-today:focus-visible{outline:none}
-.akp-kbd .akp-x:focus-visible,.akp-kbd .akp-it:focus-visible,.akp-kbd .akp-today:focus-visible{outline:2px solid #2f6fdf;outline-offset:2px}
-.akp-cup{display:block}
-
-/* 모바일 · 태블릿(1100px 미만): 화면 아래 흰 판, 줄 5개 */
-@media (max-width:1099.98px){
-  .akp{pointer-events:none}
-  .akp-box{pointer-events:auto;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,440px);background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
-  .akp-hd{display:flex;align-items:center;height:44px;padding-left:16px}
-  .akp-logo,.akp-name{display:none}
-  .akp-name-mo{flex:1;font-size:14px;font-weight:800;color:rgb(13,44,37);letter-spacing:-.02em}
-  .akp-x{color:#3c4246}
-  .akp-it{align-items:center;gap:10px;height:60px;padding:0 16px;border-top:1px solid #e9ecee}
-  .akp-it:first-child{border-top:0}
-  .akp-art{display:none}
-  .akp-chip{flex:none;width:52px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
-  .akp-chip b{font-size:14px;font-weight:800;line-height:1.05;letter-spacing:-.04em;padding:0 2px}
-  .akp-chip .akp-cup{height:32px;width:auto}
-  .akp-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .akp-t{font-size:15px;line-height:1.25;white-space:nowrap}
-  .akp-d{font-size:12px;line-height:1.25}
-  .akp-go{flex:none;height:32px;padding:0 11px;border-radius:16px;font-size:12px}
-  .akp-pc{display:none}
-  .akp-ft{display:flex;flex-direction:column}
-  .akp-today{height:40px;text-align:left;padding:0 16px;color:#5a6168;border-top:1px solid #e9ecee}
-  .akp-note{padding:0 14px 10px;color:#7b8288;letter-spacing:-.03em}
+.akp-x:focus-visible{outline:none}.akp-kbd .akp-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card.gift{position:relative;flex:0 0 auto;width:var(--cw);display:flex;flex-direction:column;container-type:inline-size;scroll-snap-align:center;color:#3c4246;text-align:center}
+.g-in{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;border-radius:3.75cqw;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);box-shadow:0 2px 14px rgba(0,0,0,.16);padding-top:8.125cqw;overflow:hidden}
+.g-in p{margin:0}
+.g-logo{display:block;height:8.125cqw;width:auto}
+.g-name{margin-top:1.875cqw!important;line-height:1.35;font-size:max(11px,4.0625cqw);font-weight:500;color:#2e3a37;letter-spacing:-.02em}
+.g-title{margin-top:5cqw!important;font-size:8.125cqw;font-weight:800;letter-spacing:-.156cqw;line-height:1.25;color:rgb(13,44,37);white-space:nowrap}
+.g-art{display:block;width:63cqw;height:auto;margin:4.4cqw 0 0 3cqw;overflow:visible}
+.g-art--p{margin-left:0}
+.g-art text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif}
+.g-item{margin-top:2.8cqw!important;line-height:1.25;font-size:max(11px,5.9375cqw);font-weight:800;letter-spacing:-.03em;color:rgb(21,66,55);white-space:nowrap}
+.g-cut{margin-top:.6cqw!important;line-height:1.35;font-size:max(11px,3.4375cqw);color:#8b9196;white-space:nowrap}
+.g-line{align-self:stretch;margin:3.75cqw 6.875cqw 0;border:0;border-top:1px solid #d3dce3}
+.g-sub{margin-top:4.4cqw!important;line-height:1.25;font-size:6.25cqw;font-weight:800;letter-spacing:-.04em;color:rgb(13,44,37);white-space:nowrap}
+.g-txt{flex:1;margin-top:2.2cqw!important;padding:0 3cqw 6.875cqw;font-size:max(11px,3.90625cqw);line-height:1.65;color:#4a5055;letter-spacing:-.03em;word-break:keep-all}
+.g-txt span{display:block}
+.g-btns{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;height:16.875cqw}
+.g-today{border:0;margin:0;line-height:1.2;background:#33373c;color:#c8cbcf;font:inherit;font-size:max(11px,4.375cqw);font-weight:500;cursor:pointer;padding:0;white-space:nowrap}
+.g-go{line-height:1.2;display:flex;align-items:center;justify-content:center;gap:2.2cqw;background:rgb(206,171,99);color:#fff;font-size:max(11px,4.6875cqw);font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:-.03em}
+.g-ico{width:5.6cqw;height:5.6cqw;flex:none}
+.g-today:focus-visible,.g-go:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* 그림 칸 작은 글자: 그림이 카드 폭의 63%(200칸)라 화면에서 11px 이상이 되는 칸 단위 크기(--sm)를 쓴다 */
+.g-art .g-sm{font-size:max(13px,var(--sm))}
+.g-cc1{display:none}.g-cc2{font-size:var(--sm)}
+/* 카드 260px 이하: 버튼 4:6, 왼쪽은 「하루 보지 않기」 */
+.g-btns{grid-template-columns:4fr 6fr}.g-wd{display:none}
+@media (max-width:359.98px){.akp{--sm:18px}}
+@media (min-width:1180px){
+  .akp{--gap:12px;--cw:224px}
+  .akp-stage{width:max-content}
+  .akp-list{padding:0;margin:0;overflow:visible}
+  .akp-dots{display:none}
+  .akp-x{left:auto;right:0}
 }
-
-/* PC(1100px 이상): 작은 세로 카드 5장 한 줄, 화면 가운데 */
-@media (min-width:1100px){
-  .akp-bg{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-  .akp{display:flex;align-items:center;justify-content:center;--cw:216px}
-  .akp-box{display:flex;flex-direction:column;gap:8px}
-  .akp-hd{position:relative;display:flex;align-items:center;gap:8px;height:24px;color:#fff}
-  .akp-logo{display:block;height:16px;width:auto;filter:brightness(0) invert(1)}
-  .akp-name{font-size:13px;font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-  .akp-name-mo{display:none}
-  .akp-x{position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:#fff}
-  .akp-list{display:flex;justify-content:center;gap:12px}
-  .akp-it{flex:none;width:var(--cw);height:276px;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.22)}
-  .akp-chip,.akp-mo{display:none}
-  .akp-art{position:relative;flex:none;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-  .akp-art b{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.03em}
-  .akp-art small{margin-top:3px;font-size:11px;font-weight:700;opacity:.92}
-  .akp-art--gift{flex-direction:row;gap:14px}
-  .akp-art--gift b{font-size:20px}
-  .akp-art--gift .akp-cup{height:70px;width:auto}
-  .akp-art--gift i{position:absolute;right:8px;bottom:5px;font-style:normal;font-size:11px;opacity:.75}
-  .akp-tx{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 12px 0}
-  .akp-t{font-size:16px;line-height:1.3;max-height:2.6em;overflow:hidden}
-  .akp-d{font-size:12px;line-height:1.45;max-height:2.9em;overflow:hidden}
-  .akp-go{flex:none;height:40px;font-size:13px}
-  .akp-ft{display:flex;align-items:center;gap:16px;height:24px;color:#fff}
-  .akp-today{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-  .akp-note{flex:1;text-align:right;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* 1180~1239px: 224px 5장은 좌우 여백 24px가 안 나와 208px (멈춤 ① PM 결정) */
+@media (min-width:1180px) and (max-width:1239.98px){.akp{--cw:208px;--sm:16.9px}}
+@media (min-width:1424px){
+  .akp{--gap:14px;--cw:264px;--sm:13.3px}
+  .g-btns{grid-template-columns:1fr 1fr}.g-wd{display:inline}
+  .g-cc1{display:inline;font-size:13.3px;letter-spacing:-.7px}.g-cc2{display:none}
 }
-@media (min-width:1100px) and (max-width:1279.98px){.akp{--cw:192px}}
-/* P2 멈춤 ① PM 결정(①안): 세로 760px 미만 모바일 화면만 줄 높이 56px — 판 높이를 화면의 55% 이하로 */
-@media (max-width:1099.98px) and (max-height:759.98px){.akp-it{height:56px}}
+/* 낮은 PC 화면은 상단 띠와 카드 사이에 닫기 자리가 없어 묶음 오른쪽 바깥에 둔다 */
+@media (min-width:1180px) and (max-width:1423.98px) and (max-height:831.98px),(min-width:1440px) and (max-height:831.98px){
+  .akp{padding:calc(var(--pob-h,64px) + 4px) 0}
+  .akp-x{top:0;right:auto;left:100%;width:32px}
+  .akp-x span{top:0;bottom:auto;left:5px;right:auto}
+}
