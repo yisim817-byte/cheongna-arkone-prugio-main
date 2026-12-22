@@ -252,14 +252,16 @@
     var seen = false;
     try { seen = sessionStorage.getItem("ark_chat_tz") === "1"; } catch (e) { /* 무시 */ }
     if (seen) return;
-    var waited = 0;
+    // 사이트 팝업(첫 화면 인트로 뒤에 늦게 뜸)과 겹치지 않게: 로드 3초 이후, 팝업 없는 상태가 1.2초 이어지면 띄운다
+    var t0 = Date.now(), clearSince = 0;
     var iv = setInterval(function () {
-      waited += 500;
-      var popupOpen = document.documentElement.classList.contains("akp-open") || document.querySelector(".akp");
       if (!box.hidden) { clearInterval(iv); return; }
-      if (popupOpen && waited < 120000) { waited = Math.min(waited, 1000); return; }
-      if (waited >= 800) { clearInterval(iv); tz.hidden = false; track("ai_chat_teaser_show"); }
-    }, 500);
+      var popupOpen = document.documentElement.classList.contains("akp-open") || document.querySelector(".akp, .akp-bg");
+      var now = Date.now();
+      if (popupOpen) { clearSince = 0; return; }
+      if (!clearSince) clearSince = now;
+      if (now - t0 >= 3000 && now - clearSince >= 1200) { clearInterval(iv); tz.hidden = false; track("ai_chat_teaser_show"); }
+    }, 300);
   })();
 
   launch.addEventListener("click", open);
