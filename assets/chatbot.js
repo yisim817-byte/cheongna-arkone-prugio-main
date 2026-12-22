@@ -1,6 +1,6 @@
 /* 청라 아크원 푸르지오 AI 상담 위젯 (2026-12-22 시험판)
-   - 프리뷰(*.vercel.app)·localhost 에서만 보인다. 운영 도메인에서는 window.ARKONE_CHAT_LIVE = true 이거나
-     주소에 ?aichat=1 이 있을 때만 보인다(시험용).
+   - 프리뷰(*.vercel.app)·localhost 에서만 보인다. 운영 도메인에서는 2026-12-29(처리방침 시행일)부터 공개되고,
+     그 전에는 window.ARKONE_CHAT_LIVE = true 이거나 주소에 ?aichat=1 이 있을 때만 보인다.
    - 대화는 이 브라우저 탭(sessionStorage)에만 남고 서버에 저장하지 않는다.
    - 상담 접수는 전화·방문예약·사전고객등록 버튼으로만 받는다(챗봇은 개인정보를 받지 않는다). */
 (function () {
@@ -17,6 +17,9 @@
     var h = location.hostname;
     if (/\.vercel\.app$/.test(h) || h === "localhost" || h === "127.0.0.1") return true;
     if (window.ARKONE_CHAT_LIVE === true) return true;
+    // 운영 도메인 일반 공개: 개인정보처리방침 시행일(2026-12-29, 한국시간)부터
+    var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    if (kst >= "2026-12-29") return true;
     try {
       if (/[?&]aichat=1(&|$)/.test(location.search)) sessionStorage.setItem("ark_chat_on", "1");
       return sessionStorage.getItem("ark_chat_on") === "1";
