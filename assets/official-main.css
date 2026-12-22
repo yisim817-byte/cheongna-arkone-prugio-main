@@ -3669,3 +3669,6 @@ html[data-om-intro] .prereg-pop {
 .om--flow .om-hero__transition {
   top: calc(30 * var(--u));
 }
+
+/* ARK-1222-WEBFIX D2: 히어로 SCROLL 라벨 10px → 11px */
+.om .om-hero__scroll_label, .om--stage .om-hero__scroll_label { font-size: 11px; }

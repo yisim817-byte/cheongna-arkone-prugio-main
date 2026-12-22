@@ -21,7 +21,7 @@ html.akp-open{overflow:hidden}
 .g-in{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;border-radius:3.75cqw;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);box-shadow:0 2px 14px rgba(0,0,0,.16);padding-top:8.125cqw;overflow:hidden}
 .g-in p{margin:0}
 .g-logo{display:block;height:8.125cqw;width:auto}
-.g-name{margin-top:1.875cqw!important;line-height:1.35;font-size:4.0625cqw;font-weight:500;color:#2e3a37;letter-spacing:-.02em}
+.g-name{margin-top:1.875cqw!important;line-height:1.35;font-size:max(11px,4.0625cqw);font-weight:500;color:#2e3a37;letter-spacing:-.02em}
 .g-title{margin-top:5cqw!important;font-size:8.125cqw;font-weight:800;letter-spacing:-.156cqw;line-height:1.25;color:rgb(13,44,37);white-space:nowrap}
 .g-art{display:block;width:63cqw;height:auto;margin:4.4cqw 0 0 3cqw;overflow:visible}
 .g-art--p{margin-left:0}
