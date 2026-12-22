@@ -38,7 +38,8 @@
     ".akc-tz{position:fixed;right:20px;bottom:98px;z-index:2147483646;width:360px;max-width:calc(100vw - 28px);background:#fff;border-radius:18px;padding:18px 18px 14px;box-shadow:0 22px 50px rgba(10,38,34,.32);border:2px solid #C4AC7B;font:400 14px/1.55 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#23211F;letter-spacing:-.01em;animation:akcIn .35s ease-out}",
     ".akc-tz[hidden]{display:none}",
     ".akc-tz:after{content:'';position:absolute;right:46px;bottom:-9px;width:16px;height:16px;background:#fff;border-right:2px solid #C4AC7B;border-bottom:2px solid #C4AC7B;transform:rotate(45deg)}",
-    ".akc-tz em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#0A2622;background:linear-gradient(135deg,#D9C291,#B8975A);border-radius:12px;padding:4px 10px;margin-bottom:8px}",
+    ".akc-tz em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-size:17px;font-weight:800;color:#0A2622;background:linear-gradient(135deg,#D9C291,#B8975A);border-radius:16px;padding:6px 14px;margin-bottom:10px;letter-spacing:-.01em}",
+    ".akc-tz em small{font-size:12px;font-weight:700;color:#0E4A44}",
     ".akc-tz strong{display:block;font-size:26px;font-weight:800;color:#0A2622;line-height:1.25;margin-bottom:6px;letter-spacing:-.03em}",
     ".akc-tz p{margin:0 0 10px;color:#5A5650;font-size:13px}",
     ".akc-tz .q{display:block;width:100%;text-align:left;border:1px solid #E3DCD4;background:#FBF8F4;color:#23211F;border-radius:12px;padding:9px 12px;margin-top:6px;font:600 13px/1.35 inherit;font-family:inherit;cursor:pointer}",
@@ -91,7 +92,7 @@
   launch.appendChild(el("i", null, "AI"));
   var lt = el("div");
   lt.appendChild(el("b", null, "무엇이든 물어보세요"));
-  lt.appendChild(el("span", null, "분양가·일정 AI 즉시 답변"));
+  lt.appendChild(el("span", null, "AI 상담 · 24시간 즉시 답변"));
   launch.appendChild(lt);
 
   var box = el("section", "akc");
@@ -101,7 +102,7 @@
 
   var hd = el("div", "akc-hd");
   var ttl = el("div");
-  ttl.appendChild(el("strong", null, "무엇이든 물어보세요"));
+  ttl.appendChild(el("strong", null, "AI 상담 · 무엇이든 물어보세요"));
   ttl.appendChild(el("small", null, "청라 아크원 푸르지오 · 공고·분양광고 기준 AI 답변"));
   var x = el("button", "akc-x", "×");
   x.type = "button";
@@ -228,7 +229,9 @@
   tzx.type = "button";
   tzx.setAttribute("aria-label", "안내 닫기");
   tz.appendChild(tzx);
-  tz.appendChild(el("em", null, "AI 상담 · 24시간 즉시 답변"));
+  var badge = el("em", null, "AI 상담");
+  badge.appendChild(el("small", null, "24시간 즉시 답변"));
+  tz.appendChild(badge);
   tz.appendChild(el("strong", null, "무엇이든 물어보세요"));
   tz.appendChild(el("p", null, "분양가·계약 일정·입지를 입주자모집공고 기준으로 바로 답해 드려요."));
   ["지금 계약할 수 있는 상품은?", "84㎡ 분양가가 궁금해요", "오피스텔 계약 조건은?"].forEach(function (q) {
@@ -237,7 +240,7 @@
     b.addEventListener("click", function () { hideTz(); open(); send(q, "teaser"); });
     tz.appendChild(b);
   });
-  var go = el("button", "go", "AI 상담 시작하기");
+  var go = el("button", "go", "AI 상담 바로 시작");
   go.type = "button";
   tz.appendChild(go);
   document.body.appendChild(tz);
