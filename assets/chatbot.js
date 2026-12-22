@@ -39,7 +39,7 @@
     ".akc-launch i:after{content:'';position:absolute;left:6px;top:7px;width:10px;height:7px;border-radius:2px;background:#0A2622;box-shadow:0 0 0 0 #0A2622}",
     ".akc-launch b{font-weight:600}.akc-launch span{color:#C4AC7B;font-weight:500;font-size:12px;margin-left:2px}",
     ".akc-launch[hidden]{display:none}",
-    ".akc{position:fixed;right:20px;bottom:24px;z-index:2147483600;width:384px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 48px));display:flex;flex-direction:column;background:#FBF8F4;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(10,38,34,.35);font:400 15px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#23211F;letter-spacing:-.01em}",
+    ".akc{position:fixed;right:20px;bottom:24px;z-index:2147483647;width:384px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 48px));display:flex;flex-direction:column;background:#FBF8F4;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(10,38,34,.35);font:400 15px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#23211F;letter-spacing:-.01em}",
     ".akc[hidden],.akc-chips[hidden]{display:none}",
     ".akc-hd{display:flex;align-items:center;gap:10px;padding:16px 16px 14px 18px;background:#0A2622;color:#fff}",
     ".akc-hd strong{font-size:16px;font-weight:600;display:block;line-height:1.3}.akc-hd small{display:block;font-size:12px;color:#C4AC7B;line-height:1.4}",
