@@ -26,6 +26,38 @@
 
   var LOGO = '<img class="logo" src="/official/soon/logo.svg" alt="PRUGIO">';
   var cards = [];
+  // ARK-1222-POPUP7: 방문예약 고객 사은품(스타벅스 커피 쿠폰) 카드 — 맨 앞, 기간 표기 없음, 그림은 코드(SVG)로만.
+  var GIFT_ART =
+    '<svg class="g-art" viewBox="0 0 200 128" aria-hidden="true">' +
+    '<defs><clipPath id="g-cp"><rect x="0" y="4" width="168" height="108" rx="10"/></clipPath>' +
+    '<linearGradient id="g-cupg" x1="0" x2="1"><stop offset="0" stop-color="#e9ecec"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#d9dddd"/></linearGradient></defs>' +
+    '<ellipse cx="96" cy="120" rx="92" ry="5" fill="rgba(13,44,37,.13)"/>' +
+    '<rect x="0" y="4" width="168" height="108" rx="10" fill="rgb(21,66,55)"/>' +
+    '<g clip-path="url(#g-cp)" fill="none" stroke="rgb(126,206,182)" stroke-width="5" opacity=".2">' +
+    '<path d="M-10 118C40 84 96 76 180 92"/><path d="M-10 132C46 98 100 90 180 106"/><path d="M-10 146C52 112 104 104 180 120"/></g>' +
+    '<text x="14" y="52" fill="rgb(241,234,216)" font-size="10.5" font-weight="800" letter-spacing=".6">COFFEE COUPON</text>' +
+    '<text x="13" y="74" fill="#fff" font-size="19" font-weight="800" letter-spacing="-.4">커피 쿠폰</text>' +
+    '<path d="M122 42h62l-6.5 80a5 5 0 0 1-5 4.5h-39a5 5 0 0 1-5-4.5z" fill="url(#g-cupg)"/>' +
+    '<rect x="117" y="30" width="72" height="13" rx="4" fill="#f4f5f5" stroke="#d3d8d8"/>' +
+    '<ellipse cx="153" cy="30" rx="36" ry="8" fill="#fbfbfb" stroke="#d3d8d8"/>' +
+    '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/>' +
+    '<ellipse cx="146" cy="29" rx="10" ry="1.6" fill="#6b4630" opacity=".8"/></svg>';
+  var CAL_ICON =
+    '<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg>';
+  cards.push(
+    '<div class="card gift" role="group" aria-labelledby="akp-gift-t">' +
+    '<button type="button" class="g-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button>' +
+    '<div class="g-in">' +
+    '<img class="g-logo" src="/resources/img/common/logotype.svg" alt="PRUGIO">' +
+    '<p class="g-name">청라 아크원 푸르지오</p>' +
+    '<p class="g-title" id="akp-gift-t">방문예약 고객 사은품 증정</p>' + GIFT_ART +
+    '<p class="g-item">스타벅스 커피 쿠폰</p><p class="g-cut">이미지컷</p><hr class="g-line">' +
+    '<p class="g-sub">방문고객등록 후 모델하우스 방문</p>' +
+    '<p class="g-txt">방문고객등록 후 받으신 문자로 입장하세요.<br>담당자에게 문자를 보여주시면 쿠폰을 보내드립니다.<br>쿠폰 지급 조건은 1833-3872로 확인해 주세요.</p>' +
+    '<div class="g-btns"><button type="button" class="g-today" data-akp-act="today">오늘 하루 보지 않기</button>' +
+    '<a class="g-go" href="/visit">' + CAL_ICON + '방문고객등록</a></div></div></div>'
+  );
   // PM 지시(2026-12-04): 선착순 카드를 「선착순 참여 고객등록」으로 바꿔 맨 앞에 크게 둔다. 아파트는 이름·휴대전화만 받는 /fcfs 로 접수.
   if (!past(2026, 12, 26, 23, 59, 59)) {
     cards.push(
@@ -37,18 +69,6 @@
       '<div class="tr"><b class="c-sand">등록 후</b><span>담당자 배정 · 확인 문자</span></div></div>' +
       '<p class="note">※ 고객등록은 계약이 아니며 계약 순서를 정하지 않습니다. 대상 세대·조건은 사업주체 공지에 따릅니다.</p>' +
       '<span class="cta">선착순 참여 고객등록 <i></i></span></a>'
-    );
-  }
-  if (!past(2026, 12, 6, 23, 59, 59)) {
-    cards.push(
-      '<a class="card c1" href="/visit">' + LOGO +
-      '<p class="k">청라 아크원 푸르지오</p><p class="h">방문 고객 이벤트</p>' +
-      '<svg class="cup" viewBox="0 0 64 64" fill="none" stroke="#e8c98f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22h30l-3 30a4 4 0 0 1-4 3.6H21a4 4 0 0 1-4-3.6z"/><path d="M44 28h4a6 6 0 0 1 0 12h-5"/><path d="M22 8c0 4 4 4 4 8M30 8c0 4 4 4 4 8"/></svg>' +
-      '<p class="sub">스타벅스 커피 쿠폰 증정</p><span class="chip">~ 12월 6일(일)까지</span>' +
-      '<div class="tbl"><div class="tr"><b class="c-sand">STEP 1</b><span>사전고객등록 또는 방문예약</span></div>' +
-      '<div class="tr"><b class="c-mint">STEP 2</b><span>모델하우스 방문</span></div></div>' +
-      '<p class="note">※ 쿠폰 지급 기준·기간은 1833-3872로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.</p>' +
-      '<span class="cta">방문예약 하기 <i></i></span></a>'
     );
   }
   if (!past(2026, 12, 13, 23, 59, 59)) {
@@ -87,7 +107,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261204";
+    link.href = "/ark-popup-wo30.css?v=20261222";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -172,6 +192,10 @@
       close();
     }
     closeBtn.addEventListener("click", function () { finish(root.querySelector(".akp-today input").checked); });
+    root.addEventListener("click", function (e) {
+      var act = e.target.closest && e.target.closest("[data-akp-act]");
+      if (act) finish(act.getAttribute("data-akp-act") === "today");
+    });
     root.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { e.preventDefault(); finish(root.querySelector(".akp-today input").checked); return; }
       if (e.key !== "Tab") return;
