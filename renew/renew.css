@@ -254,9 +254,9 @@ html{scroll-padding-top:calc(var(--rh) + 56px)}
 .rn--form :is(input:not([type=checkbox]):not([type=radio]),select){min-height:48px;font-size:17px}
 .rn--form .check,.rn--form .visit-check,.rn--form .visit-options label,.rn--form .prereg-options label,.rn--form .prereg-product label,.rn--form .fcfs__consent label{min-height:48px;display:flex;align-items:center}
 .rn--form .prereg-agree button,.rn--form .visit-toggle,.rn--form .fcfs__row button{min-height:48px;min-width:56px;font-size:14px}
-[data-ai-slot]{display:grid;justify-items:center;gap:20px;padding:24px var(--x) 40px}
+[data-ai-slot]{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px;padding:24px 0 40px}
 [data-ai-slot] .akc-launch{position:relative!important;right:auto!important;bottom:auto!important}
-[data-ai-slot] .akc-tz{position:relative!important;right:auto!important;bottom:auto!important}
+[data-ai-slot] .akc-tz{order:-1;max-width:100%!important;position:relative!important;right:auto!important;bottom:auto!important}
 
 /* 푸터 */
 .ft{padding:40px var(--x) calc(40px + var(--bar) + env(safe-area-inset-bottom));background:var(--g9);color:rgba(255,255,255,.86);font:400 14px/22px var(--bd)}
