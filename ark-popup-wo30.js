@@ -1,4 +1,5 @@
 /* 작업지시서 30·31 · 첫 화면 팝업(본사·직원 공용). ARK-1222-WEBFIX-P3: 사은품 → 아파트 → 오피스텔 → 상업시설 → 행사, 사은품 카드 디자인 그대로 작게 나열.
+   ARK-1224-A1RENEW: 아래에서 올라오는 시트 1개(2열), 「오늘 하루 보지 않기」 1개.
    직원 사이트는 <script data-phone data-visit data-register> 로 번호와 열려 있는 등록 방식만 바꾼다. */
 (function () {
   "use strict";
@@ -22,19 +23,10 @@
   }
   if (skipped()) return;
 
-  // ARK-1222-WEBFIX: 5장 같은 틀(사은품 카드 기준). 문구는 P3 지시서 3절 원장만 쓴다. 날짜는 한국시간(미리보기·로컬은 ?lv1date=YYYY-MM-DD).
-  function today() {
-    var h = location.hostname;
-    if (h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
-      var q = new URLSearchParams(location.search).get("lv1date");
-      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
-    }
-    var k = new Date(Date.now() + 9 * 3600e3);
-    return k.toISOString().slice(0, 10);
-  }
-  var D = today();
+  // 카드 종료일은 /renew/schedule.js 한 곳에서 읽는다(window.ARK).
+  var ON = window.ARK.on;
   // 3절 스위치: <html data-apt-all="1"> 이면 아파트 「지금 계약 가능」(src/lib/sales-state.ts 의 APT_ALL_TYPES_NOW 한 곳에서 켠다)
-  var APT = document.documentElement.getAttribute("data-apt-all") === "1" ? "all" : D <= "2026-12-26" ? "fcfs" : "consult";
+  var APT = document.documentElement.getAttribute("data-apt-all") === "1" ? "all" : ON("apt1226") ? "fcfs" : "off";
   var S = document.currentScript || document.querySelector("script[src*='ark-popup-wo30']");
   var STAFF = !!(S && S.getAttribute("data-phone"));
   var TEL = STAFF ? S.getAttribute("data-phone") : "1833-3872";
@@ -84,34 +76,32 @@
       '<p class="g-item">' + o[3] + '</p><p class="g-cut">' + (o[4] || "&nbsp;") + '</p><hr class="g-line">' +
       '<p class="g-sub">' + o[5] + '</p>' +
       '<p class="g-txt"><span>' + o[6].join("</span><span>") + '</span></p>' +
-      '<div class="g-btns"><button type="button" class="g-today" data-akp-act="today"><span class="g-wd">오늘 </span>하루 보지 않기</button>' +
-      '<a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
+      '<div class="g-btns"><a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
     );
   }
   if (STAFF) {
     card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문예약 후 모델하우스 방문",
       ["방문 전 " + TEL + "로 방문예약", "방문하시면 쿠폰을 안내해 드립니다"], V_LB, V_GO]);
-  } else {
+  } else if (ON("popGift")) {
     card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 모델하우스 방문",
       ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + TEL], "방문고객등록", "/visit"]);
   }
   if (APT === "fcfs") {
     card(["apt", "아파트 선착순 계약", art("#C3395A", '12.26<tspan font-size="20">(토)</tspan>', "선착순 계약 예정"), "84㎡A · B · C · D · 103㎡A", "일정 · 대상은 사업주체 공지에 따릅니다", "103㎡B는 지금 계약 가능",
       ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], STAFF ? (REG_ON ? "선착순 참여 고객등록" : "전화 상담") : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
-  } else {
-    // 12.27~ 원장 문구. 스위치(전 타입)일 때는 ②·③ 작은 글자만 「지금 계약 가능」으로 바꾼다.
+  } else if (APT === "all") { // 12.27 0시 이후 아파트 카드는 숨기기만 한다(새 문구는 PM 지시 뒤)
     card(["apt", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", art("#C3395A", "84 · 103㎡", APT === "all" ? "지금 계약 가능" : "계약 상담", 27), "103㎡B 지금 계약 가능", "", "방문 상담 후 계약",
       ["타입 · 동 · 호는 방문 상담 때 안내", "공급금액은 입주자모집공고 기준"], V_LB, V_GO]);
   }
-  card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
+  if (ON("popOt")) card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
     ["타입 · 호실은 방문 상담 때 안내", "3개 동 · 최고 49층"], V_LB, V_GO]);
-  card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
+  if (ON("popCm")) card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
     ["28m · 20m 도로변, 1층 층고 6m", "점포는 등록 후 담당자 안내"], REG_ON ? "상업시설 관심고객등록" : "전화 상담", regGo("commercial")]);
-  if (D <= "2026-12-27") {
-    var santa = D <= "2026-12-25";
+  if (ON("popDec")) {
+    var santa = ON("popSanta");
     card(["ev", "12월 모델하우스 행사", art("rgb(21,66,55)", '12.27<tspan font-size="20">(일)</tspan>', "경품 추첨 14시 · 16시"), "연말 감사 경품 추첨", "행사 일정은 예정입니다", santa ? "12.24 · 12.25 산타 방문" : "12.27(일) 연말 경품 추첨",
       santa ? ["산타 방문은 사전예약, 하루 100명", "12.25(금)까지 케이크 증정, 선착순"] : ["경품 추첨은 14시 · 16시 두 번", "참여 방법은 현장에서 안내"], V_LB, V_GO]);
-  } else if (D <= "2027-01-03") {
+  } else if (ON("popJan")) {
     card(["ev", "1월 모델하우스 행사", art("rgb(21,66,55)", "1.2 · 1.3", "신년 타로점"), "1.3(일) 경품 추첨", "행사 일정은 예정입니다", "어린이 미술학교",
       ["1.6 · 1.9 · 1.13 · 1.16, 6~10세", "회당 40명, 현장에서 안내"], V_LB, V_GO]);
   }
@@ -120,7 +110,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261222p3";
+    link.href = "/ark-popup-wo30.css?v=20261224a";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -158,45 +148,14 @@
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-label", "청라 아크원 푸르지오 안내");
-    var dots = cards.map(function (_, i) { return '<button type="button" data-dot="' + i + '" aria-label="' + (i + 1) + '번 카드"></button>'; }).join("");
     root.innerHTML =
-      '<div class="akp-stage"><button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button>' +
+      '<div class="akp-h"><button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button></div>' +
       '<ul class="akp-list">' + cards.map(function (html) { return "<li>" + html + "</li>"; }).join("") + "</ul>" +
-      '<div class="akp-dots"><button type="button" class="akp-nav akp-prev" aria-label="이전 카드">‹</button>' + dots +
-      '<button type="button" class="akp-nav akp-next" aria-label="다음 카드">›</button></div></div>';
+      '<button type="button" class="akp-today" data-akp-act="today">오늘 하루 보지 않기</button>';
     document.body.appendChild(bg);
     document.body.appendChild(root);
     document.documentElement.classList.add("akp-open");
-    var list = root.querySelector(".akp-list");
     var closeBtn = root.querySelector(".akp-x");
-    function step() {
-      var card = list.querySelector(".card");
-      if (!card) return 304;
-      var gap = parseFloat(getComputedStyle(list).columnGap || getComputedStyle(list).gap) || 4;
-      return card.getBoundingClientRect().width + gap;
-    }
-    function sync() {
-      var all = list.querySelectorAll(".card");
-      if (!all.length) return;
-      var mid = list.scrollLeft + list.clientWidth / 2;
-      var best = 0, bestD = 1e9;
-      all.forEach(function (card, i) {
-        var c = card.offsetLeft + card.offsetWidth / 2 - list.offsetLeft;
-        var d = Math.abs(c - mid);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      root.querySelectorAll("[data-dot]").forEach(function (dot, i) { dot.classList.toggle("is-on", i === best); });
-    }
-    root.querySelector(".akp-prev").addEventListener("click", function () { list.scrollBy({ left: -step(), behavior: "smooth" }); });
-    root.querySelector(".akp-next").addEventListener("click", function () { list.scrollBy({ left: step(), behavior: "smooth" }); });
-    root.querySelectorAll("[data-dot]").forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var card = list.querySelectorAll(".card")[Number(dot.getAttribute("data-dot"))];
-        if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      });
-    });
-    list.addEventListener("scroll", sync, { passive: true });
-    setTimeout(sync, 50);
     function finish(today) {
       if (today) {
         try { localStorage.setItem("akp_wo30_hide_until", String(kstEndOfDay())); } catch (e) {}
