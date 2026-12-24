@@ -1,4 +1,18 @@
 {
   "name": "청라 아크원 푸르지오",
-  "short_name": "청라 아크원 푸르지오"
+  "short_name": "청라 아크원 푸르지오",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#004B45",
+  "background_color": "#ffffff"
 }
