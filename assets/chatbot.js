@@ -254,16 +254,19 @@
   (function showTzLater() {
     var seen = false;
     try { seen = sessionStorage.getItem("ark_chat_tz") === "1"; } catch (e) { /* 무시 */ }
-    if (seen || /^\/(register|fcfs|visit)(\.html)?\/?$/.test(location.pathname)) return;
+    if (seen) return;
     // 사이트 팝업(첫 화면 인트로 뒤에 늦게 뜸)과 겹치지 않게: 로드 3초 이후, 팝업 없는 상태가 1.2초 이어지면 띄운다
-    var t0 = Date.now(), clearSince = 0;
+    // 방문(탭)당 한 번: 뜨는 순간 본 것으로 적고, 새로고침 없이 쪽을 옮기면 닫는다
+    var t0 = Date.now(), clearSince = 0, shownAt = "";
     var iv = setInterval(function () {
       if (!box.hidden) { clearInterval(iv); return; }
+      if (shownAt) { if (tz.hidden || location.pathname !== shownAt) { clearInterval(iv); tz.hidden = true; } return; }
+      if (/^\/(register|fcfs|visit)(\.html)?\/?$/.test(location.pathname)) { clearSince = 0; return; }
       var popupOpen = document.documentElement.classList.contains("akp-open") || document.querySelector(".akp, .akp-bg");
       var now = Date.now();
       if (popupOpen) { clearSince = 0; return; }
       if (!clearSince) clearSince = now;
-      if (now - t0 >= 3000 && now - clearSince >= 1200) { clearInterval(iv); tz.hidden = false; track("ai_chat_teaser_show"); }
+      if (now - t0 >= 3000 && now - clearSince >= 1200) { shownAt = location.pathname; tz.hidden = false; try { sessionStorage.setItem("ark_chat_tz", "1"); } catch (e) { /* 무시 */ } track("ai_chat_teaser_show"); }
     }, 300);
   })();
 
