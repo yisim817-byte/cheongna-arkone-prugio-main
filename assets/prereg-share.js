@@ -25,7 +25,7 @@
   }
 
   function text(receipt, at) {
-    return "[청라 아크원 푸르지오] 사전등록 완료되었습니다.\n접수번호 " + receipt + (at ? " · 접수시각 " + at : "") + "\n고객등록 확인은 대표번호 " + PHONE;
+    return "[청라 아크원 푸르지오] 관심고객등록이 완료되었습니다\n접수번호 " + receipt + (at ? " · 접수시각 " + at : "") + "\n고객등록 확인은 대표번호 " + PHONE;
   }
 
   function share(receipt, at, note) {
@@ -39,7 +39,7 @@
       } catch (e) { /* 대체 경로 */ }
     }
     if (navigator.share) {
-      navigator.share({ title: "청라 아크원 푸르지오 사전등록", text: body + "\n" + url }).catch(function () {});
+      navigator.share({ title: "청라 아크원 푸르지오 관심고객등록", text: body + "\n" + url }).catch(function () {});
       return;
     }
     if (navigator.clipboard) {

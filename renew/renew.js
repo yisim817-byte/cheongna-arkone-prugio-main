@@ -70,32 +70,13 @@
     if (t.length) go(t[0]);
   });
 
-  // AI 상담 버튼(chatbot.js 는 그대로). 신청 3화면은 폼 아래에 붙이고, 그 밖은 입력칸 · 버튼과 겹치면 비켜 선다.
-  var slot = D.querySelector("[data-ai-slot]"), COVER = "input,select,textarea,button,label,summary,.btn,.bar a,[role=tab]";
-  function place(l) {
-    var r = l.getBoundingClientRect(), y0 = l.offsetTop; // offsetTop 은 translate 와 움직임에 영향을 받지 않는다
-    if (!r.width) return;
-    var hit = all(COVER).filter(function (n) { return n !== l && !n.closest(".akc,.akc-tz,.akp,dialog") && !l.contains(n); })
-      .map(function (n) { return n.getBoundingClientRect(); })
-      .filter(function (b) { return b.width && b.right > r.left - 4 && b.left < r.right + 4; });
-    var up = 0;
-    for (; up <= y0 - 110; up += 8) {
-      var top = y0 - up, bot = top + r.height;
-      if (!hit.some(function (b) { return b.bottom > top - 6 && b.top < bot + 6; })) break;
-    }
-    var none = up > y0 - 110; // 비켜 설 자리가 없는 동안만 숨긴다
-    if (none) up = 0;
-    l.style.visibility = none ? "hidden" : "";
-    l.style.translate = "0 " + -up + "px";
-  }
+  // 신청 3화면은 AI 상담 버튼을 폼 아래에 붙인다. 그 밖의 화면에서 자리를 비키는 일은 chatbot.js 가 한다.
+  var slot = D.querySelector("[data-ai-slot]");
+  if (!slot) return;
   function ai() {
-    var l = D.querySelector(".akc-launch");
+    var l = D.querySelector(".akc-launch"), z = D.querySelector(".akc-tz");
     if (!l) return false;
-    if (slot) { slot.appendChild(l); var z = D.querySelector(".akc-tz"); if (z) slot.appendChild(z); return true; }
-    l.style.transition = "translate .2s";
-    var t, run = function () { clearTimeout(t); t = setTimeout(function () { place(l); }, 120); };
-    addEventListener("scroll", run, { passive: true }); addEventListener("resize", run);
-    new ResizeObserver(run).observe(D.body); run();
+    slot.appendChild(l); if (z) slot.appendChild(z);
     return true;
   }
   if (!ai()) { var mo = new MutationObserver(function () { if (ai()) mo.disconnect(); }); mo.observe(D.body, { childList: true }); }

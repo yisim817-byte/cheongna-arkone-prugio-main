@@ -61,3 +61,7 @@
   .fcfs__form,.fcfs__done{padding:26px 20px}
   .fcfs__title br{display:none}
 }
+/* 통합 관심고객등록 안에서 쓰는 모양 */
+.fcfs--hub{display:block;margin-top:8px;border-radius:0;box-shadow:none}
+.fcfs--hub .fcfs__form{padding:0}
+#prereg-form:has(+ .fcfs-host .fcfs--done){display:none}

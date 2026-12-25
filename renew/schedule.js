@@ -2,12 +2,9 @@
    HTML 의 data-on="이름" 은 종료 시각 전까지만 보인다. 새 문구로 바꾸지 않고 숨기기만 한다. */
 (function () {
   "use strict";
+  var AS_OF = "2026.12.22"; // 판매 현황 기준일. 화면의 data-asof 자리에 모두 이 값이 들어간다.
   var END = {
-    apt1226: "2026-12-27T00:00:00+09:00",   // 12.26(토) 선착순: 알림 · 상태 띠 · 메뉴 · 본문 · 팝업 카드 · /fcfs 날짜
-    popSanta: "2026-12-26T00:00:00+09:00",  // 팝업 행사 카드: 산타 방문 문구
-    popDec: "2026-12-28T00:00:00+09:00",    // 팝업 12월 행사 카드
-    popJan: "2027-01-04T00:00:00+09:00",    // 팝업 1월 행사 카드
-    popGift: null, popOt: null, popCm: null // 상시(종료일 지정 전)
+    apt1226: "2026-12-27T00:00:00+09:00"   // 12.26(토) 선착순: 알림 · 상태 띠 · 메뉴 · 본문 · 팝업 카드 · /fcfs
   };
   function now() {
     var h = location.hostname;
@@ -22,7 +19,6 @@
   document.head.appendChild(css);
   function apply() {
     var t = Object.keys(END).filter(function (k) { return !on(k); }).map(function (k) { return '[data-on="' + k + '"]'; });
-    if (!on("apt1226")) t.push(".fcfs__date");
     t = t.length ? t.join(",") + "{display:none!important}" : "";
     if (css.textContent !== t) css.textContent = t;
     if (!on("apt1226") && !stripped && document.readyState !== "loading") { stripped = true; strip(); }
@@ -41,8 +37,13 @@
       } catch (e) {}
     });
   }
+  // 12-27(한국시간)부터 /fcfs 는 통합 관심고객등록(아파트 선택)으로 넘긴다. 유입 정보(utm · src)는 그대로 둔다.
+  if (!on("apt1226") && /^\/fcfs(\.html)?\/?$/.test(location.pathname)) {
+    var q = new URLSearchParams(location.search); q.set("product", "apt"); location.replace("/register?" + q);
+  }
   apply();
   document.addEventListener("DOMContentLoaded", apply);
+  document.addEventListener("DOMContentLoaded", function () { document.querySelectorAll("[data-asof]").forEach(function (e) { e.textContent = AS_OF; }); });
   setInterval(apply, 30000);
   window.ARK = { now: now, on: on };
 })();

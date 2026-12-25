@@ -1,6 +1,4 @@
-/* 작업지시서 30·31 · 첫 화면 팝업(본사·직원 공용). ARK-1222-WEBFIX-P3: 사은품 → 아파트 → 오피스텔 → 상업시설 → 행사, 사은품 카드 디자인 그대로 작게 나열.
-   ARK-1224-A1RENEW: 아래에서 올라오는 시트 1개(2열), 「오늘 하루 보지 않기」 1개.
-   직원 사이트는 <script data-phone data-visit data-register> 로 번호와 열려 있는 등록 방식만 바꾼다. */
+/* 첫 화면 팝업(본사 사이트). ARK-1225-OWNFINAL: 진행 중인 이벤트만 한 줄에 3장까지. 기간은 아래 CARDS 표에서만 바꾼다. */
 (function () {
   "use strict";
   if (window.__akpWO30) return;
@@ -17,34 +15,27 @@
     var until = Number(localStorage.getItem("akp_wo30_hide_until") || 0);
     if (until && Date.now() < until) return;
   } catch (e) {}
-  // 상단 오피스텔 배너를 누른 탭에서는 다시 띄우지 않는다(plan-open-bar.js 가 akp_wo30_skip 을 남긴다).
   function skipped() {
     try { return !!sessionStorage.getItem("akp_wo30_skip"); } catch (e) { return false; }
   }
   if (skipped()) return;
 
-  // 카드 종료일은 /renew/schedule.js 한 곳에서 읽는다(window.ARK).
-  var ON = window.ARK.on;
-  // 3절 스위치: <html data-apt-all="1"> 이면 아파트 「지금 계약 가능」(src/lib/sales-state.ts 의 APT_ALL_TYPES_NOW 한 곳에서 켠다)
-  var APT = document.documentElement.getAttribute("data-apt-all") === "1" ? "all" : ON("apt1226") ? "fcfs" : "off";
-  var S = document.currentScript || document.querySelector("script[src*='ark-popup-wo30']");
-  var STAFF = !!(S && S.getAttribute("data-phone"));
-  var TEL = STAFF ? S.getAttribute("data-phone") : "1833-3872";
-  var TELURL = "tel:" + TEL.replace(/\D/g, "");
-  // 4-3: 버튼은 그 사이트에서 지금 열려 있는 방식. 본사는 온라인 전부, 직원은 data-visit / data-register 가 on 인 것만 온라인.
-  var VISIT_ON = !STAFF || S.getAttribute("data-visit") === "on";
-  var REG_ON = !STAFF || S.getAttribute("data-register") === "on";
-  var V_GO = VISIT_ON ? "/visit" : TELURL, V_LB = VISIT_ON ? "방문고객등록" : "전화 방문예약";
-  function regGo(product) { return REG_ON ? "/register?product=" + product : TELURL; }
+  // 날짜는 한국시간(미리보기·로컬은 ?lv1date=YYYY-MM-DD).
+  function today() {
+    var h = location.hostname;
+    if (h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
+      var q = new URLSearchParams(location.search).get("lv1date");
+      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    }
+    var k = new Date(Date.now() + 9 * 3600e3);
+    return k.toISOString().slice(0, 10);
+  }
+  var D = today();
+  // <html data-apt-all="1"> 이면 선착순 카드를 내린다(plan-open-bar.js 와 같은 스위치)
+  var APT_ALL = document.documentElement.getAttribute("data-apt-all") === "1";
+  var TEL = "1833-3872";
   var cards = [];
   var CURVES = '<g fill="none" stroke="#fff" stroke-width="5" opacity=".1"><path d="M-10 118C40 84 96 76 210 92"/><path d="M-10 132C46 98 100 90 210 106"/></g>';
-  // 그림 칸: 카드 가로 63% · 높이는 쿠폰 그림과 같음(같은 viewBox) · 상품 색 바탕 + 흰 글자 2줄
-  function art(color, big, small, size) {
-    return '<svg class="g-art g-art--p" viewBox="0 0 200 128" aria-hidden="true"><defs><clipPath id="g-c' + cards.length + '"><rect x="0" y="4" width="200" height="108" rx="10"/></clipPath></defs>' +
-      '<rect x="0" y="4" width="200" height="108" rx="10" fill="' + color + '"/><g clip-path="url(#g-c' + cards.length + ')">' + CURVES + '</g>' +
-      '<text x="100" y="60" text-anchor="middle" fill="#fff" font-size="' + (size || 30) + '" font-weight="800" letter-spacing="-.6">' + big + '</text>' +
-      '<text x="100" y="86" text-anchor="middle" fill="#fff" class="g-sm" font-size="13" font-weight="700" opacity=".92">' + small + '</text></svg>';
-  }
   var GIFT_ART =
     '<svg class="g-art" viewBox="0 0 200 128" aria-hidden="true">' +
     '<defs><clipPath id="g-cp"><rect x="0" y="4" width="168" height="108" rx="10"/></clipPath>' +
@@ -62,55 +53,44 @@
     '<ellipse cx="153" cy="30" rx="36" ry="8" fill="#fbfbfb" stroke="#d3d8d8"/>' +
     '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/>' +
     '<ellipse cx="146" cy="29" rx="10" ry="1.6" fill="#6b4630" opacity=".8"/></svg>';
-  var CAL_ICON =
-    '<svg class="g-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/></svg>';
-  // o: [key, ②큰제목, ③그림, ④핵심, ⑤작은표기, ⑥소제목, [⑦-1, ⑦-2], ⑧버튼, 연결]
-  function card(o) {
-    var id = "akp-" + o[0] + "-t";
+  // ARK-1225: 카드마다 보이는 기간(한국시간 날짜, 양 끝 포함)을 적는다. 지나면 스스로 내려간다. 한 번에 3장까지.
+  var CARDS = [
+    { key: "gift", title: "방문예약 고객 사은품 증정", art: GIFT_ART, item: "스타벅스 커피 쿠폰", cut: "이미지컷", sub: "방문고객등록 후 모델하우스 방문",
+      txt: ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + '<b class="g-tel">' + TEL + "</b>"], go: "방문예약", href: "/visit" },
+    { key: "apt", to: "2026-12-26", off: APT_ALL, title: "아파트 선착순 계약", color: "#C3395A", big: ["12.26(토)"], small: "선착순 계약 예정", item: '84㎡A · B · C · D · <b class="g-tel">103㎡A</b>',
+      cut: "일정 · 대상은 사업주체 공지에 따릅니다", sub: "103㎡B는 지금 계약 가능", txt: ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], go: "선착순 참여 고객등록", href: "/fcfs" },
+    { key: "ev", to: "2026-12-27", title: "모델하우스 행사", color: "rgb(21,66,55)", big: ["12.27(일)"], item: "경품 추첨 14시 · 16시", go: "방문예약", href: "/visit" },
+    { key: "c1", from: "2026-12-27", to: "2026-12-31", title: "계약 고객 사은품", color: "#32555B", big: ["12.27(일)", "~12.31(목)"], item: "텀블러 + 코스트코 회원권",
+      sub: "기간 내 신규 계약 · 정계약 시 증정", go: "관심고객등록", href: "/register" },
+    { key: "c2", from: "2027-01-01", to: "2027-01-03", title: "계약 고객 사은품", color: "#32555B", big: ["1.1(금)", "~1.3(일)"], item: "금쌀 + 코스트코 회원권",
+      sub: "기간 내 신규 계약 · 정계약 시 증정", go: "관심고객등록", href: "/register" }
+  ];
+  function art(c) {
+    var two = c.big.length > 1, y = two ? 50 : c.small ? 60 : 68;
+    return '<svg class="g-art g-art--p" viewBox="0 0 200 128" role="img" aria-label="' + c.big.join("") + (c.small ? " " + c.small : "") + '"><defs><clipPath id="g-c-' + c.key + '"><rect x="0" y="4" width="200" height="108" rx="10"/></clipPath></defs>' +
+      '<rect x="0" y="4" width="200" height="108" rx="10" fill="' + c.color + '"/><g clip-path="url(#g-c-' + c.key + ')">' + CURVES + '</g>' +
+      c.big.map(function (b, i) { return '<text x="100" y="' + (y + i * 36) + '" text-anchor="middle" fill="#fff" font-size="32" font-weight="800" letter-spacing="-.6">' + b + '</text>'; }).join("") +
+      (c.small ? '<text x="100" y="88" text-anchor="middle" fill="#fff" class="g-sm" font-weight="700" opacity=".92">' + c.small + '</text>' : "") + '</svg>';
+  }
+  CARDS.forEach(function (c) {
+    if (c.off || (c.from && D < c.from) || (c.to && D > c.to) || cards.length === 3) return;
+    var id = "akp-" + c.key + "-t";
     cards.push(
-      '<div class="card gift g-' + o[0] + '" role="group" aria-labelledby="' + id + '"><div class="g-in">' +
-      '<img class="g-logo" src="/resources/img/common/logotype.svg" alt="PRUGIO">' +
+      '<div class="card gift g-' + c.key + '" role="group" aria-labelledby="' + id + '"><div class="g-in">' +
       '<p class="g-name">청라 아크원 푸르지오</p>' +
-      '<p class="g-title" id="' + id + '">' + o[1] + '</p>' + o[2] +
-      '<p class="g-item">' + o[3] + '</p><p class="g-cut">' + (o[4] || "&nbsp;") + '</p><hr class="g-line">' +
-      '<p class="g-sub">' + o[5] + '</p>' +
-      '<p class="g-txt"><span>' + o[6].join("</span><span>") + '</span></p>' +
-      '<div class="g-btns"><a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
+      '<p class="g-title" id="' + id + '">' + c.title + '</p>' + (c.art || art(c)) +
+      '<p class="g-item">' + c.item + '</p>' + (c.cut ? '<p class="g-cut">' + c.cut + '</p>' : "") +
+      (c.sub ? '<hr class="g-line"><p class="g-sub">' + c.sub + '</p>' : "") +
+      (c.txt ? '<p class="g-txt"><span>' + c.txt.join("</span><span>") + '</span></p>' : "") +
+      '<a class="g-go" href="' + c.href + '">' + c.go + '</a></div></div>'
     );
-  }
-  if (STAFF) {
-    card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문예약 후 모델하우스 방문",
-      ["방문 전 " + TEL + "로 방문예약", "방문하시면 쿠폰을 안내해 드립니다"], V_LB, V_GO]);
-  } else if (ON("popGift")) {
-    card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 모델하우스 방문",
-      ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + TEL], "방문고객등록", "/visit"]);
-  }
-  if (APT === "fcfs") {
-    card(["apt", "아파트 선착순 계약", art("#C3395A", '12.26<tspan font-size="20">(토)</tspan>', "선착순 계약 예정"), "84㎡A · B · C · D · 103㎡A", "일정 · 대상은 사업주체 공지에 따릅니다", "103㎡B는 지금 계약 가능",
-      ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], STAFF ? (REG_ON ? "선착순 참여 고객등록" : "전화 상담") : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
-  } else if (APT === "all") { // 12.27 0시 이후 아파트 카드는 숨기기만 한다(새 문구는 PM 지시 뒤)
-    card(["apt", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", art("#C3395A", "84 · 103㎡", APT === "all" ? "지금 계약 가능" : "계약 상담", 27), "103㎡B 지금 계약 가능", "", "방문 상담 후 계약",
-      ["타입 · 동 · 호는 방문 상담 때 안내", "공급금액은 입주자모집공고 기준"], V_LB, V_GO]);
-  }
-  if (ON("popOt")) card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
-    ["타입 · 호실은 방문 상담 때 안내", "3개 동 · 최고 49층"], V_LB, V_GO]);
-  if (ON("popCm")) card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
-    ["28m · 20m 도로변, 1층 층고 6m", "점포는 등록 후 담당자 안내"], REG_ON ? "상업시설 관심고객등록" : "전화 상담", regGo("commercial")]);
-  if (ON("popDec")) {
-    var santa = ON("popSanta");
-    card(["ev", "12월 모델하우스 행사", art("rgb(21,66,55)", '12.27<tspan font-size="20">(일)</tspan>', "경품 추첨 14시 · 16시"), "연말 감사 경품 추첨", "행사 일정은 예정입니다", santa ? "12.24 · 12.25 산타 방문" : "12.27(일) 연말 경품 추첨",
-      santa ? ["산타 방문은 사전예약, 하루 100명", "12.25(금)까지 케이크 증정, 선착순"] : ["경품 추첨은 14시 · 16시 두 번", "참여 방법은 현장에서 안내"], V_LB, V_GO]);
-  } else if (ON("popJan")) {
-    card(["ev", "1월 모델하우스 행사", art("rgb(21,66,55)", "1.2 · 1.3", "신년 타로점"), "1.3(일) 경품 추첨", "행사 일정은 예정입니다", "어린이 미술학교",
-      ["1.6 · 1.9 · 1.13 · 1.16, 6~10세", "회당 40명, 현장에서 안내"], V_LB, V_GO]);
-  }
+  });
   if (!cards.length) return;
 
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261224b";
+    link.href = "/ark-popup-wo30.css?v=20261225";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -118,7 +98,6 @@
   var root, bg, lastFocus = null, opened = false;
 
   function nodes() {
-    // PC 에서는 점 · 화살표가 숨겨지므로 보이는 것만 초점 대상으로 삼는다.
     return Array.prototype.filter.call(root.querySelectorAll("button, a, input"), function (e) { return e.getClientRects().length; });
   }
   function close() {
@@ -149,9 +128,10 @@
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-label", "청라 아크원 푸르지오 안내");
     root.innerHTML =
-      '<div class="akp-h"><button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button></div>' +
-      '<ul class="akp-list">' + cards.map(function (html) { return "<li>" + html + "</li>"; }).join("") + "</ul>" +
-      '<button type="button" class="akp-today" data-akp-act="today">오늘 하루 보지 않기</button>';
+      '<div class="akp-stage"><button type="button" class="akp-x" data-akp-act="close" aria-label="팝업 닫기"><span></span></button>' +
+      '<ul class="akp-list" data-n="' + cards.length + '">' + cards.map(function (html) { return "<li>" + html + "</li>"; }).join("") + "</ul>" +
+      '<button type="button" class="g-today" data-akp-act="today">오늘 하루 보지 않기</button>' +
+      '<p class="akp-note">※ 이벤트는 주최 측 진행 사항으로 대상 · 조건 · 기간이 변경되거나 조기 종료될 수 있습니다.</p></div>';
     document.body.appendChild(bg);
     document.body.appendChild(root);
     document.documentElement.classList.add("akp-open");

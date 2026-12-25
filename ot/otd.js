@@ -320,7 +320,7 @@
       var tiles = ps
         .map(function (p) {
           var src = base + "photos/" + p.f;
-          var label = "견본주택 " + t.id + " 유닛 " + p.cap + " 연출 사진";
+          var label = "모델하우스 " + t.id + " 유닛 " + p.cap + " 연출 사진";
           return (
             '<button type="button" class="otd-photo" data-act="zoom" data-kind="photo" data-src="' + esc(src) +
             '" aria-label="' + esc(label) + ' 크게 보기">' +
@@ -333,7 +333,7 @@
         .join("");
       return (
         '<div class="otd-block">' +
-        '<h4 class="otd-h4">견본주택 ' + esc(t.id) + " 유닛</h4>" +
+        '<h4 class="otd-h4">모델하우스 ' + esc(t.id) + " 유닛</h4>" +
         '<div class="otd-photos">' + tiles + "</div>" +
         '<p class="otd-note">' + esc(D.photoNote || "") + "</p>" +
         "</div>"

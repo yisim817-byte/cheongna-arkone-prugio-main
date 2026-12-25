@@ -1,37 +1,38 @@
-/* 첫 화면 팝업 · ARK-1224-A1RENEW: 아래에서 올라오는 시트 1개. 카드는 사은품 카드 디자인 그대로 줄여 2열(PC 5열). 카드 안쪽 치수는 카드 폭(cqw)에 비례한다. */
+/* 첫 화면 팝업 · ARK-1225-OWNFINAL: 사은품 카드 디자인을 줄여 한 줄에 1~3장. 넘김 없음. 폭 390에서 묶음 높이는 화면의 50% 이하. 글자 하한 11px. */
 html.akp-open{overflow:hidden}
-.akp-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(3,43,32,.6)}
-.akp{--sm:20px;position:fixed;left:0;right:0;bottom:0;z-index:2147483001;box-sizing:border-box;display:flex;flex-direction:column;max-height:60vh;max-height:60dvh;background:#F9F4EE;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;animation:akpUp .3s ease-out}
-.akp *{box-sizing:border-box}
-@keyframes akpUp{from{transform:translateY(100%)}}
-@media (prefers-reduced-motion:reduce){.akp{animation:none}}
-.akp-h{flex:none;display:flex;justify-content:flex-end;height:48px}
-.akp-x{position:relative;width:56px;height:48px;padding:0;border:0;background:none;cursor:pointer}
-.akp-x span::before,.akp-x span::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;background:#032B20;transform:translate(-50%,-50%) rotate(45deg)}
+.akp-bg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.akp{position:fixed;inset:0;z-index:2147483001;box-sizing:border-box;display:flex;padding:52px 8px 16px;overflow:hidden auto;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;color:#fff}
+.akp-stage{position:relative;box-sizing:border-box;margin:auto;max-width:100%;padding:8px;border-radius:12px;background:#33373c}
+.akp-list{display:flex;align-items:stretch;justify-content:center;gap:6px;list-style:none;margin:0;padding:0}
+.akp-list>li{display:flex;min-width:0;width:264px;flex:0 1 auto}
+.g-tel{white-space:nowrap}
+.akp-x{position:absolute;top:-44px;right:0;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:5}
+.akp-x span{position:absolute;bottom:8px;right:0;width:26px;height:26px;border-radius:3px;background:rgba(28,31,34,.92)}
+.akp-x span::before,.akp-x span::after{content:"";position:absolute;left:50%;top:50%;width:55%;height:1.6px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
 .akp-x span::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.akp-list{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0 12px 12px;overflow-y:auto;list-style:none;-webkit-overflow-scrolling:touch}
-.akp-list>li{display:flex;min-width:0}
-.akp-today{flex:none;height:calc(52px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);border:0;background:#032B20;color:#fff;font:600 16px/1.2 Pretendard,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
-.card.gift{position:relative;width:100%;display:flex;flex-direction:column;container-type:inline-size;color:#3c4246;text-align:center}
-.g-in{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);border:1px solid #E4DCD0;padding-top:8.125cqw;overflow:hidden}
-.g-in p{margin:0}
-.g-logo{display:block;height:8.125cqw;width:auto}
-.g-name{margin-top:1.875cqw!important;line-height:1.35;font-size:max(12px,4.0625cqw);font-weight:500;color:#2e3a37;letter-spacing:-.02em}
-.g-title{margin-top:5cqw!important;font-size:8.125cqw;font-weight:800;letter-spacing:-.156cqw;line-height:1.25;color:rgb(13,44,37);white-space:nowrap}
-.g-art{display:block;width:63cqw;height:auto;margin:4.4cqw 0 0 3cqw;overflow:visible}
+.akp-x:focus-visible{outline:none}.akp-kbd .akp-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.akp-note{margin:0;font-size:11px;line-height:1.4;color:#c8cbcf;text-align:center;word-break:keep-all}
+.g-today{display:block;width:100%;min-height:32px;margin:0;padding:0;border:0;background:none;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.card.gift{width:100%;min-width:0;display:flex;container-type:inline-size;color:#3c4246;text-align:center}
+.g-in{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;border-radius:8px;background:linear-gradient(180deg,#e8eef2 0%,#f6f8fa 34%,#fff 60%);padding-top:6cqw;overflow:hidden}
+.g-in p{margin:0;padding:0 2cqw;word-break:keep-all}
+.g-name{line-height:1.3;font-size:max(11px,4cqw);font-weight:500;color:#2e3a37;letter-spacing:-.04em;white-space:nowrap}
+.g-title{margin-top:2.5cqw!important;font-size:max(13px,7.4cqw);font-weight:800;letter-spacing:-.04em;line-height:1.22;color:rgb(13,44,37)}
+.g-art{display:block;width:63cqw;height:auto;margin:3cqw 0 0 3cqw;overflow:visible}
 .g-art--p{margin-left:0}
 .g-art text{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif}
-.g-item{margin-top:2.8cqw!important;line-height:1.25;font-size:max(12px,5.9375cqw);font-weight:800;letter-spacing:-.03em;color:rgb(21,66,55);white-space:nowrap}
-.g-cut{margin-top:.6cqw!important;line-height:1.35;font-size:max(12px,3.4375cqw);color:#5f666b;white-space:nowrap}
-.g-line{align-self:stretch;margin:3.75cqw 6.875cqw 0;border:0;border-top:1px solid #d3dce3}
-.g-sub{margin-top:4.4cqw!important;line-height:1.25;font-size:6.25cqw;font-weight:800;letter-spacing:-.04em;color:rgb(13,44,37);white-space:nowrap}
-.g-txt{flex:1;margin-top:2.2cqw!important;padding:0 3cqw 6.875cqw;font-size:max(12px,3.90625cqw);line-height:1.65;color:#4a5055;letter-spacing:-.03em;word-break:keep-all}
+.g-item{margin-top:2cqw!important;line-height:1.25;font-size:max(12px,5.9cqw);font-weight:800;letter-spacing:-.04em;color:rgb(21,66,55)}
+.g-cut{margin-top:.6cqw!important;line-height:1.3;font-size:max(11px,3.4cqw);color:#6d7378;letter-spacing:-.03em}
+.g-line{align-self:stretch;margin:2.6cqw 6cqw 0;border:0;border-top:1px solid #d3dce3}
+.g-sub{margin-top:2.6cqw!important;line-height:1.25;font-size:max(11px,5.4cqw);font-weight:800;letter-spacing:-.04em;color:rgb(13,44,37)}
+.g-txt{margin-top:1.6cqw!important;font-size:max(11px,3.9cqw);line-height:1.35;color:#4a5055;letter-spacing:-.04em}
 .g-txt span{display:block}
-.g-go{line-height:1.2;display:flex;align-items:center;justify-content:center;gap:2.2cqw;min-height:48px;background:#8A6524;color:#fff;font-size:max(12px,4.6875cqw);font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:-.03em}
-.g-ico{width:5.6cqw;height:5.6cqw;flex:none}
-.g-go:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.akp .g-txt{padding-bottom:12px}.akp .g-sub{white-space:normal}.akp .g-item{white-space:normal;padding:0 4px}
-.g-art .g-sm{font-size:max(13px,var(--sm))}
-.g-cc1{display:none}.g-cc2{font-size:var(--sm)}
-.g-btns{align-self:stretch;display:grid}
-@media (min-width:760px){.akp{--sm:16px}.akp-list{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));width:100%;max-width:1200px;margin:0 auto}}
+.g-go{align-self:stretch;margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:max(36px,15cqw);padding:0 2px;line-height:1.15;background:rgb(206,171,99);color:#1c2b28;font-size:max(12px,5cqw);font-weight:800;text-decoration:none;letter-spacing:-.04em;word-break:keep-all}
+.g-in>:nth-last-child(2){margin-bottom:3cqw!important}
+.g-today:focus-visible,.g-go:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* 그림은 카드 폭의 63%(200칸)라 좁은 카드에서 11px 이 되도록 칸 단위 글자를 키운다 */
+.g-art .g-sm{font-size:24px;letter-spacing:-1px}
+.g-cc1{display:none}.g-cc2{font-size:20px}
+@container (min-width:200px){.g-art .g-sm{font-size:15px}.g-cc1{display:inline;font-size:13.3px;letter-spacing:-.7px}.g-cc2{display:none}}
+/* 이 사이트의 틀: 아래에서 올라오는 시트 */
+.akp{padding:0;align-items:flex-end;overflow:hidden}.akp-stage{width:100%;margin:0;padding:12px 8px calc(8px + env(safe-area-inset-bottom));border-radius:0;background:#F9F4EE}.akp-x{top:-40px}.g-today{color:#032B20}.akp-note{color:#5d6b67}

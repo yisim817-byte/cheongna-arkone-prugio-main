@@ -2,7 +2,7 @@
    - 2026-12-22 운영 도메인 일반 공개. 끄려면 페이지에서 window.ARKONE_CHAT_OFF = true.
    - 첫 방문 시 사이트 팝업이 닫힌 뒤 안내 말풍선을 한 번 띄운다(탭당 1회).
    - 대화는 이 브라우저 탭(sessionStorage)에만 남고 서버에 저장하지 않는다.
-   - 상담 접수는 전화·방문예약·사전고객등록 버튼으로만 받는다(챗봇은 개인정보를 받지 않는다). */
+   - 상담 접수는 전화·방문예약·관심고객등록 버튼으로만 받는다(챗봇은 개인정보를 받지 않는다). */
 (function () {
   "use strict";
   if (window.__arkChat) return;
@@ -48,6 +48,9 @@
     ".akc-tz .tx{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;border-radius:50%;background:#F3EDE7;color:#6E6A64;font-size:18px;line-height:32px;cursor:pointer}",
     "@keyframes akcIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}",
     ".akc-launch[hidden]{display:none}",
+    // ARK-1225: 스크롤 중에는 지름 44 원형, 멈추고 0.8초 뒤 다시 펴진다. 맨 아래에는 버튼 높이만큼 여백을 둔다.
+    ".akc-launch.is-min,.akc-launch.is-min:hover{width:44px;height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;animation:none}.akc-launch.is-min:before{display:none}.akc-launch.is-min>div{display:none}.akc-launch.is-min i{width:36px;height:36px}",
+    "body:after{content:'';display:block;height:84px}",
     ".akc{position:fixed;right:20px;bottom:24px;z-index:2147483647;width:384px;max-width:calc(100vw - 24px);height:min(640px,calc(100vh - 48px));display:flex;flex-direction:column;background:#FBF8F4;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(10,38,34,.35);font:400 15px/1.6 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#23211F;letter-spacing:-.01em}",
     ".akc[hidden],.akc-chips[hidden]{display:none}",
     ".akc-hd{display:flex;align-items:center;gap:10px;padding:16px 16px 14px 18px;background:#0A2622;color:#fff}",
@@ -124,7 +127,7 @@
   var cta = el("div", "akc-cta");
   [["tel", "tel:18333872", "전화 " + PHONE, "call"],
    ["", "/visit?" + UTM, "방문예약", "visit"],
-   ["", "/register?" + UTM, "사전고객등록", "register"]].forEach(function (c) {
+   ["", "/register?" + UTM, "관심고객등록", "register"]].forEach(function (c) {
     var a = el("a", c[0], c[2]);
     a.href = c[1];
     a.addEventListener("click", function () { track("ai_chat_cta", { cta: c[3] }); });
@@ -251,7 +254,7 @@
   (function showTzLater() {
     var seen = false;
     try { seen = sessionStorage.getItem("ark_chat_tz") === "1"; } catch (e) { /* 무시 */ }
-    if (seen) return;
+    if (seen || /^\/(register|fcfs|visit)(\.html)?\/?$/.test(location.pathname)) return;
     // 사이트 팝업(첫 화면 인트로 뒤에 늦게 뜸)과 겹치지 않게: 로드 3초 이후, 팝업 없는 상태가 1.2초 이어지면 띄운다
     var t0 = Date.now(), clearSince = 0;
     var iv = setInterval(function () {
@@ -264,6 +267,35 @@
     }, 300);
   })();
 
+  // 스크롤이 멈추면 버튼 · 제목 · 탭 글자와 안 겹치는 높이를 찾아 앉고(없으면 숨김), 0.8초 뒤 자리가 넉넉할 때만 펴진다.
+  var minTimer = 0, seatTimer = 0;
+  function blocked() {
+    var r = launch.getBoundingClientRect();
+    return [].some.call(document.querySelectorAll("button,a.btn,[class*=btn],h1,h2,h3,[role=tab],input,nav a"), function (e) {
+      if (launch.contains(e) || box.contains(e) || tz.contains(e) || !e.getClientRects().length || getComputedStyle(e).visibility === "hidden") return false;
+      var g = document.createRange(); g.selectNodeContents(e);
+      return [].some.call(/^H\d/.test(e.tagName) ? g.getClientRects() : [e.getBoundingClientRect()], function (q) {
+        return q.width > 2 && q.height > 2 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
+      });
+    });
+  }
+  function seat() {
+    for (var up = 0; up <= 336; up += 24) { launch.style.marginBottom = tz.style.marginBottom = up + "px"; if (!blocked()) { launch.style.visibility = ""; return; } }
+    launch.style.visibility = "hidden";
+  }
+  function onMove() {
+    if (getComputedStyle(launch).position !== "fixed") return; // 신청 화면은 폼 아래 고정 자리
+    launch.classList.add("is-min");
+    clearTimeout(minTimer); clearTimeout(seatTimer);
+    seatTimer = setTimeout(seat, 120);
+    minTimer = setTimeout(function () {
+      launch.classList.remove("is-min");
+      if (blocked()) launch.classList.add("is-min");
+    }, 800);
+  }
+  window.addEventListener("scroll", onMove, { passive: true });
+  window.addEventListener("load", onMove);
+  onMove();
   launch.addEventListener("click", open);
   x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });

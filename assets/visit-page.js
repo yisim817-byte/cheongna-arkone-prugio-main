@@ -1,6 +1,6 @@
 /* 모델하우스 방문예약 전용 페이지 /visit (작업지시서 13, 2026-10-22)
    - 날짜는 arkone-visit-config 가 주는 목록만. 설정이 꺼졌거나 불러오지 못하면 날짜·시간대를 숨기고 이름·휴대폰만으로 접수(visit_date 비움).
-   - 접수는 arkone-visit-submit(사전고객등록과 별도 표). 고객 문자는 보내지 않는다. */
+   - 접수는 arkone-visit-submit(관심고객등록과 별도 표). 고객 문자는 보내지 않는다. */
 (function () {
   "use strict";
   var CONFIG_URL = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/arkone-visit-config";
