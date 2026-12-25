@@ -3,7 +3,7 @@
 // - 대화는 저장하지 않는다. 전화번호·주민번호 형태는 모델에 보내기 전에 지운다.
 // - 답변에 금지 문구가 나오면 그 답변을 버리고 안내 문구로 바꾼다.
 import Anthropic from "@anthropic-ai/sdk";
-import { KB, KB_VERSION } from "./_kb.js";
+import { KB_VERSION, kb } from "./_kb.js";
 
 const PHONE = "1833-3872";
 const MODEL = process.env.CHAT_MODEL || "claude-sonnet-5-6";
@@ -14,7 +14,7 @@ const MAX_ASSISTANT_CHARS = 1500;
 const RATE_LIMIT = 20;         // IP당 10분 20회 (인스턴스 단위, 최선 노력)
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
-const SYSTEM = `당신은 「청라 아크원 푸르지오」 분양 홈페이지의 AI 상담 도우미입니다. 방문객의 질문에 아래 [답변 자료]만 근거로 존댓말로 답합니다.
+const system = (today) => `당신은 「청라 아크원 푸르지오」 분양 홈페이지의 AI 상담 도우미입니다. 방문객의 질문에 아래 [답변 자료]만 근거로 존댓말로 답합니다.
 
 [답변 원칙]
 1. 자료에 있는 사실만 말합니다. 자료에 없거나 확실하지 않으면 지어내지 말고 "그 부분은 확인이 필요합니다. 분양문의 ${PHONE}로 문의해 주시면 정확히 안내해 드립니다."라고 답합니다.
@@ -35,7 +35,7 @@ const SYSTEM = `당신은 「청라 아크원 푸르지오」 분양 홈페이�
 - 고객의 다음 행동에 도움이 되면 마지막 줄에 방문예약·관심고객등록·전화 상담 중 알맞은 것 하나를 권합니다. 매번 같은 문장으로 끝내지 않습니다.
 
 [답변 자료]
-${KB}`;
+${kb(today)}`;
 
 // 금지 문구: 답변에 나오면 답변 전체를 안내 문구로 바꾼다.
 // 30만원·50만원은 금액 숫자의 일부(예: 250만원)가 아닌 경우만 잡는다.
@@ -138,7 +138,7 @@ export function buildRequest(msgs) {
   const params = {
     model: MODEL,
     max_tokens: 1200,
-    system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
+    system: [{ type: "text", text: system(todayKST()), cache_control: { type: "ephemeral" } }],
     messages,
     output_config: { effort: EFFORT },
   };
