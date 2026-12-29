@@ -12,7 +12,7 @@ const ext = (kind, t) => (kind === "apt" ? DATA.apt[t].ext : 0);
 const taxLine = (x) => `과세표준 ${won(x.base)}, 취득세 ${x.rate}% ${won(x.acquisition)} + 지방교육세 ${won(x.education)} + 농어촌특별세 ${won(x.rural)} = 합계 약 ${won(x.total)}`;
 
 // 청약홈 무순위(사후) 입주자모집공고 2026910321, 2026.12.08
-const NOTICE = [["84A 3호 라인", 51], ["84A 5호 라인", 51], ["84B 4호 라인", 33], ["84C 6호 라인", 59], ["84D 7호 라인", 77], ["103A 2호 라인", 53]];
+const NOTICE = [["84A", 102], ["84B", 33], ["84C", 59], ["84D", 77], ["103A", 53]];
 
 // 늘 보내는 자료. 요약만 둔다.
 export const facts = () => `
