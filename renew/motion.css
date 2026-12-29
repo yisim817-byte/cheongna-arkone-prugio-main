@@ -10,8 +10,8 @@
 .rn--mx .ey[lang=en]{font:400 15px/20px Aboreto,var(--tt);letter-spacing:.14em}
 .rn--mx .sr{margin:24px 0 0!important;font-size:13px;line-height:20px;color:inherit;opacity:.78}
 .rn--mx main .tg{display:inline-block;margin:0 0 12px;padding:4px 14px;border:1px solid var(--gl);border-radius:99px;color:var(--gl);font-size:14px;line-height:22px;font-weight:600}
-.rn--mx main :is(.dr,.mp,.sk,.l7,.gx,.nb) :is(h2,h3){color:inherit}
-.rn--mx main :is(.dr,.sk,.l7,.gx,.sc,.nb) h2{font-size:clamp(32px,5.2vw,68px);line-height:1.24;letter-spacing:-.035em}
+.rn--mx main :is(.dr,.mp,.sk,.l7,.gx,.nb,.tw,.tn) :is(h2,h3){color:inherit}
+.rn--mx main :is(.dr,.sk,.l7,.gx,.sc,.nb,.tw,.tn) h2{font-size:clamp(32px,5.2vw,68px);line-height:1.24;letter-spacing:-.035em}
 
 .rn--mx main :is(h2,h3,.hx__l b){text-wrap:balance}
 
@@ -215,3 +215,25 @@
 @media(min-width:1025px) and (min-height:820px){.mo .sk__c{position:sticky;top:0;min-height:100svh}}
 @media(max-width:1024px){.rn main .mp__o{top:calc(var(--rh) + 6px);bottom:auto;font-size:11px}}
 @media(max-width:759px){.mp__m .m-n text{font-size:calc(16px*var(--k))}}
+
+/* 실사 컷: 2025.7 → 2026.12 넘겨 보기, 반복 컷 3개, 7호선 터널 */
+.tw,.rl,.tn{background:var(--nv);color:#fff}
+.tw{position:relative}.mo .tw{height:240svh}
+.tw__s,.tn__s{position:sticky;top:0;height:100svh;min-height:540px;overflow:hidden}
+.tw__a,.tw__b{position:absolute;inset:0}
+.tw video{width:100%;height:100%;object-fit:cover}
+.tw__b{clip-path:inset(0 0 0 50%)}.mo .tw__b{clip-path:inset(0 0 0 calc((1 - var(--w,0))*100%))}
+.tw__s::after,.tn__s::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,26,20,.3),transparent 35%,transparent 45%,rgba(2,26,20,.88))}
+.mo .tw__s::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:calc((1 - var(--w,0))*100%);width:3px;background:var(--gl)}
+.tw b{position:absolute;top:calc(var(--rh) + 56px);font:600 clamp(44px,8vw,112px)/1 var(--tt);text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.tw b i{font-size:.42em;font-style:normal}.tw__a b{left:var(--x)}.tw__b b{right:var(--x)}
+.tw__t,.tn__t{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--bar) + 84px);max-width:1200px;margin:auto;padding:0 var(--x)}
+.rn main :is(.tw,.tn) small{position:absolute;z-index:2;left:var(--x);bottom:calc(var(--bar) + 12px);max-width:58%;font-size:12px;line-height:17px;opacity:.85}
+.rl ul,.tn ul{display:grid;gap:20px;max-width:1200px;margin:0 auto;padding:56px var(--x);list-style:none}
+.rl ul{grid-template-columns:repeat(3,1fr)}.tn ul{grid-template-columns:repeat(2,1fr)}
+.rl figure,.tn figure{margin:0}.rl video,.tn figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rl figcaption,.tn figcaption{padding-top:12px;font-size:17px;line-height:26px;font-weight:600;color:#fff}
+.rl figcaption span,.tn figcaption span{display:block;font-size:13px;line-height:20px;font-weight:400;opacity:.8}
+.tn{position:relative}.mo .tn__s{position:relative}
+.rn .tn__s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mo .tn__s>img{transform:scale(calc(1 + var(--b,0)*.7));transform-origin:50% 62%}
+@media(max-width:759px){.rl ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.rl li{flex:0 0 82%;scroll-snap-align:center}.tn ul{grid-template-columns:1fr}}

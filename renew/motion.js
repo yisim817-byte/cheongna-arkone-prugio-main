@@ -57,7 +57,7 @@
   var l7 = $(".l7"), tr = $(".l7__t"), li = all("li", tr), car = D.createElement("i");
   car.className = "l7__r"; car.setAttribute("aria-hidden", "true"); $(".l7__w").insertBefore(car, tr);
 
-  var hx = $(".hx"), dr = $(".dr"), mq = $(".mq"), gx = $(".gx__v"), par = all(".nb,.ph"), vh, dirty = true;
+  var hx = $(".hx"), dr = $(".dr"), mq = $(".mq"), gx = $(".gx__v"), tw = $(".tw"), par = all(".nb,.ph,.tn__s"), vh, dirty = true;
   function on(r) { return r.bottom > -80 && r.top < vh + 80; }
   function pass(r) { return cl(-r.top / Math.max(1, r.height - vh)); }                 // 고정 구간의 진행도
   function set(e, k, v) { e.style.setProperty(k, v.toFixed(4)); }
@@ -69,6 +69,8 @@
       if (on(r)) set(hx, "--p", pass(r));
       r = dr.getBoundingClientRect();
       if (on(r)) set(dr, "--e", cl((vh * .75 - r.top) / (vh * 1.25)));
+      r = tw.getBoundingClientRect();
+      if (on(r)) set(tw, "--w", cl((pass(r) - .12) / .62));
       r = mq.getBoundingClientRect();
       if (on(r)) set(mq, "--m", cl((vh - r.top) / (vh + r.height)));
       r = gx.getBoundingClientRect();
