@@ -301,8 +301,7 @@
   function draggable(n, handle) {
     var s = null, dragged = false;
     handle.addEventListener("pointerdown", function (e) {
-      var b = e.target.closest("button");
-      if ((e.pointerType === "mouse" && e.button) || !e.isPrimary || (b && b !== handle) || getComputedStyle(n).position !== "fixed") return;
+      if ((e.pointerType === "mouse" && e.button) || !e.isPrimary || getComputedStyle(n).position !== "fixed") return;
       var r = n.getBoundingClientRect();
       dragged = false;
       s = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
