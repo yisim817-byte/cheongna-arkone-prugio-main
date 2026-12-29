@@ -96,7 +96,7 @@
     var D = null;
     var S = { b: 0, f: "1", no: null };
 
-    getJSON(base + "cm-data.json?v=" + (opts.v || "3"))
+    getJSON(base + "cm-data.json?v=" + (opts.v || "4"))
       .then(function (d) {
         if (!alive) return;
         D = d;

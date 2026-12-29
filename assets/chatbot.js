@@ -117,7 +117,7 @@
   var log = el("div", "akc-log");
   log.setAttribute("aria-live", "polite");
   var chips = el("div", "akc-chips");
-  ["지금 계약할 수 있는 상품은?", "84㎡ 분양가가 궁금해요", "오피스텔 계약 조건은?", "모델하우스 방문은 어떻게 하나요?"].forEach(function (q) {
+  ["지금 분양받을 수 있는 상품은?", "84㎡ 분양가가 궁금해요", "오피스텔 계약 조건은?", "모델하우스 방문은 어떻게 하나요?"].forEach(function (q) {
     var b = el("button", null, q);
     b.type = "button";
     b.addEventListener("click", function () { send(q, "chip"); });
@@ -237,7 +237,7 @@
   tz.appendChild(badge);
   tz.appendChild(el("strong", null, "무엇이든 물어보세요"));
   tz.appendChild(el("p", null, "분양가·계약 일정·입지를 입주자모집공고 기준으로 바로 답해 드려요."));
-  ["지금 계약할 수 있는 상품은?", "84㎡ 분양가가 궁금해요", "오피스텔 계약 조건은?"].forEach(function (q) {
+  ["지금 분양받을 수 있는 상품은?", "84㎡ 분양가가 궁금해요", "오피스텔 계약 조건은?"].forEach(function (q) {
     var b = el("button", "q", q);
     b.type = "button";
     b.addEventListener("click", function () { hideTz(); open(); send(q, "teaser"); });

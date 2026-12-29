@@ -92,7 +92,7 @@
   if (promoReady() && !/\/(register|privacy)(\.html)?\/?$/.test(location.pathname)) {
     var promo = document.createElement("section");
     promo.className = "prereg-event";
-    promo.innerHTML = '<div><p>관심고객등록</p><h2>아파트 예비당첨자 안내</h2><p>예비당첨자로 선정되신 고객께서 관심고객등록을 해 주시면 계약 일정·절차·준비 서류를 담당자가 개별 안내해 드립니다.</p><p class="prereg-deadline prereg-line-1128" style="color:#a8834a;font-weight:700;letter-spacing:-0.01em">예비당첨자 추첨 11.28(토) 예정 · 세부 일정은 사업주체가 개별 안내</p><ol class="prereg-event__steps"><li>① 관심고객등록</li><li>② 담당자 일정·서류 안내</li><li>③ 예비당첨자 계약(공고 기준)</li></ol><p class="prereg-event__schedule">세부 일정은 대표번호 1833-3872로 문의</p><p><b>모델하우스 방문은 사전 예약제입니다.</b> 방문 전 <a href="/visit" style="text-decoration:underline">방문예약</a>을 해 주세요. 예약 없이 방문하시면 입장·상담이 제한될 수 있습니다.</p><p>※ 관심고객등록은 공식 청약·계약 신청이 아닙니다. 예비당첨자 선정 여부와 순번은 청약홈·입주자모집공고를 따릅니다.</p><p><a class="btn btn--gold" href="/register?product=apt">관심고객등록하기</a></p><p class="prereg-confirm">관심고객등록 확인은 대표번호 1833-3872로 문의해 주세요.</p></div>';
+    promo.innerHTML = '<div><p>관심고객등록</p><h2>아파트 예비당첨자 안내</h2><p>예비당첨자로 선정되신 고객께서 관심고객등록을 해 주시면 계약 일정·절차·준비 서류를 담당자가 개별 안내해 드립니다.</p><p class="prereg-deadline prereg-line-1128" style="color:#a8834a;font-weight:700;letter-spacing:-0.01em">예비당첨자 추첨 11.28(토) 예정 · 세부 일정은 사업주체가 개별 안내</p><ol class="prereg-event__steps"><li>① 관심고객등록</li><li>② 담당자 일정·서류 안내</li><li>③ 예비당첨자 계약(공고 기준)</li></ol><p class="prereg-event__schedule">세부 일정은 대표번호 1833-3872로 문의</p><p><b>모델하우스 방문은 방문예약 필수입니다.</b> 방문 전 <a href="/visit" style="text-decoration:underline">방문예약</a>을 해 주세요. 예약 없이 방문하시면 입장·상담이 제한될 수 있습니다.</p><p>※ 관심고객등록은 공식 청약·계약 신청이 아닙니다. 예비당첨자 선정 여부와 순번은 청약홈·입주자모집공고를 따릅니다.</p><p><a class="btn btn--gold" href="/register?product=apt">관심고객등록하기</a></p><p class="prereg-confirm">관심고객등록 확인은 대표번호 1833-3872로 문의해 주세요.</p></div>';
     if (Date.now() >= Date.UTC(2026, 10, 28, 15, 0, 0)) {
       var ybLine = promo.querySelector(".prereg-line-1128");
       if (ybLine) ybLine.hidden = true;
@@ -210,7 +210,7 @@
             strip.className = "prereg-strip";
             strip.setAttribute("role", "region");
             strip.setAttribute("aria-label", "모델하우스 방문예약 안내");
-            strip.innerHTML = '<span class="prereg-strip__txt">모델하우스 방문은 사전 예약제</span><button type="button" class="prereg-strip__more">자세히</button><button type="button" class="prereg-strip__x" aria-label="닫기">✕</button>';
+            strip.innerHTML = '<span class="prereg-strip__txt">모델하우스 방문은 방문예약 필수</span><button type="button" class="prereg-strip__more">자세히</button><button type="button" class="prereg-strip__x" aria-label="닫기">✕</button>';
             strip.addEventListener("click", function (e) {
               if (e.target.closest(".prereg-strip__more")) { strip.hidden = true; lock(); arm(); show(); }
               else if (e.target.closest(".prereg-strip__x")) { try { sessionStorage.setItem("prereg_strip_closed", "1"); } catch (err) {} strip.remove(); strip = null; }
@@ -229,13 +229,13 @@
 
   var form = document.getElementById("prereg-form");
   if (!form) return;
-  // PM 지시(2026-11-18): 고객등록란 위에 견본주택 방문 사전 예약제 안내를 둔다(폼·전송값은 건드리지 않는다).
+  // PM 지시(2026-11-18): 고객등록란 위에 모델하우스 방문예약 필수 안내를 둔다(폼·전송값은 건드리지 않는다).
   if (!document.getElementById("visit-rule-note") && form.parentNode) {
     var visitRule = document.createElement("aside");
     visitRule.id = "visit-rule-note";
     visitRule.setAttribute("aria-label", "모델하우스 방문예약 안내");
     visitRule.style.cssText = "margin:0 0 20px;padding:18px 20px;border:1px solid #a8834a;border-radius:10px;background:#faf6ee;color:#1d2a26;line-height:1.6;text-align:left";
-    visitRule.innerHTML = '<p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:#a8834a">모델하우스 방문 안내</p><p style="margin:4px 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#1d2a26">오시기 전에, 예약 먼저.</p><p style="margin:0;font-size:14px;color:#1d2a26">청라 아크원 푸르지오 모델하우스는 사전 예약제로 운영합니다. 관심고객등록만으로는 방문예약이 되지 않으니, 방문하실 분은 방문예약을 따로 신청해 주세요.</p><p style="margin:6px 0 0;font-size:13px;font-weight:700;color:#1d2a26">예약 없이 방문하시면 입장·상담이 제한될 수 있습니다.</p><p style="margin:12px 0 0;font-size:14px;font-weight:700"><a href="/visit" style="color:#004b45;text-decoration:underline">방문예약 하기 ›</a> <span aria-hidden="true">·</span> <a href="tel:18333872" style="color:#004b45;text-decoration:underline">전화 예약 1833-3872</a></p>';
+    visitRule.innerHTML = '<p style="margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;color:#a8834a">모델하우스 방문 안내</p><p style="margin:4px 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#1d2a26">오시기 전에, 예약 먼저.</p><p style="margin:0;font-size:14px;color:#1d2a26">청라 아크원 푸르지오 모델하우스 방문은 방문예약 필수입니다. 관심고객등록만으로는 방문예약이 되지 않으니, 방문하실 분은 방문예약을 따로 신청해 주세요.</p><p style="margin:6px 0 0;font-size:13px;font-weight:700;color:#1d2a26">예약 없이 방문하시면 입장·상담이 제한될 수 있습니다.</p><p style="margin:12px 0 0;font-size:14px;font-weight:700"><a href="/visit" style="color:#004b45;text-decoration:underline">방문예약 하기 ›</a> <span aria-hidden="true">·</span> <a href="tel:18333872" style="color:#004b45;text-decoration:underline">전화 예약 1833-3872</a></p>';
     form.parentNode.insertBefore(visitRule, form);
   }
 
@@ -264,7 +264,7 @@
     aptHost.className = "fcfs-host";
     form.insertAdjacentElement("afterend", aptHost);
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/fcfs/fcfs.css?v=20261225"; document.head.appendChild(css);
-    var js = document.createElement("script"); js.src = "/fcfs/fcfs.js?v=20261225";
+    var js = document.createElement("script"); js.src = "/fcfs/fcfs.js?v=20261227";
     js.onload = function () { window.FCFS.mount(aptHost, { hub: true }); };
     js.onerror = function () { aptHost.textContent = "등록 화면을 불러오지 못했습니다. 잠시 후 다시 열어 주시거나 1833-3872로 문의해 주세요."; };
     document.body.appendChild(js);
@@ -461,5 +461,5 @@
     });
   });
   form.querySelector("[data-prereg-skip]").addEventListener("click", function(){ if(receiptNo) showDone(false); });
-  function showDone(duplicate){ document.getElementById("prereg-done-no").textContent=receiptNo; document.getElementById("prereg-done-time").textContent=formatKst(createdAt); document.getElementById("prereg-done-heading").textContent="관심고객등록이 완료되었습니다"; showVisitLine(document.getElementById("prereg-done-heading")); var dp=document.getElementById("prereg-done-product"); if(dp) dp.textContent="등록 상품 "+(product==="officetel"?"오피스텔":product==="commercial"?"상가":"아파트"); if(window.PreregShare) window.PreregShare.mount(document.getElementById("prereg-done-share"), receiptNo, formatKst(createdAt)); if(product==="officetel"){document.getElementById("prereg-steps").innerHTML="<p>STEP 1 관심고객등록 완료</p><p>STEP 2 담당자가 오피스텔 상품 안내를 드립니다.</p>";} else if(product==="commercial"){document.getElementById("prereg-steps").innerHTML="<p>STEP 1 관심고객등록 완료</p><p>STEP 2 담당자가 계약 가능한 점포를 안내해 드립니다.</p>";} if(duplicate){document.getElementById("prereg-existing").hidden=false;document.getElementById("prereg-existing-no").textContent=receiptNo;} form.hidden=true; done.hidden=false; done.scrollIntoView({block:"start"}); }
+  function showDone(duplicate){ document.getElementById("prereg-done-no").textContent=receiptNo; document.getElementById("prereg-done-time").textContent=formatKst(createdAt); document.getElementById("prereg-done-heading").textContent="관심고객등록이 완료되었습니다"; showVisitLine(document.getElementById("prereg-done-heading")); var dp=document.getElementById("prereg-done-product"); if(dp) dp.textContent="등록 상품 "+(product==="officetel"?"오피스텔":product==="commercial"?"상가":"아파트"); if(window.PreregShare) window.PreregShare.mount(document.getElementById("prereg-done-share"), receiptNo, formatKst(createdAt)); if(product==="officetel"){document.getElementById("prereg-steps").innerHTML="<p>STEP 1 관심고객등록 완료</p><p>STEP 2 담당자가 오피스텔 상품 안내를 드립니다.</p>";} else if(product==="commercial"){document.getElementById("prereg-steps").innerHTML="<p>STEP 1 관심고객등록 완료</p><p>STEP 2 담당자가 분양받을 수 있는 점포를 안내해 드립니다.</p>";} if(duplicate){document.getElementById("prereg-existing").hidden=false;document.getElementById("prereg-existing-no").textContent=receiptNo;} form.hidden=true; done.hidden=false; done.scrollIntoView({block:"start"}); }
 })();

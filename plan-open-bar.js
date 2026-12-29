@@ -1,36 +1,18 @@
-/* 상단 알림 띠. ARK-1225-OWNFINAL W4-3: 띠 3겹을 알림 1줄로 모았다. */
+/* 상단 알림 띠. ARK-1226-FCFSALL: 분양 상태 · 방문예약 필수 · 쿠폰 3줄. */
 (function () {
   'use strict';
   if (window.__planOpenBar) return;
   window.__planOpenBar = 1;
   if (/\/admin|\/login/i.test(location.pathname)) return;
-  var KEY = 'topBar_20261128';
+  var KEY = 'topBar_20261227';
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
-  function path() {
-    var p = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-    if (p.length > 1 && p.charAt(p.length - 1) === '/') p = p.slice(0, -1);
-    return p || '/';
-  }
-  // 한국시간 오늘. 미리보기·로컬은 ?lv1date=YYYY-MM-DD 로 바꿔 볼 수 있다.
-  function today() {
-    var h = location.hostname;
-    if (h === 'localhost' || h === '127.0.0.1' || /\.vercel\.app$/.test(h)) {
-      var q = new URLSearchParams(location.search).get('lv1date');
-      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
-    }
-    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-  }
-  // 3절 스위치(<html data-apt-all="1">)면 12.26 선착순 구절을 내린다.
-  var FCFS = document.documentElement.getAttribute('data-apt-all') !== '1' && today() <= '2026-12-26';
   function run() {
     if (document.getElementById('plan-open-bar')) return;
-    var p = path();
-    var rows = [];
-    // ARK-1225 W4-3: 알림 1줄. 12-26까지는 선착순 1줄을 더 둔다.
-    rows.push({ cls: 'pob-lg', href: '/visit', text: '방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정' });
-    if (FCFS && p !== '/fcfs') {
-      rows.push({ cls: 'pob-sm pob-fcfs', href: '/fcfs', text: '12.26(토) 아파트 선착순 계약 예정 · 선착순 참여 고객등록 ›' });
-    }
+    var rows = [
+      { cls: 'pob-lg', href: '/register', text: '아파트 잔여 세대 전 타입 · 오피스텔 · 상업시설 선착순 분양 중' },
+      { cls: 'pob-sm pob-fcfs', href: '/visit', text: '모델하우스 방문은 방문예약 필수입니다 · 방문예약 하기' },
+      { cls: 'pob-sm', href: '/visit', text: '방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정' }
+    ];
     var css = document.createElement('style');
     css.textContent = ''
       + '#plan-open-bar{position:fixed;top:0;left:0;right:0;z-index:2147483100;display:flex;flex-direction:column;background:#0f2a26;color:#fff;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.12);max-width:100%}'
@@ -52,7 +34,7 @@
     document.documentElement.appendChild(bar);
     document.documentElement.classList.add('pob-on');
     var moved = [];
-    // D1: 모바일에서 스크롤을 내리면 12.26 띠를 접고(pob-min) 알림 줄과 메뉴 줄만 고정으로 남긴다.
+    // D1: 모바일에서 스크롤을 내리면 아래 두 줄을 접고(pob-min) 첫 줄과 메뉴 줄만 고정으로 남긴다.
     // 본문 여백(--pob-h)은 펼친 높이 그대로 두어 내용이 튀지 않게 하고, 고정 머리글 위치만 지금 높이에 맞춘다.
     function shift() {
       var h = bar.offsetHeight || 0;

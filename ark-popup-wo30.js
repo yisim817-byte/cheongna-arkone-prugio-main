@@ -1,4 +1,4 @@
-/* 첫 화면 팝업(본사 사이트). ARK-1225-OWNFINAL: 진행 중인 이벤트만 한 줄에 3장까지. 기간은 아래 CARDS 표에서만 바꾼다. */
+/* 첫 화면 팝업(본사 사이트). ARK-1227-POPUP4: 직원 홈페이지와 같은 4장까지, 표의 위쪽이 먼저다. 기간은 아래 CARDS 표에서만 바꾼다. */
 (function () {
   "use strict";
   if (window.__akpWO30) return;
@@ -20,19 +20,16 @@
   }
   if (skipped()) return;
 
-  // 날짜는 한국시간(미리보기·로컬은 ?lv1date=YYYY-MM-DD).
-  function today() {
+  // 한국시간 "YYYY-MM-DDTHH:MM" (미리보기·로컬은 ?lv1date=2026-12-27 또는 ?lv1date=2026-12-27T18:00).
+  function stamp() {
     var h = location.hostname;
     if (h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
-      var q = new URLSearchParams(location.search).get("lv1date");
-      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      var q = /^(\d{4}-\d\d-\d\d)(T\d\d:\d\d)?$/.exec(new URLSearchParams(location.search).get("lv1date") || "");
+      if (q) return q[1] + (q[2] || "T12:00");
     }
-    var k = new Date(Date.now() + 9 * 3600e3);
-    return k.toISOString().slice(0, 10);
+    return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);
   }
-  var D = today();
-  // <html data-apt-all="1"> 이면 선착순 카드를 내린다(plan-open-bar.js 와 같은 스위치)
-  var APT_ALL = document.documentElement.getAttribute("data-apt-all") === "1";
+  var T = stamp(), D = T.slice(0, 10);
   var TEL = "1833-3872";
   var cards = [];
   var CURVES = '<g fill="none" stroke="#fff" stroke-width="5" opacity=".1"><path d="M-10 118C40 84 96 76 210 92"/><path d="M-10 132C46 98 100 90 210 106"/></g>';
@@ -53,27 +50,39 @@
     '<ellipse cx="153" cy="30" rx="36" ry="8" fill="#fbfbfb" stroke="#d3d8d8"/>' +
     '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/>' +
     '<ellipse cx="146" cy="29" rx="10" ry="1.6" fill="#6b4630" opacity=".8"/></svg>';
-  // ARK-1225: 카드마다 보이는 기간(한국시간 날짜, 양 끝 포함)을 적는다. 지나면 스스로 내려간다. 한 번에 3장까지.
+  // 카드 표. from · to = 보이는 날짜(양 끝 포함), end = 내리는 시각, off = 쉬는 카드. 위에서부터 4장만 보인다.
+  // 마술학교는 지난 회차를 빼고 남은 날짜 · 요일 · 횟수를 적는다.
+  var MAGIC = [["2027-01-06", "6", "수"], ["2027-01-09", "9", "토"], ["2027-01-13", "13", "수"], ["2027-01-16", "16", "토"]]
+    .filter(function (m) { return D <= m[0]; });
   var CARDS = [
+    { key: "s", title: "선착순 분양 중", color: "#C3395A", fs: 27, big: ["아파트 잔여 세대", "전 타입"], item: "오피스텔 · 상업시설", sub: "모델하우스 방문은 방문예약 필수",
+      txt: ["방문예약 고객 스타벅스 커피 쿠폰 증정"], go: "방문예약 하기", href: "/visit" },
     { key: "gift", title: "방문예약 고객 사은품 증정", art: GIFT_ART, item: "스타벅스 커피 쿠폰", cut: "이미지컷", sub: "방문고객등록 후 모델하우스 방문",
       txt: ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + '<b class="g-tel">' + TEL + "</b>"], go: "방문예약", href: "/visit" },
-    { key: "apt", to: "2026-12-26", off: APT_ALL, title: "아파트 선착순 계약", color: "#C3395A", big: ["12.26(토)"], small: "선착순 계약 예정", item: '84㎡A · B · C · D · <b class="g-tel">103㎡A</b>',
-      cut: "일정 · 대상은 사업주체 공지에 따릅니다", sub: "103㎡B는 지금 계약 가능", txt: ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], go: "선착순 참여 고객등록", href: "/fcfs" },
-    { key: "ev", to: "2026-12-27", title: "모델하우스 행사", color: "rgb(21,66,55)", big: ["12.27(일)"], item: "경품 추첨 14시 · 16시", go: "방문예약", href: "/visit" },
-    { key: "c1", from: "2026-12-27", to: "2026-12-31", title: "계약 고객 사은품", color: "#32555B", big: ["12.27(일)", "~12.31(목)"], item: "텀블러 + 코스트코 회원권",
+    { key: "e", end: "2026-12-27T17:00", title: "경품 대축제", color: "#B5302C", big: ["12.27(일)"], small: "14시 · 16시 두 번 추첨", item: "아듀 2026 봉주르 2027", cut: "아크원 페스타",
+      sub: "방문예약 후 참여", txt: ["일정 · 경품은 운영사정에 따라", "바뀔 수 있습니다"], go: "방문예약 하기", href: "/visit" },
+    { key: "m", to: "2027-01-16", title: "어린이 마술학교", color: "#3B2F7A", stars: true, fs: 28, big: ["1." + MAGIC.map(function (m) { return m[1]; }).join(" · ")],
+      small: MAGIC.map(function (m) { return m[2]; }).join(" · ") + (MAGIC.length === 4 ? " 총 " : " 남은 ") + MAGIC.length + "회",
+      item: "6~10세 어린이", cut: "회당 40명", sub: "사전예약 필수", txt: ["전화 예약 " + '<b class="g-tel">' + TEL + "</b>", "일정은 운영사정에 따라 바뀔 수 있습니다"],
+      go: "&#9742;&#65038; 전화로 사전예약", href: "tel:18333872" },
+    // 아래 3장은 쉰다(직원 홈페이지와 같은 구성). 다시 띄우려면 off 를 지운다.
+    { key: "g1", off: true, from: "2026-12-27", to: "2026-12-31", title: "계약 고객 사은품", color: "#32555B", big: ["12.27(일)", "~12.31(목)"], item: "텀블러 + 코스트코 회원권",
       sub: "기간 내 신규 계약 · 정계약 시 증정", go: "관심고객등록", href: "/register" },
-    { key: "c2", from: "2027-01-01", to: "2027-01-03", title: "계약 고객 사은품", color: "#32555B", big: ["1.1(금)", "~1.3(일)"], item: "금쌀 + 코스트코 회원권",
-      sub: "기간 내 신규 계약 · 정계약 시 증정", go: "관심고객등록", href: "/register" }
+    { key: "g2", off: true, from: "2027-01-01", to: "2027-01-03", title: "계약 고객 사은품", color: "#32555B", big: ["1.1(금)", "~1.3(일)"], item: "금쌀 + 코스트코 회원권",
+      sub: "기간 내 신규 계약 · 정계약 시 증정", go: "관심고객등록", href: "/register" },
+    { key: "t", off: true, from: "2027-01-01", to: "2027-01-03", title: "신년 타로점", color: "rgb(21,66,55)", big: ["1.1(금)", "~1.3(일)"], item: "신년운세 상담 · 행운의 카드 증정", go: "방문예약 하기", href: "/visit" }
   ];
+  var STAR = '<path fill="#FFD166" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" transform="translate(';
+  var STARS = STAR + '9 12) scale(1.3)"/>' + STAR + '181 13)"/>';
   function art(c) {
     var two = c.big.length > 1, y = two ? 50 : c.small ? 60 : 68;
-    return '<svg class="g-art g-art--p" viewBox="0 0 200 128" role="img" aria-label="' + c.big.join("") + (c.small ? " " + c.small : "") + '"><defs><clipPath id="g-c-' + c.key + '"><rect x="0" y="4" width="200" height="108" rx="10"/></clipPath></defs>' +
-      '<rect x="0" y="4" width="200" height="108" rx="10" fill="' + c.color + '"/><g clip-path="url(#g-c-' + c.key + ')">' + CURVES + '</g>' +
-      c.big.map(function (b, i) { return '<text x="100" y="' + (y + i * 36) + '" text-anchor="middle" fill="#fff" font-size="32" font-weight="800" letter-spacing="-.6">' + b + '</text>'; }).join("") +
+    return '<svg class="g-art g-art--p" viewBox="0 0 200 128" role="img" aria-label="' + c.big.join(" ") + (c.small ? " " + c.small : "") + '"><defs><clipPath id="g-c-' + c.key + '"><rect x="0" y="4" width="200" height="108" rx="10"/></clipPath></defs>' +
+      '<rect x="0" y="4" width="200" height="108" rx="10" fill="' + c.color + '"/><g clip-path="url(#g-c-' + c.key + ')">' + (c.stars ? STARS : CURVES) + '</g>' +
+      c.big.map(function (b, i) { return '<text x="100" y="' + (y + i * 36) + '" text-anchor="middle" fill="' + (c.stars ? "#FFD166" : "#fff") + '" font-size="' + (c.fs || 32) + '" font-weight="800" letter-spacing="-.6">' + b + '</text>'; }).join("") +
       (c.small ? '<text x="100" y="88" text-anchor="middle" fill="#fff" class="g-sm" font-weight="700" opacity=".92">' + c.small + '</text>' : "") + '</svg>';
   }
   CARDS.forEach(function (c) {
-    if (c.off || (c.from && D < c.from) || (c.to && D > c.to) || cards.length === 3) return;
+    if (c.off || (c.from && D < c.from) || (c.to && D > c.to) || (c.end && T >= c.end) || cards.length === 4) return;
     var id = "akp-" + c.key + "-t";
     cards.push(
       '<div class="card gift g-' + c.key + '" role="group" aria-labelledby="' + id + '"><div class="g-in">' +
@@ -90,7 +99,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261225";
+    link.href = "/ark-popup-wo30.css?v=20261227p4";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
