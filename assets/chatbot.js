@@ -72,6 +72,8 @@
     ".akc-in textarea:focus{outline:2px solid #C4AC7B;outline-offset:0;border-color:#C4AC7B}",
     ".akc-in button{width:64px;border:0;border-radius:12px;background:#0A2622;color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}",
     ".akc-in button:disabled{opacity:.45;cursor:default}",
+    // ARK-1229: 끌어서 옮기기. 버튼 · 안내 풍선 · 상담창 머리줄
+    ".akc-launch,.akc-tz,.akc-hd{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.akc-hd,.akc-tz{cursor:grab}.akc-hd{position:relative}.akc-hd:before{content:'';position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.35)}.akc-tz.is-off:after{display:none}",
     "@media (max-width:900px){.akc-launch{bottom:calc(var(--bar,58px) + 60px + env(safe-area-inset-bottom));right:14px;height:56px;padding:0 18px 0 8px;font-size:15px}",
     ".akc-launch i{width:40px;height:40px}",
     ".akc-tz{right:14px;bottom:calc(var(--bar,58px) + 130px + env(safe-area-inset-bottom))}",
@@ -177,11 +179,12 @@
   function open() {
     box.hidden = false;
     launch.hidden = true;
+    fit(box);
     if (!log.childNodes.length) render();
     track("ai_chat_open");
     setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }, 50);
   }
-  function close() { box.hidden = true; launch.hidden = false; }
+  function close() { box.hidden = true; launch.hidden = false; fit(launch); }
 
   function send(q, via) {
     q = String(q || "").trim();
@@ -270,6 +273,83 @@
     }, 300);
   })();
 
+  // 끌어서 옮기기(마우스 · 손가락). 옮긴 자리는 이 탭에서만 기억한다.
+  var FREE = 6; // 이만큼 움직여야 끌기로 본다. 그 전에는 누르기다.
+  function isSheet() { return window.matchMedia("(max-width:900px)").matches; }
+  function place(n, left, top) {
+    var W = document.documentElement.clientWidth, H = window.innerHeight, w = n.offsetWidth, h = n.offsetHeight, low = 0;
+    if (n === launch) { // 하단바를 가리지 않게 원래 높이보다 내려가지 않는다
+      var keep = n.style.bottom; n.style.bottom = ""; low = parseFloat(getComputedStyle(n).bottom) || 0; n.style.bottom = keep;
+    }
+    left = Math.max(4, Math.min(left, W - w - 4));
+    top = Math.max(4, Math.min(top, H - h - Math.max(low, 4)));
+    var onLeft = left + w / 2 < W / 2; // 가까운 쪽 가장자리에 붙여 접혔다 펴져도 자리가 유지된다
+    n.style.left = onLeft ? left + "px" : "auto";
+    n.style.right = onLeft ? "auto" : W - left - w + "px";
+    n.style.top = "auto";
+    n.style.bottom = H - top - h + "px";
+    n.style.marginBottom = "0px";
+    n.style.visibility = "";
+    n.__moved = true;
+  }
+  function fit(n) {
+    if (!n.__moved || !n.offsetWidth || (n === box && isSheet())) return;
+    var r = n.getBoundingClientRect();
+    place(n, r.left, r.top);
+  }
+  function unplace(n) { n.style.left = n.style.right = n.style.top = n.style.bottom = n.style.height = n.style.marginBottom = ""; n.__moved = false; }
+  function draggable(n, handle) {
+    var s = null, dragged = false;
+    handle.addEventListener("pointerdown", function (e) {
+      var b = e.target.closest("button");
+      if ((e.pointerType === "mouse" && e.button) || !e.isPrimary || (b && b !== handle) || getComputedStyle(n).position !== "fixed") return;
+      var r = n.getBoundingClientRect();
+      dragged = false;
+      s = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+    });
+    window.addEventListener("pointermove", function (e) { // 빠르게 끌면 첫 움직임부터 손잡이를 벗어나므로 창 전체에서 받는다
+      if (!s || e.pointerId !== s.id) return;
+      var dx = e.clientX - s.x, dy = e.clientY - s.y;
+      if (!dragged) {
+        if (Math.abs(dx) < FREE && Math.abs(dy) < FREE) return;
+        dragged = true;
+        handle.setPointerCapture(s.id);
+        if (n !== box) tz.classList.add("is-off");
+      }
+      if (n === box && isSheet()) { // 휴대폰 상담창은 화면 너비를 다 쓰므로 위아래로 내리고 올린다
+        var H = window.innerHeight;
+        n.style.height = Math.max(Math.min(400, H - 24), Math.min(H - 24, H - s.top - dy)) + "px";
+        n.style.maxHeight = "calc(100% - 24px)";
+      } else place(n, s.left + dx, s.top + dy);
+    });
+    function end(e) {
+      if (!s || e.pointerId !== s.id) return;
+      s = null;
+      if (!dragged) return;
+      if (n === launch) try { sessionStorage.setItem("ark_chat_pos", JSON.stringify([n.style.left, n.style.right, n.style.bottom])); } catch (err) { /* 무시 */ }
+      setTimeout(function () { dragged = false; }, 60);
+    }
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    // 끌고 난 뒤의 누르기는 버린다
+    handle.addEventListener("click", function (e) { if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  }
+  draggable(launch, launch);
+  draggable(tz, tz);
+  draggable(box, hd);
+  try {
+    var pos = JSON.parse(sessionStorage.getItem("ark_chat_pos"));
+    if (pos && getComputedStyle(launch).position === "fixed") {
+      launch.style.left = pos[0]; launch.style.right = pos[1]; launch.style.bottom = pos[2];
+      launch.__moved = true; fit(launch);
+    }
+  } catch (e) { /* 무시 */ }
+  var wasSheet = isSheet();
+  window.addEventListener("resize", function () {
+    if (wasSheet !== isSheet()) { wasSheet = !wasSheet; unplace(box); }
+    fit(launch); fit(tz); fit(box);
+  });
+
   // 스크롤이 멈추면 버튼 · 제목 · 탭 글자와 안 겹치는 높이를 찾아 앉고(없으면 숨김), 0.8초 뒤 자리가 넉넉할 때만 펴진다.
   var minTimer = 0, seatTimer = 0;
   function blocked() {
@@ -283,6 +363,7 @@
     });
   }
   function seat() {
+    if (launch.__moved) return; // 고객이 옮긴 자리는 그대로 둔다
     for (var up = 0; up <= 336; up += 24) { launch.style.marginBottom = tz.style.marginBottom = up + "px"; if (!blocked()) { launch.style.visibility = ""; return; } }
     launch.style.visibility = "hidden";
   }
@@ -293,6 +374,7 @@
     seatTimer = setTimeout(seat, 120);
     minTimer = setTimeout(function () {
       launch.classList.remove("is-min");
+      fit(launch);
       if (blocked()) launch.classList.add("is-min");
     }, 800);
   }
