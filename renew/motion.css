@@ -214,3 +214,4 @@
 @media(prefers-reduced-motion:reduce){.m-t,.gx__o{display:none}}
 @media(min-width:1025px) and (min-height:820px){.mo .sk__c{position:sticky;top:0;min-height:100svh}}
 @media(max-width:1024px){.rn main .mp__o{top:calc(var(--rh) + 6px);bottom:auto;font-size:11px}}
+@media(max-width:759px){.mp__m .m-n text{font-size:calc(16px*var(--k))}}
