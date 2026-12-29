@@ -95,7 +95,7 @@
 .mo .m-p circle{animation:rp 3s linear infinite}.mo .m-p circle:nth-child(2){animation-delay:1s}.mo .m-p circle:nth-child(3){animation-delay:2s}
 @keyframes rp{0%{r:calc(10px*var(--k));opacity:.95}100%{r:calc(96px*var(--k));opacity:0}}
 .m-s circle{r:calc(7px*var(--k));fill:#fff;stroke:#5c9a2a;stroke-width:calc(4px*var(--k))}
-.mp__m .m-n text{text-anchor:start;font:600 calc(20px*var(--k))/1 var(--tt)}
+.mp__m .m-n text{text-anchor:end;font:600 calc(20px*var(--k))/1 var(--tt)}
 .mo .mp__m :is(.m-x,.m-s){opacity:.28;transition:opacity .6s}
 .mo .mp[data-on=star] [data-k=star],.mo .mp[data-on=asan] [data-k=asan],.mo .mp[data-on=line] [data-k=line],.mo .mp[data-on=open] [data-k=open]{opacity:1}
 .mp[data-on=star] [data-k=star] .m-b,.mp[data-on=asan] [data-k=asan] .m-b,.mp[data-on=open] [data-k=open] .m-b{fill:#E0A83F;fill-opacity:.85}
@@ -125,7 +125,7 @@
 .gg{display:block;width:150px;height:6px;margin-top:6px;background:rgba(255,255,255,.22)}.gg i{display:block;height:100%;width:var(--w);background:var(--gl)}
 .mo .gg i{width:0;transition:width 1.8s .2s cubic-bezier(.2,.7,.1,1)}.mo .is-in .gg i{width:var(--w)}
 /* 자르기는 img 에 건다: figure 에 걸면 화면 밖으로 판정돼 나타나지 않는다. */
-.mo figure[data-r] img{clip-path:inset(100% 0 0);transform:translateY(60px);transition:clip-path 1.2s cubic-bezier(.2,.7,.1,1),transform 1.4s cubic-bezier(.2,.7,.1,1)}.mo figure[data-r].is-in img{clip-path:inset(0);transform:none}
+.mo figure[data-r] img{clip-path:inset(34% 12% 0);transform:translateY(40px);transition:clip-path .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1)}.mo figure[data-r].is-in img{clip-path:inset(0);transform:none}
 
 /* 5 7호선: 세로로 내리면 노선이 옆으로 달린다 */
 .l7{position:relative;background:#3d5a12;color:#fff}
@@ -143,6 +143,7 @@
 .l7__t li::before{content:"";position:absolute;left:-2px;top:-24px;width:36px;height:36px;border:8px solid #a9dd55;border-radius:50%;background:#fff;transition:transform .4s,background .4s}
 .l7__t .is-on::before{background:var(--gl);transform:scale(1.35)}
 .l7__t b{display:block;white-space:nowrap;font:600 22px/30px var(--tt)}.l7__t span{font-size:14px;line-height:22px;opacity:.88}
+.l7__t .is-m{min-width:236px}
 .l7__t .is-m b{font-size:28px;line-height:36px;color:#fff3cf}
 .l7__t .is-m::after{content:"청라 아크원 푸르지오";position:absolute;left:-6px;top:-76px;padding:6px 14px;background:var(--g5);font:600 15px/22px var(--tt);white-space:nowrap}
 .l7__r{position:absolute;left:12vw;top:52px;width:96px;height:32px;border-radius:8px 18px 18px 8px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35);transform:translateX(var(--rx,0));z-index:2}
