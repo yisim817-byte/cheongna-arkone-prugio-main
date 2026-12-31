@@ -52,3 +52,5 @@ html.akp-open{overflow:hidden}
 @container (min-width:200px) and (max-width:249.98px){.g-cc1{display:none}.g-cc2{display:inline;font-size:20px}}
 /* 아래에서 올라오는 시트: 낮은 화면에서도 닫기 단추까지 밀어 볼 수 있게 */
 .akp{align-items:flex-start;padding-top:44px}.akp-stage{margin-top:auto}
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+.g-go{background:#8A6524;color:#fff}.akp-x span::before{content:"\2715";left:0;top:0;width:26px;height:26px;background:none;color:#fff;font:700 15px/26px Pretendard,sans-serif;text-align:center;transform:none}.akp-x span::after{content:none}

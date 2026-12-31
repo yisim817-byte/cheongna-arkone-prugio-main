@@ -312,7 +312,7 @@ html{scroll-padding-top:calc(var(--rh) + 56px)}
 .rn--form .register-info :is(p,span,small,li,em),.rn--form #prereg-birth-help{color:var(--mt)!important;font-size:max(14px,1em)}
 .rn--form main :is(.reg-gate__open,.visit-tel){min-height:48px}
 .rn .fcfs__intro :is(p,small,li){font-size:max(13px,1em)}
-.rn .cmd .cmd-b5{color:#1a1916}
+.rn .cmd .cmd-b5{color:#fff}
 .rn .cmd :is(small,.cmd-eyebrow,.cmd-pt__n,.cmd-steps__n,th,th *,.cmd-table *,.cmd-sep),.rn .otd :is(small,th,th *,.otd-sub){font-size:max(13px,1em)}
 .rn .cmd small{font-size:13px!important}
 .rn--form #prereg-form .check{min-height:48px}
@@ -320,3 +320,6 @@ html{scroll-padding-top:calc(var(--rh) + 56px)}
 .rn--form #visit-rule-note p{font-size:max(13px,1em)!important}
 .rn--form :is(.reg-visit-card a,.spec__v a){display:inline-flex;align-items:center;min-height:48px}
 @media(max-width:430px){.rn .mn__p a{padding:8px 16px;gap:6px}.mn__b{grid-template-columns:36% 1fr}.mn__p .chip{padding:2px 9px}.rn .mn__p a{letter-spacing:-.03em}}
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+:root{color-scheme:only light}
+.rh__m i{border-color:#b3c9c5}

@@ -219,3 +219,6 @@ html.otd-noscroll, html.otd-noscroll body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .otd * { transition: none !important; scroll-behavior: auto !important; }
 }
+/* ARK-1231-MOBILETEXT */
+.otd .otd-eyebrow { color: #8a6524; }
+.otd .otd-hero--img .otd-eyebrow { color: #f0dcb0; }

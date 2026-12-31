@@ -219,3 +219,16 @@
 /* ARK-1222-WEBFIX D6: 부가세·평 표기 등 보조 글자 11px 이상 */
 .cmd small { font-size: max(11px, 0.85em); }
 .cmd .cmd-sum dd small, .cmd .cmd-area td small, .cmd .cmd-table thead th small { font-size: max(11px, 0.85em); }
+/* ARK-1231-MOBILETEXT: 휴대폰이 다크 모드로 색을 뒤집어도 읽히게 어두운 바탕 + 흰 글자로 맞춘다. */
+.cmd .cmd-b0 { background: #5a7369; color: #fff; }
+.cmd .cmd-b1 { background: #45645a; color: #fff; }
+.cmd .cmd-b2 { background: #2c5247; color: #fff; }
+.cmd .cmd-b3 { background: #8a6a36; color: #fff; }
+.cmd .cmd-b4 { background: #745526; color: #fff; }
+.cmd .cmd-b5 { background: #5b4019; color: #fff; }
+.cmd .cmd-b6 { background: #40290c; color: #fff; }
+.cmd .cmd-u span { opacity: 1; }
+.cmd .cmd-jump--solid { background: #8a6524; border-color: #c9a566; color: #fff; }
+.cmd :is(.cmd-pt__n, .cmd-steps__n) { color: #8a6524; }
+.cmd .cmd-eyebrow { color: #8a6524; }
+.cmd .cmd-hero--img .cmd-eyebrow { color: #f0dcb0; }

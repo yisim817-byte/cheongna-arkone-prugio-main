@@ -99,7 +99,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261227p4";
+    link.href = "/ark-popup-wo30.css?v=20261231";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }

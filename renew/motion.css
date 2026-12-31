@@ -237,3 +237,17 @@
 .tn{position:relative}.mo .tn__s{position:relative}
 .rn .tn__s>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mo .tn__s>img{transform:scale(calc(1 + var(--b,0)*.7));transform-origin:50% 62%}
 @media(max-width:759px){.rl ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}.rl li{flex:0 0 82%;scroll-snap-align:center}.tn ul{grid-template-columns:1fr}}
+/* ARK-1231-MOBILETEXT: 지도 이름표. 어두운 바탕 + 흰 글자라 휴대폰이 색을 뒤집어도 읽힌다. */
+.mp.has-t .mp__m text{display:none}
+.mp__t{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mp__t span{position:absolute;left:0;top:0;padding:4px 8px;border:1px solid rgba(255,255,255,.32);border-radius:6px;background:#06211a;color:#fff;font:600 13px/17px var(--bd);letter-spacing:-.02em;white-space:nowrap;text-align:center;transition:opacity .4s;will-change:transform}
+.mp__t small{display:block;font:500 12px/16px var(--bd);color:#fff}
+.mp__t .is-home{border-color:#fff;background:#00594f;font:700 15px/20px var(--bd)}
+.mp__t .is-now{border-color:var(--gl);font-size:15px;line-height:20px}
+.mp__t .is-ring{padding:2px 6px;border-color:transparent;font-size:12px;line-height:15px}
+.mp__t .is-off{opacity:0}
+.mo .mp.has-t .mp__m .m-s{opacity:1}
+.rn main .mp__o{opacity:1;color:#fff;text-shadow:none}
+@media(max-width:1024px){.rn main .mp__o{padding:4px 8px;border-radius:6px;background:rgba(3,26,20,.88);line-height:16px;letter-spacing:-.05em;text-align:center;word-break:keep-all}}
+.tw b{padding:4px 10px;background:rgba(3,26,20,.72)}
+.rn main :is(.tw,.tn) small{opacity:1;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.6)}
