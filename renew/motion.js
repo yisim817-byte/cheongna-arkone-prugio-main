@@ -54,25 +54,35 @@
   }
   function place() {                                               // 도착할 화면 기준으로 자리를 정한다
     gap = null;
-    var L = lens(goal), done = [], now = mo ? mp.dataset.on : "";
+    var L = lens(goal), now = mo ? mp.dataset.on : "";
     if (!L) return;
     var wide = pc.matches, r = wide || !mo ? null : gap, note = $(".mp__o").getBoundingClientRect().bottom - svg.getBoundingClientRect().top;
     var x0 = mo && wide ? Math.max(40, L.W / 2 - 640) + 452 : 8, x1 = L.W - 8, y0 = wide ? 96 : r ? r[0] : Math.max(8, note + 6), low = wide ? L.H - 40 : r ? r[1] : L.H - 12;
-    function rank(t) { return t.k && t.k === now ? 0 : t.home ? 1 : t.ring ? 4 : t.dot ? 3 : 2; }
+    // 단지 이름을 먼저 놓는 순서와 지금 설명하는 곳을 먼저 놓는 순서 가운데, 중요한 이름표가 더 많이 남는 쪽을 쓴다.
+    function trial(homeFirst) {
+      var done = [], got = [], score = 0;
+      function rank(t) { return t.home ? (homeFirst ? 0 : 2) : t.k && t.k === now ? 1 : t.ring ? 5 : t.dot ? 4 : 3; }
+      tags.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (t) {
+        var w = t.e.offsetWidth, h = t.e.offsetHeight, px = (t.x - L.x) / L.k, py = (t.y - L.y) / L.k, g = t.dot ? 12 : 2, ok = null;
+        var spots = t.home ? [[-w / 2, -h - 6], [-w - 14, 10], [14, 10]] : t.dot ? [[g, -h / 2], [-w - g, -h / 2], [-w / 2, g], [-w / 2, -h - g]] : [[-w / 2, -h / 2], [-w / 2, 4], [-w / 2, -h - 4], [-w * .7, -h / 2], [-w * .3, -h / 2], [4, -h / 2], [-w - 4, -h / 2]];
+        if (px > x0 - 4 && px < x1 + 4 && py > y0 - 4 && py < low + 4) spots.some(function (s) {
+          var x = Math.max(x0, Math.min(x1 - w, px + s[0])), y = Math.max(y0, Math.min(low - h, py + s[1]));
+          if (Math.abs(x - px - s[0]) > w * .6 || Math.abs(y - py - s[1]) > h * 1.2) return false;
+          if (dots.some(function (d) { return x < d[0] + 9 && x + w > d[0] - 9 && y < d[1] + 9 && y + h > d[1] - 9; })) return false;
+          if (done.some(function (d) { return x < d[2] + 1 && x + w > d[0] - 1 && y < d[3] + 1 && y + h > d[1] - 1; })) return false;
+          ok = [x - px, y - py]; done.push([x, y, x + w, y + h]); return true;
+        });
+        if (ok) score += t.home || (t.k && t.k === now) ? 100 : 1;
+        got.push([t, ok]);
+      });
+      return { score: score, got: got };
+    }
     tags.forEach(function (t) { t.e.classList.toggle("is-now", !!t.k && t.k === now); });
     var dots = tags.filter(function (t) { return t.dot; }).map(function (t) { return [(t.x - L.x) / L.k, (t.y - L.y) / L.k]; });
-    tags.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (t) {
-      var w = t.e.offsetWidth, h = t.e.offsetHeight, px = (t.x - L.x) / L.k, py = (t.y - L.y) / L.k, g = t.dot ? 12 : 2, ok = null;
-      var spots = t.home ? [[-w / 2, -h - 6], [-w - 14, 10], [14, 10]] : t.dot ? [[g, -h / 2], [-w - g, -h / 2], [-w / 2, g], [-w / 2, -h - g]] : [[-w / 2, -h / 2], [-w / 2, 4], [-w / 2, -h - 4], [-w * .7, -h / 2], [-w * .3, -h / 2], [4, -h / 2], [-w - 4, -h / 2]];
-      if (px > x0 - 4 && px < x1 + 4 && py > y0 - 4 && py < low + 4) spots.some(function (s) {
-        var x = Math.max(x0, Math.min(x1 - w, px + s[0])), y = Math.max(y0, Math.min(low - h, py + s[1]));
-        if (Math.abs(x - px - s[0]) > w * .6 || Math.abs(y - py - s[1]) > h * 1.2) return false;
-        if (dots.some(function (d) { return x < d[0] + 9 && x + w > d[0] - 9 && y < d[1] + 9 && y + h > d[1] - 9; })) return false;
-        if (done.some(function (d) { return x < d[2] + 4 && x + w > d[0] - 4 && y < d[3] + 4 && y + h > d[1] - 4; })) return false;
-        ok = [x, y]; return true;
-      });
-      t.e.classList.toggle("is-off", !ok);
-      if (ok) { t.dx = ok[0] - px; t.dy = ok[1] - py; done.push([ok[0], ok[1], ok[0] + w, ok[1] + h]); }
+    var A = trial(true), B2 = trial(false);
+    (B2.score > A.score ? B2 : A).got.forEach(function (g) {
+      g[0].e.classList.toggle("is-off", !g[1]);
+      if (g[1]) { g[0].dx = g[1][0]; g[0].dy = g[1][1]; }
     });
   }
   function draw() {
