@@ -691,7 +691,7 @@ body.prereg-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .prereg-pop.is-in { transition: none; }
 }
-/* v14.0 §3 (2026-10-12): 휴대폰 사전고객등록 띠 — 자동 팝업 대신. nav.mbar(58px) 바로 위, 높이 44px, 배경 덮개 없음 */
+/* v14.0 §3 (2026-10-12): 휴대폰 방문고객등록 띠 — 자동 팝업 대신. nav.mbar(58px) 바로 위, 높이 44px, 배경 덮개 없음 */
 .prereg-strip{display:none}
 @media (max-width:767px){
   .prereg-strip{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:129;height:44px;display:flex;align-items:center;gap:8px;padding:0 4px 0 14px;background:var(--gold);color:#241C0C;font-size:13px;font-weight:600}
@@ -784,7 +784,7 @@ dialog.prereg-popup .prereg-popup__card{width:100%}
 .prereg-popup__actions{position:static;display:flex;gap:0;margin:16px -32px -32px;padding:0;border-top:1px solid #e6e6e6;background:transparent}
 .prereg-popup__today,.prereg-popup__later{flex:1;width:auto;height:48px;min-height:48px;margin:0;padding:0;border:0;background:transparent;color:#303030;font-size:16px}
 @media(max-width:600px){.prereg-popup__card{width:100%;border-radius:8px 8px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom))}.prereg-popup__actions{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:16px -24px -24px;background:#fff}}
-/* 휴대폰 하단 바·사전고객등록 띠 — A 모양 */
+/* 휴대폰 하단 바·방문고객등록 띠 — A 모양 */
 .mbar{background:#004b45}
 .mbar a{height:56px;font-weight:700;color:#fff}
 .mbar a b{font-weight:700}
@@ -795,7 +795,7 @@ dialog.prereg-popup .prereg-popup__card{width:100%}
   .prereg-strip__more{border-color:rgba(255,255,255,.6);color:#fff;font-weight:700}
   .prereg-strip__x{color:#fff}
 }
-/* 사전고객등록 페이지: 방문예약 안내 카드 · 등록 완료 화면 방문예약 버튼 */
+/* 방문고객등록 페이지: 방문예약 안내 카드 · 등록 완료 화면 방문예약 버튼 */
 .reg-visit-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:8px 0 20px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .reg-visit-card p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
 .reg-visit-card a{font-weight:700;color:#004b45;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

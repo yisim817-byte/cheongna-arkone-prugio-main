@@ -171,7 +171,7 @@
         '<ol class="otd-sched">' +
         '<li><b>계약</b><span>선착순 분양 중</span><em>청약통장 없이 · 만 19세 이상</em></li>' +
         '<li><b>상담</b><span>방문 상담 후 계약</span><em>분양받을 수 있는 타입 · 호실은 모델하우스 방문 상담 때 안내</em></li>' +
-        '<li><b>방문</b><span>방문고객등록</span><em>받으신 문자로 입장</em></li>' +
+        '<li><b>방문</b><span>방문예약</span><em>받으신 문자로 입장</em></li>' +
         "</ol>" +
             (D.facts && D.facts.length
               ? '<ul class="otd-facts">' +

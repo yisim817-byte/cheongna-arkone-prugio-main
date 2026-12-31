@@ -2,7 +2,7 @@
    - 2026-12-22 운영 도메인 일반 공개. 끄려면 페이지에서 window.ARKONE_CHAT_OFF = true.
    - 첫 방문 시 사이트 팝업이 닫힌 뒤 안내 말풍선을 한 번 띄운다(탭당 1회).
    - 대화는 이 브라우저 탭(sessionStorage)에만 남고 서버에 저장하지 않는다.
-   - 상담 접수는 전화·방문예약·관심고객등록 버튼으로만 받는다(챗봇은 개인정보를 받지 않는다). */
+   - 상담 접수는 전화·방문예약·방문고객등록 버튼으로만 받는다(챗봇은 개인정보를 받지 않는다). */
 (function () {
   "use strict";
   if (window.__arkChat) return;
@@ -129,7 +129,7 @@
   var cta = el("div", "akc-cta");
   [["tel", "tel:18333872", "전화 " + PHONE, "call"],
    ["", "/visit?" + UTM, "방문예약", "visit"],
-   ["", "/register?" + UTM, "관심고객등록", "register"]].forEach(function (c) {
+   ["", "/register?" + UTM, "방문고객등록", "register"]].forEach(function (c) {
     var a = el("a", c[0], c[2]);
     a.href = c[1];
     a.addEventListener("click", function () { track("ai_chat_cta", { cta: c[3] }); });

@@ -1,7 +1,7 @@
-/* 아파트 관심고객등록 위젯 (2026-12-04, 회사 4개 사이트 공통: arkone-prugio·b-restore·main)
+/* 아파트 방문고객등록 위젯 (2026-12-04, 회사 4개 사이트 공통: arkone-prugio·b-restore·main)
  * 이름·휴대전화만 받는다(필수 동의 2개 + 선택 광고수신). 접수는 Supabase edge function arkone-fcfs-submit.
  * 서버가 담당자를 순번으로 배정하고, 등록 확인 문자를 보낸다(설정이 켜졌을 때만).
- * ARK-1225: mount(el, { hub: true, onDone }) 는 통합 관심고객등록(/register)에서 「아파트」를 골랐을 때 쓰는 모양이다. 보내는 요청은 /fcfs 와 같다.
+ * ARK-1225: mount(el, { hub: true, onDone }) 는 통합 방문고객등록(/register)에서 「아파트」를 골랐을 때 쓰는 모양이다. 보내는 요청은 /fcfs 와 같다.
  * 마운트: <div data-fcfs></div> 를 두고 이 스크립트를 넣거나, window.FCFS.mount(el).
  * 고객정보·직원 연락처는 이 파일에 적지 않는다. 담당자 명단은 서버 설정(arkone_config.fcfs_staff_roster)에만 있다. */
 (function () {
@@ -45,7 +45,7 @@
   }
 
   var COLLECT =
-    "<p><b>개인정보 수집·이용 안내 (아파트 관심고객등록)</b></p>" +
+    "<p><b>개인정보 수집·이용 안내 (아파트 방문고객등록)</b></p>" +
     "<p>1. 수집·이용 주체 : 청라 아크원 푸르지오 분양 상담팀(문의 " + TEL + ")</p>" +
     "<p>2. 수집 항목 : [필수] 성명, 휴대전화번호 / (자동 수집) 접속 사이트, 유입 경로, 접수 일시, 접속 기록 ※ 주민등록번호·생년월일은 받지 않습니다.</p>" +
     "<p>3. 이용 목적 : 아파트 선착순 계약 참여 고객 접수, 담당자 배정 및 연락, 등록 확인 문자 발송, 선착순 계약 일정 안내</p>" +
@@ -58,15 +58,15 @@
     "<p>2. 내용 : 청라 아크원 푸르지오 아파트·오피스텔·상업시설 분양 일정, 견본주택, 계약 일정 및 분양 관련 이벤트 안내</p>" +
     "<p>3. 방법 : 전화, 문자(SMS)·카카오톡</p>" +
     "<p>4. 수신거부·철회 : 언제든지 무료로 거부·철회할 수 있습니다(문의 " + TEL + "). 야간(21:00~다음 날 08:00)에는 광고성 정보를 보내지 않습니다.</p>" +
-    "<p>5. 선택 동의이며, 동의하지 않으셔도 관심고객등록을 할 수 있습니다.</p>";
+    "<p>5. 선택 동의이며, 동의하지 않으셔도 방문고객등록을 할 수 있습니다.</p>";
 
   function formHTML(hub) {
     return (
-      (hub ? '<section class="fcfs fcfs--hub" aria-label="아파트 관심고객등록">' :
+      (hub ? '<section class="fcfs fcfs--hub" aria-label="아파트 방문고객등록">' :
       '<section class="fcfs" aria-labelledby="fcfs-h">' +
       '<div class="fcfs__intro">' +
       '<p class="fcfs__eyebrow">청라 아크원 푸르지오 아파트</p>' +
-      '<h2 id="fcfs-h" class="fcfs__title">아파트 <br>관심고객등록</h2>' +
+      '<h2 id="fcfs-h" class="fcfs__title">아파트 <br>방문고객등록</h2>' +
       '<p class="fcfs__lead">이름과 휴대전화만 남겨 주세요. 담당자가 배정되고, 등록 확인 문자를 보내드립니다.</p>' +
       '<ol class="fcfs__steps">' +
       "<li><b>01</b><span>이름 · 휴대전화 등록</span></li>" +
@@ -76,7 +76,7 @@
       '<p class="fcfs__fine">※ 고객등록은 계약이 아니며 계약 순서를 정하지 않습니다. 대상 세대·조건·일정은 사업주체 공지에 따르며 변경될 수 있습니다.</p>' +
       "</div>") +
       '<form class="fcfs__form" novalidate>' +
-      (hub ? "" : '<p class="fcfs__form-h">관심고객등록</p>') +
+      (hub ? "" : '<p class="fcfs__form-h">방문고객등록</p>') +
       '<p class="fcfs__alert" role="alert" hidden></p>' +
       '<label class="fcfs__field"><span>이름</span><input name="name" type="text" maxlength="20" autocomplete="name" placeholder="이름을 입력하세요"></label>' +
       '<p class="fcfs__msg" data-msg="name"></p>' +
@@ -99,7 +99,7 @@
     );
   }
 
-  function label() { return "관심고객등록"; }
+  function label() { return "방문고객등록"; }
 
   function doneHTML(d, name, hub) {
     var staff = d.staff ? esc(d.staff) : "";
@@ -107,7 +107,7 @@
       '<section class="fcfs fcfs--done" aria-live="polite">' +
       '<div class="fcfs__done" tabindex="-1">' +
       '<p class="fcfs__eyebrow">청라 아크원 푸르지오 아파트</p>' +
-      '<h2 class="fcfs__title">' + (hub ? (d.duplicate ? "이미 등록된 번호입니다" : "관심고객등록이 <br>완료되었습니다") : d.duplicate ? "이미 등록된 번호입니다" : "관심고객등록이 <br>완료되었습니다") + "</h2>" +
+      '<h2 class="fcfs__title">' + (hub ? (d.duplicate ? "이미 등록된 번호입니다" : "방문고객등록이 <br>완료되었습니다") : d.duplicate ? "이미 등록된 번호입니다" : "방문고객등록이 <br>완료되었습니다") + "</h2>" +
       '<dl class="fcfs__receipt">' +
       "<div><dt>성명</dt><dd>" + esc(name) + "</dd></div>" +
       "<div><dt>접수번호</dt><dd>" + esc(d.receipt_no || "-") + "</dd></div>" +
@@ -116,7 +116,7 @@
       "</dl>" +
       '<p class="fcfs__lead">' + (staff ? "배정된 담당자가" : "담당자가") + " 등록하신 휴대전화로 " + "안내드립니다.</p>" +
       '<p class="fcfs__fine">등록 확인 문자는 몇 분 안에 도착합니다. 문자가 오지 않으면 <a href="' + TEL_HREF + '">' + TEL + "</a>로 접수번호를 알려 주세요.</p>" +
-      (hub ? '<p class="fcfs__fine">관심고객등록 확인은 대표번호 1833-3872로 문의해 주세요.</p><div data-share></div>' : "") +
+      (hub ? '<p class="fcfs__fine">방문고객등록 확인은 대표번호 1833-3872로 문의해 주세요.</p><div data-share></div>' : "") +
       '<p class="fcfs__fine">※ ' + (hub ? "관심" : "") + '고객등록은 계약이 아니며 계약 순서를 정하지 않습니다. 대상 세대·조건·일정은 사업주체 공지에 따릅니다.</p>' +
       '<p class="fcfs__links"><a class="fcfs__submit" href="' + TEL_HREF + '">전화 문의 ' + TEL + '</a><a class="fcfs__ghost" href="/visit">모델하우스 방문예약</a></p>' +
       "</div></section>"

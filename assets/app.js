@@ -148,7 +148,7 @@
     });
   });
 
-  /* ── 기존 사전고객등록 폼 ──────────────────────── */
+  /* ── 기존 방문고객등록 폼 ──────────────────────── */
   var form = $("[data-register]");
   if (form) {
     var tel = form.querySelector("[name=phone]");
@@ -229,7 +229,7 @@
           okBox.setAttribute("tabindex", "-1");
           okBox.focus();
         } else {
-          alert("관심고객등록이 완료되었습니다.\n담당자가 확인 후 안내드리겠습니다.");
+          alert("방문고객등록이 완료되었습니다.\n담당자가 확인 후 안내드리겠습니다.");
         }
       }
 

@@ -11,7 +11,7 @@
     var rows = [
       { cls: 'pob-lg', href: '/register', text: '아파트 잔여 세대 전 타입 · 오피스텔 · 상업시설 선착순 분양 중' },
       { cls: 'pob-sm pob-fcfs', href: '/visit', text: '모델하우스 방문은 방문예약 필수입니다 · 방문예약 하기' },
-      { cls: 'pob-sm', href: '/visit', text: '방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정' }
+      { cls: 'pob-sm', href: '/visit', text: '방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정' }
     ];
     var css = document.createElement('style');
     css.textContent = ''
