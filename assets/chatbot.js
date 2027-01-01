@@ -257,7 +257,7 @@
   (function showTzLater() {
     var seen = false;
     try { seen = sessionStorage.getItem("ark_chat_tz") === "1"; } catch (e) { /* 무시 */ }
-    if (seen) return;
+    if (seen || window.matchMedia("(max-width:767.98px)").matches) return;
     // 사이트 팝업(첫 화면 인트로 뒤에 늦게 뜸)과 겹치지 않게: 로드 3초 이후, 팝업 없는 상태가 1.2초 이어지면 띄운다
     // 방문(탭)당 한 번: 뜨는 순간 본 것으로 적고, 새로고침 없이 쪽을 옮기면 닫는다
     var t0 = Date.now(), clearSince = 0, shownAt = "";
@@ -381,6 +381,8 @@
   window.addEventListener("load", onMove);
   onMove();
   launch.addEventListener("click", open);
+  // 휴대폰 폭에서는 떠 있는 버튼 · 말풍선 대신 하단 메뉴의 「AI 상담」이 연다.
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-ai-open]")) { hideTz(); open(); } });
   x.addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
   form.addEventListener("submit", function (e) {

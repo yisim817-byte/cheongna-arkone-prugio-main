@@ -2,6 +2,7 @@
    <div data-board data-kind="apt|ot|both" data-type="103B" [data-area] [data-calc]> */
 (function () {
   "use strict";
+  var phone = matchMedia("(max-width:767.98px)").matches;
   var P = window.ARK_PRICE;
   var $ = function (s, r) { return r.querySelector(s); };
   function won(n) { return n.toLocaleString("ko-KR") + "원"; }
@@ -37,7 +38,7 @@
   var BASIS = {
     apt: { price: "입주자모집공고(2026.10.22) 6~20쪽", note: "※ 입주자모집공고(2026.10.22) 기준 · 동 · 층 · 호별로 다릅니다 · 발코니 확장비 별도",
       opt: "입주자모집공고(2026.10.22) 62쪽 · 64~76쪽 · VAT 포함", area: "입주자모집공고(2026.10.22) 5쪽 · 단위 ㎡",
-      plan: "공식 홈페이지 평면정보를 옮긴 것으로 실제와 다를 수 있으며, 입주자모집공고문과 모델하우스가 우선합니다.",
+      plan: (phone ? "" : "공식 ") + "홈페이지 평면정보를 옮긴 것으로 실제와 다를 수 있으며, 입주자모집공고문과 모델하우스가 우선합니다.",
       redraw: "분양 안내 자료의 평면을 다시 그린 안내용 이미지입니다. 실제와 다를 수 있으며 입주자모집공고문과 모델하우스가 우선합니다." },
     ot: { price: "분양광고(2026.11.20)", note: "※ 분양광고(2026.11.20) 기준 · 부가세 포함 · 옵션 별도", opt: "분양광고(2026.11.20) 선택품목", area: "분양광고(2026.11.20) 공급대상표 · 단위 ㎡",
       plan: "평면 이미지는 모델하우스 안내 화면을 촬영 · 보정한 참고용으로 실제와 다를 수 있으며, 공고문과 모델하우스가 우선합니다." }
@@ -170,6 +171,7 @@
       if (k) { if (k !== kind) setKind(k); type = v; paint(true); }
     });
     frame(); paint(true);
+    if (phone && P[kind][h]) el.scrollIntoView(); // 첫 화면의 타입 상세에서 온 때
     if (/^#(plan|price|option|area)$/.test(location.hash)) $(location.hash, el).scrollIntoView();
   }
   if (typeof document !== "undefined") document.querySelectorAll("[data-board]").forEach(mount);

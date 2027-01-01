@@ -9,6 +9,23 @@
     if (p.length > 1 && p.charAt(p.length - 1) === "/") p = p.slice(0, -1);
     return p || "/";
   }
+  // 한국시간 "YYYY-MM-DDTHH:MM" (미리보기·로컬은 ?lv1date=2026-12-27 또는 ?lv1date=2026-12-27T18:00).
+  function stamp() {
+    var h = location.hostname;
+    if (h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
+      var q = /^(\d{4}-\d\d-\d\d)(T\d\d:\d\d)?$/.exec(new URLSearchParams(location.search).get("lv1date") || "");
+      if (q) return q[1] + (q[2] || "T12:00");
+    }
+    return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);
+  }
+  var T = stamp(), D = T.slice(0, 10);
+  // 마술학교는 지난 회차를 빼고 남은 날짜 · 요일 · 횟수를 적는다.
+  var MAGIC = [["2027-01-06", "6", "수"], ["2027-01-09", "9", "토"], ["2027-01-13", "13", "수"], ["2027-01-16", "16", "토"]]
+    .filter(function (m) { return D <= m[0]; });
+  // 휴대폰 폭(새 모바일 화면)은 팝업 대신 첫 화면의 한 줄 안내가 같은 표를 읽는다.
+  window.ArkMagic = MAGIC;
+  if (matchMedia("(max-width:767.98px)").matches) return;
+
   if (/^\/(register|visit|privacy|admin|fcfs)(\/|$)/.test(path())) return;
 
   try {
@@ -20,16 +37,6 @@
   }
   if (skipped()) return;
 
-  // 한국시간 "YYYY-MM-DDTHH:MM" (미리보기·로컬은 ?lv1date=2026-12-27 또는 ?lv1date=2026-12-27T18:00).
-  function stamp() {
-    var h = location.hostname;
-    if (h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
-      var q = /^(\d{4}-\d\d-\d\d)(T\d\d:\d\d)?$/.exec(new URLSearchParams(location.search).get("lv1date") || "");
-      if (q) return q[1] + (q[2] || "T12:00");
-    }
-    return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16);
-  }
-  var T = stamp(), D = T.slice(0, 10);
   var TEL = "1833-3872";
   var cards = [];
   var CURVES = '<g fill="none" stroke="#fff" stroke-width="5" opacity=".1"><path d="M-10 118C40 84 96 76 210 92"/><path d="M-10 132C46 98 100 90 210 106"/></g>';
@@ -51,9 +58,6 @@
     '<ellipse cx="153" cy="30" rx="29" ry="5.4" fill="#3b2418"/>' +
     '<ellipse cx="146" cy="29" rx="10" ry="1.6" fill="#6b4630" opacity=".8"/></svg>';
   // 카드 표. from · to = 보이는 날짜(양 끝 포함), end = 내리는 시각, off = 쉬는 카드. 위에서부터 4장만 보인다.
-  // 마술학교는 지난 회차를 빼고 남은 날짜 · 요일 · 횟수를 적는다.
-  var MAGIC = [["2027-01-06", "6", "수"], ["2027-01-09", "9", "토"], ["2027-01-13", "13", "수"], ["2027-01-16", "16", "토"]]
-    .filter(function (m) { return D <= m[0]; });
   var CARDS = [
     { key: "s", title: "선착순 분양 중", color: "#C3395A", fs: 27, big: ["아파트 잔여 세대", "전 타입"], item: "오피스텔 · 상업시설", sub: "모델하우스 방문은 방문예약 필수",
       txt: ["방문예약 고객 스타벅스 커피 쿠폰 증정"], go: "방문예약 하기", href: "/visit" },

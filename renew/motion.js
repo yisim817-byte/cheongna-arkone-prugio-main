@@ -1,6 +1,11 @@
 /* ARK-1229-A1MOTION 홈 전용 스크롤 모션. 등록 · 상담 코드는 건드리지 않는다. */
 (function () {
   "use strict";
+  // 휴대폰 폭은 새 모바일 화면(/m)이 대신한다. 화면이 넓어지면 그때 시작한다.
+  var phone = matchMedia("(max-width:767.98px)");
+  if (!phone.matches) return start();
+  phone.addEventListener("change", function go() { if (!phone.matches) { phone.removeEventListener("change", go); start(); } });
+  function start() {
   var D = document, R = D.documentElement, B = D.body, mo = R.classList.contains("mo");
   function $(s) { return D.querySelector(s); }
   function all(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
@@ -9,6 +14,7 @@
 
   // 영상: 화면 폭에 맞는 파일 하나만 받고, 보일 때만 재생한다.
   all("video[data-pc]").forEach(function (v) {
+    if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;
     if (!pc.matches && v.dataset.mp) v.poster = v.dataset.mp;
     if (!mo) return;
     v.muted = true;
@@ -167,4 +173,5 @@
   addEventListener("resize", function () { mark(); place(); if (cam) draw(); });
   addEventListener("load", mark);
   frame();
+  }
 })();
